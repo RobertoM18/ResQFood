@@ -1,14 +1,15 @@
-# Plan incremental revisado
-La instrucción del propietario para fase 1 sustituye la numeración previa. Cada fase requiere autorización explícita; no avanzar automáticamente.
-| Fase | Objetivo |
+# Plan incremental vigente
+Las instrucciones explícitas del propietario para fases 1 y 2 reemplazan la numeración propuesta anteriormente.
+| Fase | Alcance |
 |---|---|
-| 0 aprobada | Entorno, proyecto Android, Git, documentación y diagnóstico; soporte Chrome añadido por petición |
-| 1 completada y aprobada | Arquitectura base, Material 3, nueve componentes, errores/estados, Provider, go_router, formularios, adaptación y arranque |
-| 2 propuesta | Integración Supabase y Auth real, sesión segura, rutas protegidas y pruebas; alcance pendiente de autorización |
-| 3 propuesta | Migraciones, RLS, perfiles/roles/miembros/categorías y catálogo de establecimientos/productos |
-| 4 propuesta | Ofertas, disponibilidad, precios y horarios autorizados por servidor |
-| 5 propuesta | Reservas atómicas, idempotencia, historial, cancelación y retiro |
-| 6 propuesta | Entregas, impacto, administración autorizada y estadísticas |
-| 7 propuesta | Cierre académico: integración, seguridad, accesibilidad, colaboración y sustentación |
-| posteriores | Operación comercial, descuentos avanzados, pagos/donaciones e IA, por autorizaciones independientes |
-Criterios fase 1: arranque, consistencia visual, rutas funcionales, componentes reutilizables, ausencia de desbordamientos evaluados y checks satisfactorios. No reservas, inventario ni autenticación simulada.
+| 0 aprobada | Entorno, proyecto, Git y documentación |
+| 1 aprobada | Arquitectura y sistema de diseño |
+| 2 implementada, por aprobar | Backend Supabase, SDK, esquema MVP, RLS, Storage, seed y RPC transaccionales |
+| 3 propuesta | Autenticación real, sesión y rutas protegidas; pendiente de autorización |
+| 4 propuesta | Pantallas de establecimientos y productos |
+| 5 propuesta | Gestión visual de ofertas/inventario |
+| 6 propuesta | Pantallas de reservas, cancelación y retiro |
+| 7 propuesta | Entregas, impacto y administración |
+| 8 propuesta | Cierre académico y sustentación |
+| futuras | Operación comercial, descuentos avanzados, pagos, donaciones e IA |
+Cada fase requiere verificación y autorización explícita de la siguiente. Las tablas/RPC de reserva sí pertenecen a fase 2 aunque sus pantallas sean posteriores.

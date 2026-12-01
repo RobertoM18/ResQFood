@@ -1,16 +1,25 @@
-# Entorno Supabase de desarrollo
-Registrado: 2026-12-01.
-- Organización autorizada: HACK (fmumelrvsouvbwsyglku).
-- Proyecto: resqfood-dev.
-- Referencia: zdfvzywralbmaxltmtio.
-- Región: us-east-1 (US East, Virginia).
-- Estado verificado mediante get_project: ACTIVE_HEALTHY.
-- URL API: https://zdfvzywralbmaxltmtio.supabase.co
+# Supabase de desarrollo
+- Organización: HACK (fmumelrvsouvbwsyglku).
+- Proyecto: resqfood-dev (zdfvzywralbmaxltmtio).
+- Región: us-east-1. Estado confirmado ACTIVE_HEALTHY antes de migrar.
+- API: https://zdfvzywralbmaxltmtio.supabase.co
 - Panel: https://supabase.com/dashboard/project/zdfvzywralbmaxltmtio
-- Configuración local: config/development.json, excluida de Git; contiene URL y clave pública publishable activa. No contiene claves administrativas ni contraseña.
-- No se aplicaron migraciones, tablas de negocio ni cambios de Auth.
-- La app de fase 0 todavía no consume este archivo ni inicializa Supabase.
-- Pendiente de la futura fase de autenticación: SDK compatible, almacenamiento seguro de sesión, configuración Auth/redirects, registro/login/logout y pruebas de integración.
-- No se solicitaron ni almacenaron credenciales administrativas. La clave pública no reemplaza las políticas RLS.
-Para preparar futuras compilaciones: flutter run --dart-define-from-file=config/development.json. Este argumento solo tendrá efecto cuando la fase de autenticación implemente la lectura e inicialización.
-Verificación de este cambio: proyecto remoto saludable, URL y clave pública obtenidas del servicio, exclusión del archivo local en Git. No se repitieron pruebas Flutter porque no cambió código ni dependencias; los resultados de fase 0 siguen siendo históricos.
+- Configuración: config/development.json, excluido de Git; URL, APP_ENV y clave pública publishable. Sin service_role ni contraseña.
+- SDK: supabase_flutter 2.18.3; sesión nativa segura, web en memoria. Ver ADR-003.
+- Cuatro migraciones versionadas aplicadas; mismas versiones/nombres locales y remotos. No modificar las aplicadas.
+- Auth: trigger de perfil seguro preparado; no hay pantallas de registro/login, no se enviaron correos ni se crearon cuentas permanentes de prueba.
+- Roles/membresías: alta mediante SQL de confianza revisado por propietario; no self-service. Para el primer admin identificar auth.users.id existente y agregar user_roles con role=admin por canal administrativo. Nunca copiar credencial administrativa a Flutter.
+- Storage: establishment-images y product-images privados. Rutas y permisos en DATABASE_SCHEMA.md/ADR-003.
+- Seed: opt-in, separado; validado dos veces en transacción revertida. No hay demo persistente remota.
+- Los datos de pruebas remotas se revierten; no usar este procedimiento para modificar datos reales.
+
+## Ejecutar
+flutter run -d chrome --dart-define-from-file=config/development.json
+flutter run -d <id-android> --dart-define-from-file=config/development.json
+Sin dart-define aparece un error de configuración y opción de reintentar; no se finge conexión.
+Para cambiar valores de compilación reiniciar flutter run, no basta recargar.
+
+## Reproducir
+Proyecto Supabase nuevo de desarrollo: aplicar supabase/migrations/*.sql ordenadas mediante Supabase CLI db push tras enlazar y verificar referencia. El proyecto ya configurado no debe resetearse.
+QA sin Supabase CLI: python tools/verify_database.py --pg-bin "C:/Program Files/PostgreSQL/bin". Crea PostgreSQL 17 temporal solo en loopback, carga stubs mínimos de Auth/Storage y migraciones, prueba RLS/seed/concurrencia y lo detiene. Es un arnés aislado, no una base local de negocio usada por la app ni una réplica completa de Auth/Storage.
+Seed manual controlado: iniciar transacción en destino desarrollo verificado, SET LOCAL resqfood.allow_demo_seed='development'; ejecutar supabase/seed.sql; COMMIT solo si se desea conservar demo. Para ensayo usar ROLLBACK. No crea usuarios, ofertas ni reservas.

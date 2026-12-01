@@ -1,45 +1,41 @@
 # ResQFood
 **Rescata alimentos. Genera impacto.**
 
-Aplicación Android para conectar excedentes aptos para consumo con personas que podrán reservarlos a precios reducidos y retirarlos en el establecimiento. Proyecto universitario con evolución comercial incremental.
+Aplicación Flutter Android para aprovechar excedentes alimentarios aptos. El código se desarrolla en lib; Chrome ejecuta el mismo código.
 
 ## Estado
-Fase 1: arquitectura y sistema de diseño. Esta versión presenta bienvenida y propósito; no registra usuarios, consulta ofertas ni realiza reservas. Ver [estado](docs/PHASE_STATUS.md) y [continuidad](docs/HANDOFF.md).
+Fases 0 y 1 aprobadas. Fase 2: SDK oficial, backend remoto, diez tablas MVP, RLS, Storage y funciones transaccionales. Las pantallas de autenticación y negocio aún no están implementadas. Ver docs/PHASE_STATUS.md.
 
-## Ejecutar
-Entorno verificado: Flutter 3.47.8 estable, Dart 3.13.7, Android SDK 37, Java 25 provisto por Android Studio.
+## Ejecución
+Entorno: Flutter 3.47.8 / Dart 3.13.7, Android SDK 37.
+Preparar config/development.json con el formato de config/environment.example.json. Usar URL HTTPS y clave pública sb_publishable_; nunca service_role ni contraseña. El archivo local está ignorado por Git.
 ```sh
 flutter pub get
-flutter emulators --launch Small_Phone
-flutter devices
-flutter run -d <id-android>
+flutter run -d chrome --dart-define-from-file=config/development.json
+flutter run -d <id-android> --dart-define-from-file=config/development.json
 ```
-También puede usarse un teléfono con depuración USB. Esta fase no necesita Supabase.
+Sin configuración o conexión aparece un error y reintento. SupabaseInitializer verifica backend_health realmente; no se simula éxito.
 ```sh
 dart format lib test
 flutter analyze
 flutter test
-flutter build apk --debug
+flutter test test/live_backend_test.dart --dart-define-from-file=config/development.json --dart-define=RUN_LIVE_BACKEND_TEST=true
+flutter build apk --debug --dart-define-from-file=config/development.json
+flutter build web --dart-define-from-file=config/development.json
+python tools/verify_database.py --pg-bin "C:/Program Files/PostgreSQL/bin"
 ```
-APK: build/app/outputs/flutter-apk/app-debug.apk. Identificador: ec.edu.resqfood (académico provisional; revisar propiedad antes de publicar).
+APK: build/app/outputs/flutter-apk/app-debug.apk. Firma debug, no distribución comercial.
 
 ## Dependencias
-- flutter: SDK oficial, interfaz Material 3.
-- flutter_test: SDK oficial, pruebas automatizadas.
-- flutter_lints ^6.0.0: convenciones del proyecto generado por el SDK.
-Versiones resueltas en pubspec.lock. No se instalaron bibliotecas de negocio. Provider y go_router están configurados en fase 1. Supabase y almacenamiento seguro de sesión quedan para la futura fase de autenticación.
+- flutter/flutter_test: UI y pruebas del SDK.
+- flutter_lints ^6.0.0: convenciones.
+- provider 6.1.5+1: inyección y ChangeNotifier.
+- go_router 18.1.5: navegación declarativa.
+- supabase_flutter 2.18.3: SDK oficial estable, sin dio.
+- flutter_secure_storage 11.2.0: sesión/PKCE cifrados en Android.
+Versiones resueltas en pubspec.lock. SharedPreferences llega transitivamente, pero sus adaptadores de sesión y PKCE no se utilizan. Chrome usa memoria, no persistencia experimental.
+Referencias: [SDK](https://pub.dev/packages/supabase_flutter), [almacenamiento seguro](https://pub.dev/packages/flutter_secure_storage), [Provider](https://pub.dev/packages/provider), [router](https://pub.dev/packages/go_router).
 
-## Documentación y colaboración
-Leer AGENTS.md y docs/PROJECT_CONTEXT.md primero. Arquitectura, modelo propuesto, seguridad, reglas, pruebas y fases están en docs/.
-Git local usa main y ramas cortas con PR. GitHub listo según confirmación del propietario. La configuración remota no fue verificada en esta sesión.
-
-Supabase de desarrollo creado: resqfood-dev, HACK/us-east-1. Configuración local preparada; integración Flutter pendiente. Ver [configuración Supabase](docs/SUPABASE_SETUP.md).
-
-## Ejecutar en Chrome
-Soporte web habilitado para revisar la bienvenida: `flutter run -d chrome --web-port 7358`. Abrir http://localhost:7358 mientras el proceso esté activo.
-
-## Fase 1 — arquitectura y diseño
-Implementación en lib: Material 3, tokens, nueve componentes reutilizables, Provider/ChangeNotifier para arranque y go_router con bienvenida, propósito y ruta desconocida. Ver docs/DESIGN_SYSTEM.md y docs/decisions/ADR-002-design-system.md.
-Nuevas dependencias fijadas: provider 6.1.5+1 (inyección y ciclo de vida) y go_router 18.1.5 (navegación declarativa). Compatibilidad resuelta con el SDK instalado; lockfile conservado.
-Referencias oficiales: https://pub.dev/packages/provider y https://pub.dev/packages/go_router.
-Supabase/Auth quedan para una fase posterior por instrucción del propietario. Ejecutar la revisión actual con flutter run -d chrome --web-port 7358.
+## Documentación
+Leer AGENTS.md, docs/HANDOFF.md y PHASE_STATUS.md. DATABASE_SCHEMA.md, SECURITY.md, SUPABASE_SETUP.md y ADR-003 describen infraestructura y permisos.
+GitHub listo según propietario. Ramas por funcionalidad; no se hace push automático. No comenzar otra fase sin autorización.

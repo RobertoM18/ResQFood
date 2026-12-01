@@ -11,4 +11,4 @@ Antes del cierre: flutter pub get; dart format lib test; flutter analyze; flutte
 Actualizar CHANGELOG y todos los documentos afectados, especialmente PHASE_STATUS y HANDOFF. No eliminar funcionalidades, cambiar contratos sin consumidores ni cambiar tecnologías sin autorización. La próxima fase exige autorización explícita.
 Git: ramas feature/<tema>, fix/<tema>, docs/<tema>; main estable; commits convencionales y revisión por PR. No subir secretos ni publicar repositorio sin destino autorizado.
 
-Alcance vigente: fase 1 es arquitectura base y sistema de diseño (ADR-002). No implementar Auth, inventario ni reservas en ella. Desarrollar en lib; usar Chrome para ejecución visual.
+Alcance vigente: fase 2 es backend y seguridad inicial (ADR-003), incluyendo esquema/RPC de reservas. No implementar todavía pantallas Auth, inventario ni reservas. Desarrollar en lib; usar Chrome para ejecución visual.

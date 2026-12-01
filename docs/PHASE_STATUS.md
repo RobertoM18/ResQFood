@@ -1,18 +1,18 @@
 # Estado de fases
-Fase 0 completada y aprobada por el propietario.
-Fase 1 autorizada: arquitectura base y sistema de diseño. Completada y aprobada: validación visual manual confirmada por el propietario el 2026-12-01.
+Fases 0 y 1 completadas y aprobadas por el propietario.
+Fase actual: 2 — backend, base de datos y seguridad inicial. Implementación y verificaciones completadas; pendiente de revisión y aprobación del propietario.
 
-## Aceptación
-- Inicio: flutter run -d chrome --web-port 7358 compiló y conectó con Chrome.
-- Tema: Material 3, tokens y tipografía centralizados.
-- Rutas: bienvenida, propósito y ruta desconocida probadas con recuperación.
-- Componentes: nueve reutilizables, formularios y estados incluidos.
-- Adaptación: pruebas a 320/600/1280 px con texto 2x sin excepciones de layout.
-- Análisis: sin incidencias. Pruebas: 9 aprobadas.
-- Compilación: APK debug y web generados; repetición final de APK correcta (99,4 s), incluyendo la corrección de PriceDisplay.
-- Revisión visual automática: bloqueada; Computer Use no pudo determinar con confianza la URL de Chrome en Windows y se detuvo. No afirmar que se inspeccionó visualmente esta nueva versión.
+## Criterios de aceptación
+- Esquema reproducible: cuatro migraciones probadas desde cero en PostgreSQL 17.5 y aplicadas a resqfood-dev.
+- Relaciones/integridad: diez tablas, UUID/FKs/CHECK/índices y consistencia negocio/detalle.
+- RLS: activada en diez tablas; políticas de Storage; 46 aserciones remotas y locales aprobadas.
+- Escrituras no autorizadas: rechazadas en SQL y HTTP con clave pública.
+- Funciones críticas: identidad, usuario activo, propiedad/membresía, locks e idempotencia. Dos escenarios concurrentes aprobados.
+- Seed: opt-in obligatorio, repetible, validado con rollback; sin fixtures permanentes remotos.
+- Flutter: SDK inicializado realmente con clave pública; sin credenciales administrativas. 13 pruebas locales + una prueba remota opt-in aprobadas; análisis limpio.
+- Android/web: compilaciones finales satisfactorias con configuración de desarrollo (APK debug: 441,1 s; web: 207,8 s).
 
-Cierre: el propietario confirmó «Ya lo revise, esta correcto» tras revisar el listado de validación visual en Chrome. Esta evidencia manual completa la aceptación; no se atribuye la revisión a la herramienta automática.
-GitHub confirmado listo; Supabase existente sin modificaciones de esta fase. Auth, reservas e inventario fuera de alcance.
-Referencia previa: 2c51416. Commit de implementación: edda2b7.
-Siguiente fase no iniciada; requiere autorización explícita tras cierre. Roadmap revisado en ADR-002.
+Destino remoto: resqfood-dev / zdfvzywralbmaxltmtio / HACK / us-east-1, ACTIVE_HEALTHY.
+Limitaciones de alcance: no hay pantallas Auth ni pruebas físicas de sesión; Chrome solo memoria. Auditor reporta cinco advertencias intencionales de RPC autenticadas elevadas; justificadas en ADR-003.
+Commit previo: cfd4095. Rama: feature/backend-seguridad. Cierre registrado en el commit feat de migraciones y políticas de seguridad de Supabase.
+Siguiente fase no autorizada. No avanzar automáticamente.

@@ -15,3 +15,11 @@
 - Pruebas de navegación, inicialización, formularios y componentes con texto 2x.
 - Roadmap actualizado según alcance explícito; sin Auth ni cambios de base de datos.
 - Fase 1 cerrada: revisión visual manual en Chrome confirmada por el propietario el 2026-12-01.
+
+## Fase 2 — backend y seguridad inicial
+- SDK oficial con configuración pública validada y comprobación real del backend.
+- Sesión/PKCE seguros en Android y en memoria para Chrome.
+- Cuatro migraciones: diez tablas, RLS, perfiles, roles, membresías, RPC transaccionales y Storage.
+- Seed controlado, pruebas SQL remotas, reproducción desde cero y concurrencia.
+- Ajuste de compilación Kotlin por incompatibilidad de caché entre C: y D:.
+- Verificación final: análisis limpio, 13 pruebas locales y una remota aprobadas, 46 aserciones SQL y dos escenarios concurrentes correctos; APK debug y web compilados.

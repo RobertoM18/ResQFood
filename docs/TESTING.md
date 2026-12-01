@@ -31,3 +31,21 @@ Soporte web añadido por solicitud del propietario. flutter run -d chrome --web-
 
 ## Cierre de fase 1 — 2026-12-01
 El propietario confirmó la revisión visual manual en Chrome: «Ya lo revise, esta correcto». Se acepta como evidencia manual y se cierra la fase 1. No se repitieron pruebas automáticas: solo cambió documentación; se conservan los resultados anteriores.
+
+## Fase 2 — backend y seguridad inicial (2026-12-01)
+- Flutter 3.47.8 / Dart 3.13.7 verificados antes de instalar. Base de fase 1: 9 pruebas aprobadas.
+- Dependencias resueltas: supabase_flutter 2.18.3 y flutter_secure_storage 11.2.0, sin upgrade general.
+- dart format lib test: correcto. flutter analyze: sin incidencias.
+- flutter test: 13 aprobadas y 1 omitida intencionalmente (prueba remota opt-in).
+- flutter test test/live_backend_test.dart --dart-define-from-file=config/development.json --dart-define=RUN_LIVE_BACKEND_TEST=true: 1 aprobada. SDK oficial contra Supabase real, clave pública, backend_health correcto y escritura anónima de roles rechazada. El almacenamiento nativo se simula en esta prueba; no se afirma validación de Keystore físico.
+- HTTP directo con clave pública: backend_health correcto; intento de escritura anónima rechazado con 401/403.
+- SQL remoto: 46 aserciones aprobadas con rollback. Incluyen perfil seguro, roles, columnas protegidas, membresías, reservas ajenas, inventario, idempotencia, cancelación, expiración, precios congelados/NaN, entrega y políticas Storage reales.
+- Seed remoto: dos cargas dentro de una transacción dan exactamente dos productos demo; rollback. Recuento posterior: cero usuarios, productos y reservas permanentes de prueba.
+- tools/verify_database.py: reproducción de las cuatro migraciones sobre PostgreSQL 17.5 vacío, 46 aserciones aprobadas, seed sin opt-in rechazado, carga repetida sin duplicados y dos pruebas concurrentes correctas (última unidad y mismo idempotency key). Se observó espera por locks en pg_stat_activity; una sola reserva/detalle y stock cero en ambos casos. Clúster detenido al terminar.
+- Iteraciones del arnés: se corrigió herencia de handles Windows, codificación de SQL vía archivo UTF-8 y un orden de locks artificial que difería del contrato de la RPC. No se alteraron migraciones aplicadas para silenciar estas fallas del arnés.
+- Auditor Supabase: cobertura security/performance/health completa; cinco advertencias intencionales sobre RPC SECURITY DEFINER autenticadas, documentadas en ADR-003. No se declara que no existan advertencias.
+- La compilación inicial Android falló por cachés Kotlin entre C: y D:. Se desactiva incremental en android/gradle.properties según https://kotlinlang.org/docs/gradle-compilation-and-caches.html y la compilación final terminó correctamente (441,1 s), generando build/app/outputs/flutter-apk/app-debug.apk.
+- La compilación inicial web se interrumpió al perder acceso a D:. La repetición final terminó correctamente (207,8 s), generando build/web.
+- Revisión de Android limitada al permiso INTERNET, launcher existente y backup deshabilitado; no se añadieron permisos peligrosos ni servicios propios expuestos.
+
+- Compilaciones finales con --dart-define-from-file=config/development.json; pub get también completado. Web mantiene advertencia de CupertinoIcons transitivo, sin error de compilación; la interfaz usa MaterialIcons. No se ejecutó una nueva revisión visual ni prueba física Android en esta fase.

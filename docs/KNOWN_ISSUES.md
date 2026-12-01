@@ -1,11 +1,12 @@
-# Problemas conocidos
-- No hay Auth, catálogo, reservas ni inventario: fuera del alcance de fase 1.
-- AppInitializer es un gancho sin servicios; no prueba conectividad a Supabase.
-- Supabase resqfood-dev existe, pero Flutter todavía no consume config/development.json.
-- APK debug no equivale a distribución comercial; firma de producción y propiedad del identificador pendientes.
-- Chrome sirve como revisión visual por elección del propietario; ejecución manual Android no realizada.
-- Iconos de arranque web/Android siguen siendo los generados por Flutter; identidad visual interna personalizada.
-- GitHub listo según propietario; no se verificó colaboración remota.
-- Limitación de entorno: escritura y cachés requieren ejecución ampliada. No se cambiaron ACL ni configuración global de Git.
-- Limitación histórica de Computer Use resuelta para el cierre mediante revisión manual del propietario, confirmada el 2026-12-01. No quedan bloqueos de aceptación de fase 1.
-- Build web advierte ausencia de CupertinoIcons en dependencia transitiva; UI actual usa MaterialIcons. Revisar si se introducen iconos Cupertino.
+# Límites y pendientes
+- Pantallas Auth/catálogo/reservas fuera de fase 2.
+- Chrome usa sesión en memoria; persistencia web no implementada.
+- Adaptadores nativos probados con mock; ciclo completo Auth/Keystore en dispositivo pendiente de fase de autenticación.
+- Storage restringe ruta, MIME y 5 MiB; futura subida debe validar/decodificar/reencodificar contenido. No hay antivirus implementado.
+- Cinco advertencias SECURITY DEFINER de RPC autenticadas son intencionales: autorización explícita y sin ejecución anon. Ver SECURITY.md y ADR-003.
+- Se desactivó kotlin.incremental por error comprobado entre raíces C: y D:. No afecta las reglas de negocio; puede ralentizar compilaciones.
+- La compilación anterior web perdió acceso a D: durante la interrupción. La repetición final pasó; no queda un bloqueo de compilación. Ver TESTING.md.
+- Advertencias de versión XML Android SDK/acceso nativo Java y CupertinoIcons transitivo deben distinguirse de errores de compilación. UI usa MaterialIcons.
+- Firma release, identificador comercial y pruebas físicas Android pendientes de etapas posteriores.
+- QA PostgreSQL usa clúster temporal aislado, no conectado a Flutter. Stubs Auth/Storage no sustituyen pruebas remotas; ambos tipos ejecutados.
+- GitHub listo según propietario, sin push automático.

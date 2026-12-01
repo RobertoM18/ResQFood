@@ -1,2 +1,4 @@
 # Migraciones
-No existen migraciones en fase 0. Agregar SQL versionado solo en la fase autorizada; no modificar migraciones aplicadas ni ejecutar contra remoto sin verificar el entorno.
+Aplicar archivos SQL por orden de versión en un proyecto Supabase de desarrollo verificado. Las cuatro migraciones se aplicaron en resqfood-dev; no editarlas retrospectivamente.
+No ejecutar tests/standalone_bootstrap.sql contra Supabase: solo prepara el arnés PostgreSQL temporal.
+El seed no forma parte de las migraciones; requiere opt-in explícito. Ver docs/SUPABASE_SETUP.md.

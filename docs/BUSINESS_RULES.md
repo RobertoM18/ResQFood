@@ -1,5 +1,5 @@
 # Reglas de negocio
-Estado: especificadas, no implementadas en fase 0. Interfaz valida para orientar; servidor es autoridad.
+Estado fase 2: reglas críticas implementadas en constraints, RLS y RPC; las pantallas implementarán sus validaciones al autorizarse. Servidor es autoridad.
 | Regla | Mecanismo previsto y prueba |
 |---|---|
 | RN01 disponibilidad | RPC con bloqueo; concurrencia por última unidad |
@@ -22,4 +22,4 @@ Estado: especificadas, no implementadas en fase 0. Interfaz valida para orientar
 | RN18 transiciones | Máquina de estados servidor; terminales no reversibles por cliente |
 | RN19 no autoentrega | Miembro autorizado y distinto del consumidor; validar en RPC |
 | RN20 stock no negativo | CHECK y bloqueo concurrente |
-Definir estados y ventana exacta de cancelación antes de fase 4 y registrarlos en ADR. Ningún indicador ambiental usará conversiones inventadas; unidades entregadas primero, factores futuros con fuente.
+Estados definidos en ADR-003: confirmed → cancelled/delivered; cancelación antes del inicio del retiro. RN09 usa delivered como requisito de contabilización futura, sin dashboard aún. RN12 exige datos y aceptación en RPC; su presentación visual será obligatoria en la futura pantalla. Ningún indicador ambiental usará conversiones inventadas; unidades entregadas primero, factores futuros con fuente.
