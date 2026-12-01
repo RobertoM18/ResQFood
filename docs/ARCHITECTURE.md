@@ -1,0 +1,8 @@
+# Arquitectura
+Clean Architecture + MVVM + Repository, organizada por funcionalidades.
+Flujo futuro: pantalla → ChangeNotifier ViewModel → contrato de repositorio/caso de uso → implementación data → datasource Supabase → servidor. Respuesta regresa como entidad o error controlado y notifica a la vista.
+Domain contiene entidades y reglas sin dependencias externas; data implementa contratos y transforma modelos/excepciones; presentation representa estado e interacción. Provider inyectará dependencias en app/providers; go_router gestionará navegación en app/router. No se requieren estas capas para una bienvenida estática.
+Estructura actual: lib/main.dart arranca; app/app.dart compone; core/theme/app_theme.dart centraliza Material 3; features/home/presentation/screens contiene bienvenida.
+Estructura incremental: core/config, errors, services, security, utils, widgets según necesidad. Features auth, establishments, products, offers, reservations, business, impact, profile se crean en su fase; cada una usa data/{datasources,models,repositories}, domain/{entities,repositories,usecases}, presentation/{screens,viewmodels,widgets} cuando corresponda. No crear abstracciones vacías.
+assets/{images,icons,illustrations}; supabase/migrations y seed.sql; test e integration_test reservan sus responsabilidades. La navegación futura: Inicio, Explorar, Mis reservas, Mi impacto, Perfil; hoy no se muestra navegación no funcional.
+Tema: verde #206A45, secundario #A8DFA2, cálido #F6F5EE, oferta #F5AD45, texto #202C26, superficie blanca. Ancho limitado, SafeArea y scroll permiten texto ampliado. Añadir imágenes reales autorizadas en catálogo.

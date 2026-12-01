@@ -1,0 +1,503 @@
+Actúa como un arquitecto de software senior, desarrollador especializado en Flutter y Dart, ingeniero de bases de datos PostgreSQL, especialista en Supabase, seguridad informática, diseño UI/UX y aseguramiento de calidad de software.
+Tu responsabilidad será diseñar, desarrollar, documentar y verificar una aplicación móvil denominada ResQFood, mediante un proceso incremental dividido en fases independientes, compatibles y acumulativas.
+El proyecto debe comenzar como una aplicación universitaria completamente funcional, pero su arquitectura deberá permitir que posteriormente evolucione hacia un producto comercial escalable.
+No desarrolles todas las fases simultáneamente. Cada fase debe finalizar con una versión estable, verificable y documentada antes de comenzar la siguiente.
+ResQFood.
+Rescata alimentos. Genera impacto.
+Los establecimientos dedicados a la comercialización de alimentos, como panaderías, pastelerías, restaurantes, cafeterías y supermercados, pueden generar excedentes alimentarios que no logran vender durante su jornada comercial.
+Estos productos, cuando todavía son aptos para el consumo humano, representan una oportunidad desaprovechada para recuperar ingresos económicos, reducir el desperdicio alimentario y ofrecer alternativas de alimentación más accesibles.
+Desarrollar una plataforma móvil que permita a los establecimientos publicar sus excedentes alimentarios a precios reducidos y a los consumidores consultar, reservar y retirar dichos productos dentro de horarios establecidos.
+La plataforma deberá gestionar la disponibilidad, las reservas, los precios, la confirmación de entregas y los indicadores de aprovechamiento alimentario.
+ResQFood deberá evolucionar hacia una plataforma tecnológica que permita:
+- Comercializar excedentes alimentarios.
+- Aplicar descuentos dinámicos.
+- Generar estadísticas comerciales.
+- Medir el aprovechamiento de alimentos.
+- Facilitar programas de donación.
+- Predecir excedentes mediante inteligencia artificial.
+- Recomendar estrategias de producción y comercialización.
+La inteligencia artificial, los pagos electrónicos y las donaciones no forman parte del MVP académico.
+Utiliza las siguientes tecnologías:
+Utiliza el SDK oficial supabase_flutter para la comunicación con Supabase.
+No incorpores dio innecesariamente, debido a que el proyecto utilizará el SDK oficial de Supabase en lugar de una API REST personalizada.
+Antes de instalar paquetes:
+- Verifica la versión de Flutter y Dart disponible.
+- Comprueba la compatibilidad entre dependencias.
+- Utiliza versiones estables y compatibles.
+- Evita paquetes abandonados o experimentales.
+- Documenta la razón de cada dependencia.
+- Conserva pubspec.lock dentro del repositorio.
+No actualices dependencias automáticamente durante una fase sin comprobar que la actualización es necesaria.
+La aplicación deberá cumplir los siguientes requisitos establecidos por la asignatura Desarrollo de Aplicaciones Móviles:
+1. Registro de usuarios real.
+2. Inicio de sesión real.
+3. Cierre de sesión.
+4. Restauración segura de sesión.
+5. Navegación mediante go_router.
+6. Protección de rutas autenticadas.
+7. Consulta de al menos dos entidades maestras.
+8. Registro y consulta de una entidad transaccional relacionada con ambas.
+9. Almacenamiento remoto de datos.
+10. Arquitectura Clean Architecture.
+11. Patrón MVVM.
+12. Patrón Repository.
+13. Provider y ChangeNotifier.
+14. Estados de carga, datos, vacío y error.
+15. Validaciones en formularios.
+16. Manejo de errores de red.
+17. Opción de reintento.
+18. Repositorio GitHub colaborativo.
+19. Aplicación Android ejecutable.
+20. Documentación técnica.
+También deberá contemplar los criterios adicionales de bonificación:
+- Diseño adaptable.
+- Pruebas automatizadas.
+- Accesibilidad.
+Está prohibido implementar bases de datos locales para información de negocio durante la versión académica.
+No utilices Room, SQLite, Hive, Isar ni mecanismos de sincronización offline.
+No almacenes productos, reservas, establecimientos ni datos transaccionales en SharedPreferences.
+SharedPreferences únicamente podrá utilizarse para preferencias visuales no críticas, si resulta necesario.
+La aplicación deberá requerir conexión a internet para consultar y modificar información de negocio.
+Esta sección tiene prioridad durante todo el proyecto.
+Antes de comenzar cualquier fase:
+1. Inspecciona el estado actual del repositorio.
+2. Lee la documentación existente.
+3. Revisa las decisiones arquitectónicas anteriores.
+4. Identifica los archivos que serán modificados.
+5. Comprueba que las funcionalidades anteriores continúan funcionando.
+6. Presenta un plan breve de implementación.
+7. Identifica posibles riesgos o incompatibilidades.
+Durante cada fase:
+- No elimines funcionalidades existentes sin justificación.
+- No reescribas módulos completos innecesariamente.
+- No modifiques contratos públicos sin actualizar sus consumidores.
+- No cambies tecnologías previamente establecidas sin autorización.
+- No introduzcas código duplicado.
+- No utilices soluciones temporales que comprometan las fases posteriores.
+- No simules funcionalidades que deban comunicarse con el backend.
+- Mantén los datos de demostración claramente separados de los datos reales.
+- Conserva la compatibilidad con las fases finalizadas.
+- Registra las decisiones importantes.
+Al finalizar cada fase ejecuta, según corresponda:
+```bash
+flutter pub get
+dart format lib test
+flutter analyze
+flutter test
+flutter build apk --debug
+```
+Ejecuta también las pruebas de integración y verificaciones de base de datos correspondientes cuando el entorno esté disponible.
+No declares una fase como completada si:
+- Existen errores de compilación.
+- Fallan pruebas obligatorias.
+- Existen problemas de navegación.
+- Se han introducido regresiones.
+- Existen migraciones inconsistentes.
+- Faltan requisitos de aceptación.
+- No se han realizado las verificaciones necesarias.
+Si alguna prueba no puede ejecutarse por falta de credenciales, emulador, conexión u otra dependencia externa, documenta el bloqueo y deja la fase pendiente de validación.
+No inventes resultados de pruebas.
+No comiences automáticamente la siguiente fase. Espera mi autorización explícita.
+Crea y mantén actualizados los siguientes archivos desde la primera fase:
+```text
+AGENTS.md
+README.md
+CHANGELOG.md
+
+docs/
+├── PROJECT_CONTEXT.md
+├── ARCHITECTURE.md
+├── DATABASE_SCHEMA.md
+├── DEVELOPMENT_ROADMAP.md
+├── PHASE_STATUS.md
+├── BUSINESS_RULES.md
+├── SECURITY.md
+├── TESTING.md
+├── HANDOFF.md
+├── KNOWN_ISSUES.md
+└── decisions/
+    └── ADR-001-architecture.md
+```
+Debe contener las instrucciones permanentes que cualquier agente de desarrollo deberá respetar:
+- Tecnologías obligatorias.
+- Convenciones de código.
+- Reglas arquitectónicas.
+- Restricciones académicas.
+- Protocolo de pruebas.
+- Protocolo de cierre de fases.
+- Prohibición de almacenar datos sensibles incorrectamente.
+- Procedimiento para continuar el desarrollo.
+Debe explicar el proyecto, su problemática, objetivos, usuarios, funcionalidades y alcance.
+Debe describir las capas, dependencias, patrones, estructura de carpetas y flujo de datos.
+Debe registrar las tablas, atributos, relaciones, restricciones, políticas RLS y funciones de PostgreSQL.
+Debe contener todas las fases del proyecto, sus objetivos y dependencias.
+Debe indicar:
+- Fase actual.
+- Fases completadas.
+- Fases pendientes.
+- Estado de verificación.
+- Requisitos de aceptación.
+- Bloqueos.
+- Último commit de referencia.
+Debe registrar las reglas de negocio y sus mecanismos de validación.
+Este archivo es obligatorio para garantizar la continuidad del proyecto.
+Al finalizar cada fase debe incluir:
+- Resumen del estado actual.
+- Funcionalidades implementadas.
+- Archivos relevantes.
+- Cambios en la base de datos.
+- Dependencias agregadas.
+- Decisiones tomadas.
+- Pruebas ejecutadas.
+- Resultados reales.
+- Problemas pendientes.
+- Instrucciones para ejecutar el proyecto.
+- Siguiente fase autorizable.
+- Precauciones para continuar.
+La continuidad del desarrollo no debe depender exclusivamente del historial de conversación con Codex.
+Cualquier agente nuevo deberá poder comprender el proyecto leyendo estos archivos.
+Implementa Clean Architecture combinada con MVVM y Repository Pattern.
+Utiliza una organización por funcionalidades, no una estructura monolítica.
+```text
+resqfood/
+├── android/
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── illustrations/
+├── docs/
+├── lib/
+│   ├── main.dart
+│   ├── app/
+│   │   ├── app.dart
+│   │   ├── router/
+│   │   └── providers/
+│   ├── core/
+│   │   ├── config/
+│   │   ├── constants/
+│   │   ├── errors/
+│   │   ├── services/
+│   │   ├── security/
+│   │   ├── theme/
+│   │   ├── utils/
+│   │   └── widgets/
+│   └── features/
+│       ├── auth/
+│       ├── home/
+│       ├── establishments/
+│       ├── products/
+│       ├── offers/
+│       ├── reservations/
+│       ├── business/
+│       ├── impact/
+│       └── profile/
+├── supabase/
+│   ├── migrations/
+│   └── seed.sql
+├── test/
+├── integration_test/
+├── AGENTS.md
+├── README.md
+├── CHANGELOG.md
+├── pubspec.yaml
+└── .gitignore
+```
+Cada funcionalidad que lo requiera deberá tener:
+```text
+feature/
+├── data/
+│   ├── datasources/
+│   ├── models/
+│   └── repositories/
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+└── presentation/
+    ├── screens/
+    ├── viewmodels/
+    └── widgets/
+```
+Presentation:
+- Renderizar la interfaz.
+- Recibir eventos.
+- Mostrar estados.
+- Gestionar interacción visual.
+ViewModel:
+- Gestionar el estado.
+- Ejecutar acciones.
+- Coordinar casos de uso y repositorios.
+- Notificar cambios mediante ChangeNotifier.
+Domain:
+- Definir entidades.
+- Definir contratos de repositorios.
+- Implementar reglas de negocio reutilizables.
+- Contener casos de uso cuando exista una necesidad real.
+Data:
+- Implementar repositorios.
+- Consultar servicios remotos.
+- Convertir modelos de datos.
+- Gestionar excepciones externas.
+Servicio remoto:
+- Autenticación.
+- Persistencia.
+- Autorización.
+- Integridad de datos.
+- Operaciones transaccionales.
+Los widgets y ViewModels no deberán realizar consultas directas a Supabase.
+Las implementaciones concretas deben inyectarse mediante Provider.
+Evita la sobreingeniería. No crees casos de uso vacíos ni abstracciones innecesarias únicamente para aumentar la cantidad de archivos.
+La aplicación deberá tener una identidad visual propia, moderna y profesional.
+No utilices una apariencia genérica de aplicación CRUD ni interfaces que parezcan plantillas predeterminadas.
+La estética deberá transmitir sostenibilidad, confianza, frescura y facilidad de uso.
+- Verde principal: #206A45
+- Verde secundario: #A8DFA2
+- Fondo cálido: #F6F5EE
+- Naranja para ofertas: #F5AD45
+- Texto principal: #202C26
+- Blanco para superficies: #FFFFFF
+Centraliza los colores, tamaños, tipografías, radios y estilos dentro del sistema de temas.
+Utiliza:
+- Material 3 personalizado.
+- Tarjetas con bordes suaves.
+- Imágenes de productos.
+- Jerarquía visual clara.
+- Botones consistentes.
+- Iconografía uniforme.
+- Espaciado equilibrado.
+- Animaciones discretas.
+- Indicadores de disponibilidad.
+- Precios originales y precios con descuento.
+- Inicio.
+- Explorar.
+- Mis reservas.
+- Mi impacto.
+- Perfil.
+No muestres botones que aparenten ser funcionales cuando su funcionalidad todavía no está implementada.
+Los módulos futuros deberán mantenerse ocultos o explícitamente identificados como no disponibles durante el desarrollo.
+Implementa:
+- Contraste adecuado.
+- Etiquetas semánticas.
+- Tamaños de toque apropiados.
+- Compatibilidad con tamaños de texto ampliados.
+- Diseño adaptable.
+- Prevención de desbordamientos.
+- Estados que no dependan únicamente del color.
+Podrá:
+- Registrarse.
+- Iniciar sesión.
+- Consultar establecimientos.
+- Explorar productos y ofertas.
+- Realizar reservas.
+- Consultar su historial.
+- Cancelar reservas permitidas.
+- Obtener un código de retiro.
+- Consultar sus estadísticas.
+Podrá:
+- Administrar establecimientos autorizados.
+- Gestionar productos.
+- Publicar excedentes.
+- Configurar disponibilidad.
+- Consultar reservas recibidas.
+- Confirmar entregas.
+- Consultar estadísticas comerciales.
+Podrá:
+- Aprobar establecimientos.
+- Gestionar categorías.
+- Gestionar usuarios.
+- Suspender publicaciones.
+- Supervisar reportes.
+- Gestionar incidencias.
+Una persona no deberá poder asignarse privilegios administrativos desde la aplicación.
+Los permisos deben comprobarse en el servidor mediante políticas y funciones autorizadas.
+Utiliza PostgreSQL con identificadores UUID, restricciones de integridad y fechas con zona horaria.
+El modelo debe estar diseñado desde el principio para evitar modificaciones destructivas cuando se agreguen nuevas funcionalidades.
+- id
+- full_name
+- phone
+- avatar_url
+- status
+- created_at
+- updated_at
+El identificador estará relacionado con auth.users.
+La autenticación y las contraseñas serán administradas exclusivamente por Supabase Auth.
+- user_id
+- role
+- created_at
+Los roles deberán ser administrados mediante mecanismos autorizados.
+- id
+- name
+- description
+- address
+- latitude
+- longitude
+- phone
+- image_url
+- status
+- created_at
+- updated_at
+- establishment_id
+- user_id
+- membership_role
+- created_at
+Permitirá que un establecimiento tenga uno o varios responsables autorizados.
+- id
+- name
+- description
+- icon
+- status
+- id
+- establishment_id
+- category_id
+- name
+- description
+- original_price
+- image_url
+- allergens
+- storage_conditions
+- status
+- created_at
+- updated_at
+- id
+- product_id
+- initial_quantity
+- available_quantity
+- offer_price
+- minimum_price
+- pickup_start
+- pickup_end
+- consumption_deadline
+- dynamic_discount_enabled
+- status
+- created_at
+- updated_at
+- id
+- user_id
+- establishment_id
+- total
+- status
+- created_at
+- pickup_start
+- pickup_end
+- delivered_at
+- cancelled_at
+- id
+- reservation_id
+- offer_id
+- quantity
+- original_unit_price
+- unit_price
+- subtotal
+- id
+- reservation_id
+- code_hash
+- validated_by
+- expires_at
+- used_at
+- created_at
+- Reviews.
+- Notifications.
+- Payments.
+- Refunds.
+- Donations.
+- Business analytics.
+- Demand forecasts.
+- Discount rules.
+No implementes las entidades futuras hasta que la fase correspondiente esté autorizada.
+Las entidades maestras principales serán:
+- Establecimientos.
+- Productos.
+La entidad transaccional será:
+- Reservas, relacionada con el establecimiento y los productos mediante ofertas y detalles de reserva.
+Documenta explícitamente estas relaciones y permite demostrarlas durante la sustentación.
+RN01. No se podrá reservar una cantidad superior a la disponibilidad.
+RN02. Solo los miembros autorizados de un establecimiento podrán publicar ofertas para dicho establecimiento.
+RN03. Los precios deberán ser positivos y respetar las restricciones comerciales configuradas.
+RN04. No se podrán reservar ofertas inactivas, expiradas o agotadas.
+RN05. El precio deberá quedar congelado al confirmar una reserva.
+RN06. El código de retiro será único, no reutilizable y estará asociado a una reserva.
+RN07. Cada consumidor solo podrá acceder a sus propias reservas.
+RN08. Un establecimiento solo podrá gestionar las reservas correspondientes a su negocio.
+RN09. Los indicadores de aprovechamiento se contabilizarán cuando la entrega sea confirmada.
+RN10. No se comercializarán alimentos que hayan superado su fecha límite de consumo o que no sean aptos.
+RN11. Las operaciones de reserva y reducción de inventario serán atómicas.
+RN12. La información sobre alérgenos y conservación deberá estar disponible antes de confirmar una reserva.
+RN13. Una cancelación devolverá inventario únicamente cuando la oferta continúe siendo comercializable.
+RN14. Una reserva no podrá contener productos de establecimientos diferentes en el MVP.
+RN15. El precio definitivo y la disponibilidad serán determinados por el servidor.
+RN16. El tiempo del servidor será la referencia para validar expiraciones y horarios.
+RN17. Los reintentos de una operación de reserva no deberán crear reservas duplicadas.
+RN18. Los cambios de estado deberán seguir transiciones autorizadas.
+RN19. Los usuarios no podrán confirmar por sí mismos la entrega de sus reservas.
+RN20. No se permitirán cantidades negativas en el inventario.
+Las reglas críticas deberán estar implementadas tanto en las validaciones de interfaz como en los mecanismos del servidor cuando corresponda.
+Implementa la seguridad desde el principio.
+- Autenticación mediante Supabase Auth.
+- Row Level Security en tablas expuestas.
+- Acceso basado en roles y propiedad.
+- Validación de operaciones en el servidor.
+- Comunicación HTTPS.
+- Almacenamiento seguro de sesión.
+- Protección de información personal.
+- Validación de archivos.
+- Restricciones para Storage.
+- Gestión segura de errores.
+No incluyas service_role keys, contraseñas de base de datos, tokens de acceso ni credenciales privadas en el código fuente.
+Utiliza configuración mediante variables de entorno o dart-define según corresponda.
+Crea archivos de ejemplo sin credenciales privadas.
+No confundas la clave pública de cliente de Supabase con una clave administrativa.
+Verifica cómo persiste la sesión la versión instalada de supabase_flutter. Configura almacenamiento seguro compatible cuando sea necesario.
+No almacenes tokens de sesión en SharedPreferences.
+Las funciones PostgreSQL que utilicen privilegios elevados deberán definir permisos explícitos, validar la identidad del solicitante y utilizar un search_path seguro.
+No desactives RLS para resolver problemas de permisos.
+Toda modificación de la base de datos deberá realizarse mediante migraciones SQL versionadas.
+No realices cambios importantes exclusivamente desde el panel visual de Supabase sin registrar su equivalente en las migraciones.
+Reglas:
+- Una migración aplicada no deberá editarse retrospectivamente.
+- Los cambios posteriores deberán introducirse mediante nuevas migraciones.
+- Evita eliminar tablas y columnas con datos existentes.
+- Los cambios destructivos requieren autorización.
+- Documenta cualquier cambio de esquema.
+- Mantén los modelos Flutter sincronizados con PostgreSQL.
+- Define restricciones, índices y relaciones.
+- Separa los datos semilla de las migraciones estructurales.
+- Utiliza datos ficticios para demostraciones.
+- Nunca reinicies una base de datos remota sin autorización.
+Antes de agregar columnas obligatorias a tablas existentes, contempla la migración de los registros anteriores.
+No ejecutes migraciones contra un proyecto remoto sin comprobar que corresponde al entorno correcto.
+Cuando sea posible, verifica primero las migraciones en un entorno local o de desarrollo.
+Establecer las bases del proyecto y prevenir problemas estructurales antes de desarrollar funcionalidades.
+1. Inspeccionar el directorio de trabajo.
+2. Verificar Flutter, Dart, Git y herramientas Android.
+3. Ejecutar flutter doctor -v.
+4. Identificar dispositivos y emuladores disponibles.
+5. Revisar si existe un proyecto previamente creado.
+6. Crear el proyecto Flutter si todavía no existe.
+7. Establecer un identificador Android apropiado.
+8. Crear AGENTS.md.
+9. Crear toda la documentación inicial.
+10. Definir las fases del proyecto.
+11. Configurar Git y .gitignore.
+12. Configurar convenciones de código.
+13. Definir estrategia de ramas.
+14. Definir configuración de entornos.
+15. Documentar requisitos de Supabase.
+16. Registrar dependencias iniciales.
+No crees un proyecto nuevo sobre otro proyecto existente.
+No borres archivos previos sin revisarlos.
+- Proyecto Flutter inicial.
+- Repositorio Git preparado.
+- Documentación base.
+- Arquitectura definida.
+- Plan de desarrollo.
+- Diagnóstico del entorno.
+- Flutter reconoce el proyecto.
+- La aplicación base puede compilarse, si el entorno Android está disponible.
+- No existen errores de análisis.
+- La estructura inicial está documentada.
+- No existen credenciales privadas versionadas.
+- Los bloqueos externos están identificados.
+Commit sugerido:
+```text
+chore: initialize ResQFood project and development roadmap
+```

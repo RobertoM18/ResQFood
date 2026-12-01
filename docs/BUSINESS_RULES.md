@@ -1,0 +1,25 @@
+# Reglas de negocio
+Estado: especificadas, no implementadas en fase 0. Interfaz valida para orientar; servidor es autoridad.
+| Regla | Mecanismo previsto y prueba |
+|---|---|
+| RN01 disponibilidad | RPC con bloqueo; concurrencia por última unidad |
+| RN02 publicación autorizada | RLS y membresía; usuario ajeno rechazado |
+| RN03 precios positivos | CHECK y servidor; límites comerciales |
+| RN04 oferta activa | RPC verifica estado, stock y expiración |
+| RN05 congelar precio | Detalles guardan precios servidor; cambios posteriores no alteran reserva |
+| RN06 código único/no reusable | Hash único, vencimiento y consumo atómico |
+| RN07 reserva propia | RLS; lectura cruzada denegada |
+| RN08 negocio propio | Membresía y RLS; otro negocio denegado |
+| RN09 impacto tras entrega | Agregar solo entregadas, evitar doble conteo |
+| RN10 aptitud/consumo | Publicación responsable, límite servidor; expiradas bloqueadas |
+| RN11 atomicidad | Transacción inventario/reserva; rollback ante fallo |
+| RN12 alérgenos/conservación | Datos visibles antes de confirmar |
+| RN13 devolución de stock | Cancelación atómica solo si comercializable; doble cancelación no duplica stock |
+| RN14 un establecimiento | Validación servidor de todas las ofertas |
+| RN15 precio/disponibilidad | Recalcular servidor, ignorar valores del cliente |
+| RN16 hora servidor | now() y timestamptz, probar bordes de horario |
+| RN17 idempotencia | Clave por usuario y solicitud, reintentos sin duplicados |
+| RN18 transiciones | Máquina de estados servidor; terminales no reversibles por cliente |
+| RN19 no autoentrega | Miembro autorizado y distinto del consumidor; validar en RPC |
+| RN20 stock no negativo | CHECK y bloqueo concurrente |
+Definir estados y ventana exacta de cancelación antes de fase 4 y registrarlos en ADR. Ningún indicador ambiental usará conversiones inventadas; unidades entregadas primero, factores futuros con fuente.

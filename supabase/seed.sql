@@ -1,0 +1,1 @@
+-- Fase 0: sin datos ni esquema desplegado. Solo datos ficticios cuando se autorice el catálogo.

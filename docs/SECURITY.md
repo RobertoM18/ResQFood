@@ -1,0 +1,8 @@
+# Seguridad
+Fase 0 no usa backend, credenciales ni persistencia de sesión. No se afirma que exista autorización implementada.
+En fase 1 usar supabase_flutter y verificar código/documentación de la versión instalada: reemplazar persistencia de tokens si usa SharedPreferences por adaptador seguro compatible. Probar escritura/lectura/borrado, reinicio, expiración, refresh, cierre y sesión revocada. No persistir negocio.
+Config futura mediante --dart-define-from-file=config/development.json. Ejemplo sin credenciales en config/environment.example.json; actualmente no consumido. La clave pública de cliente no es un secreto administrativo ni reemplaza RLS. Nunca service_role ni contraseñas en APK. Separar proyectos desarrollo/producción, no solo archivos.
+Supabase requerido: proyecto de desarrollo identificado, URL HTTPS y clave pública, configuración Auth/confirmación email/redirects, límites de uso, PostgreSQL y pruebas RLS. Storage se configurará solo al implementar imágenes: buckets/políticas, MIME, tamaño, propiedad y contenido. Sin buckets públicos para datos personales.
+Funciones elevadas con auth.uid(), autorización explícita, search_path seguro y GRANT mínimo. Nunca confiar en rol, precio, fecha ni propiedad enviados por cliente.
+Evitar datos personales/tokens en logs o mensajes; errores controlados. Android release requiere firma privada fuera del repo; firma debug generada no es distribución comercial. Revisar copias de seguridad/extracción del almacenamiento seguro al implementarlo.
+Migraciones locales primero cuando existan herramientas; verificar identificador remoto antes de aplicar. Ninguna operación remota realizada en fase 0.

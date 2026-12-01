@@ -1,0 +1,12 @@
+# Diagnóstico del entorno — 2026-12-01
+- Directorio inicialmente vacío, sin Git ni aplicación previa; no había funcionalidades que verificar.
+- Flutter 3.47.8 stable, revisión 737ba8f885; Dart 3.13.7; Git 2.43.0.windows.1.
+- flutter doctor -v: Flutter, Windows, Android toolchain, Chrome, dispositivos y red correctos.
+- Android SDK 37.0.0; build-tools 37.0.0; licencias aceptadas; Java 25.0.2 de Android Studio.
+- Visual Studio ausente: solo afecta plataforma Windows, fuera de alcance.
+- flutter devices: Windows, Chrome y Edge; ningún Android conectado.
+- flutter emulators: Small_Phone disponible, no iniciado durante diagnóstico.
+- adb no estaba en PATH; SDK contiene las herramientas Android.
+- El sandbox denegó escrituras incluso en el proyecto y bloqueó comandos Flutter. Ejecución con permisos ampliados permitió crear archivos y utilizar cachés del SDK. No se modificaron ACL ni configuración global de Git.
+- Git en contexto restringido puede exigir safe.directory: usar git -c safe.directory=D:/ProyectosFlutter/ResQFood <comando> para este directorio verificado.
+- pub get informó versiones transitivas más nuevas incompatibles con restricciones actuales; se conservaron las compatibles del SDK, sin upgrade.
