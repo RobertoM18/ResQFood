@@ -5,3 +5,12 @@
 - Pruebas de bienvenida y adaptación a texto ampliado.
 - Configuración ejemplo sin credenciales; no hay backend implementado.
 - Verificación final: análisis sin incidencias, dos pruebas aprobadas y APK debug compilado; fase 0 cerrada.
+- Proyecto Supabase resqfood-dev creado en HACK/us-east-1 y verificado saludable; configuración pública local excluida de Git. Sin cambios de esquema ni integración Flutter.
+- Soporte web y ejecución de bienvenida verificada en Chrome; metadatos web adaptados a ResQFood.
+
+## Fase 1 — arquitectura base y sistema de diseño
+- Material 3, paleta, tipografía y medidas centralizadas.
+- Nueve componentes reutilizables, validación de formularios y errores seguros.
+- Provider/ChangeNotifier para arranque con reintento; go_router para bienvenida, propósito y fallback.
+- Pruebas de navegación, inicialización, formularios y componentes con texto 2x.
+- Roadmap actualizado según alcance explícito; sin Auth ni cambios de base de datos.

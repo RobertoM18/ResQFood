@@ -1,14 +1,22 @@
-# Continuidad — fase 0
-## Estado y funcionalidades
-Base Flutter Android, bienvenida ResQFood, Material 3 centralizado, scroll/ancho adaptable y texto ampliado probado. No existe autenticación, navegación protegida ni datos remotos todavía.
-## Archivos relevantes
-AGENTS.md contiene reglas permanentes. lib/main.dart, app/app.dart, core/theme/app_theme.dart y features/home/presentation/screens/welcome_screen.dart componen la app. test/app_test.dart contiene dos pruebas. Leer todos los docs, especialmente PHASE_STATUS, TESTING y ADR-001. USER_REQUIREMENTS.txt conserva el encargo completo.
-## Datos y dependencias
-Sin cambios remotos ni migraciones estructurales. supabase/seed.sql está vacío salvo comentario. Flutter, flutter_test y flutter_lints del SDK inicial; sin paquetes adicionales. pubspec.lock se conserva.
-## Decisiones
-Clean Architecture/MVVM/Repository por funcionalidad; Provider, go_router y Supabase en fase 1. Sin clases vacías para la pantalla estática. Negocio exclusivamente remoto. Identificador ec.edu.resqfood.
-## Verificaciones y pendientes
-Leer TESTING para resultados reales y ENVIRONMENT para diagnóstico. Análisis inicial y final correctos, dos pruebas aprobadas tras corregir desplazamiento del test y APK debug compilado en 209,9 s. Fase 0 completada. Commit de referencia de implementación: 974688d; cierre documental en commit posterior. No se realizó prueba manual en Android. No se ejecutaron flujos remotos inexistentes.
-## Ejecutar y continuar
-flutter pub get; iniciar emulador o conectar Android; flutter devices; flutter run -d <id>. Esta versión no requiere credenciales. No usar el ejemplo de entorno como configuración operativa.
-Siguiente fase autorizable: 1, autenticación y navegación protegida, solo tras cierre de fase 0 y autorización explícita. Verificar versiones actuales antes de instalar paquetes; investigar persistencia del SDK y configurar almacenamiento seguro sin tokens en SharedPreferences. Pedir destino Supabase y GitHub cuando sean necesarios; no inventarlos. No tocar producción ni publicar sin destino autorizado.
+# Continuidad — fase 1
+## Alcance
+Fase 0 aprobada. El propietario redefine fase 1 como arquitectura base y sistema de diseño, reemplazando el plan inicial de Auth. No continuar automáticamente.
+## Implementación
+Material 3 y tokens, Roboto, nueve componentes compartidos, errores seguros, validación requerida, Provider/ChangeNotifier para arranque, go_router para / y /about con fallback. Bienvenida y propósito son pantallas reales sin acciones comerciales ficticias.
+Código en lib; web se usa solo para iniciar Chrome. AppInitializer no inicializa ningún servicio remoto todavía; es el punto de extensión para fases futuras. No hay autenticación simulada.
+## Archivos
+app/providers, app/router, core/theme, core/errors, core/services, core/utils, core/widgets y features/home/presentation/screens. test/app_test.dart y test/design_system_test.dart. Ver DESIGN_SYSTEM.md y ADR-002.
+Carpetas domain/data reservadas sin contratos ni casos de uso vacíos. Inyectar repositorios reales en las futuras funcionalidades.
+## Dependencias
+provider 6.1.5+1 y go_router 18.1.5 fijadas, resueltas con Flutter 3.47.8/Dart 3.13.7. pubspec.lock conserva resolución, sin upgrade general. Provider gestiona inyección/ciclo de vida; go_router rutas declarativas y direcciones desconocidas.
+## Base de datos
+Ninguna migración ni modificación remota. Configuración de desarrollo local ignorada por Git. Supabase no se consume en Flutter. GitHub listo según propietario.
+## Pruebas
+Ver TESTING.md y PHASE_STATUS.md para resultados finales; no confundir pruebas con precios ficticios de componentes con datos de negocio.
+## Ejecución
+flutter pub get; flutter run -d chrome --web-port 7358. Android: flutter run -d <id>. Compilar con flutter build apk --debug. No requiere credenciales en esta fase.
+## Precauciones
+No introducir persistencia local de negocio. Implementar sesión segura antes de conectar Auth; Chrome y Android requerirán revisar almacenamiento específico. Mantener reglas de negocio en servidor. Siguiente fase por autorizar, no iniciar por inferencia.
+
+## Resultado de esta entrega
+9 pruebas aprobadas, análisis limpio, compilaciones Android/web exitosas y Chrome ejecutándose en puerto 7358. Inspección visual automática bloqueada por verificación de URL de la herramienta; fase pendiente de validación visual final. Revisar bienvenida y navegación a propósito y retorno antes de cerrar. No se simuló ni se implementó autenticación.

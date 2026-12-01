@@ -1,18 +1,18 @@
 # Estado de fases
-Fecha de cierre: 2026-12-01.
-Fase actual: 0 — fundamentos, completada dentro de su alcance.
-Fases completadas: 0. Fases 1–10 pendientes y no autorizadas.
+Fase 0 completada y aprobada por el propietario.
+Fase 1 autorizada: arquitectura base y sistema de diseño. Implementación terminada; pendiente de validación visual final en Chrome.
 
-## Aceptación verificada
-- Proyecto reconocido por Flutter 3.47.8 / Dart 3.13.7.
-- Android ec.edu.resqfood; APK debug compilado correctamente (209,9 s).
-- flutter pub get y dart format lib test correctos.
-- flutter analyze: No issues found, incluida repetición final tras ajustar prueba.
-- flutter test: 2 pruebas aprobadas.
-- Arquitectura, estructura, entornos, reglas y fases documentados; Git local main preparado.
-- pubspec.lock versionado, configuración privada ignorada, sin credenciales privadas incorporadas.
+## Aceptación
+- Inicio: flutter run -d chrome --web-port 7358 compiló y conectó con Chrome.
+- Tema: Material 3, tokens y tipografía centralizados.
+- Rutas: bienvenida, propósito y ruta desconocida probadas con recuperación.
+- Componentes: nueve reutilizables, formularios y estados incluidos.
+- Adaptación: pruebas a 320/600/1280 px con texto 2x sin excepciones de layout.
+- Análisis: sin incidencias. Pruebas: 9 aprobadas.
+- Compilación: APK debug y web generados; repetición final de APK correcta (99,4 s), incluyendo la corrección de PriceDisplay.
+- Revisión visual automática: bloqueada; Computer Use no pudo determinar con confianza la URL de Chrome en Windows y se detuvo. No afirmar que se inspeccionó visualmente esta nueva versión.
 
-Commit de referencia de implementación: 974688d (chore: initialize ResQFood project and development roadmap). El commit de cierre documental posterior se consulta con git log -1; evita una referencia circular al propio hash.
-Bloqueos de fase 0: ninguno. Límites de verificación: no se ejecutó manualmente en dispositivo Android; no hay backend ni migraciones que integrar en esta fase. La aceptación de fase 0 exige compilación, no flujos aún inexistentes.
-Pendientes futuros: destino GitHub y colaboradores; proyecto Supabase de desarrollo y configuración pública; prueba manual Android antes de aceptar flujos de fase 1.
-No avanzar automáticamente. Próxima fase autorizable: 1, Auth real, persistencia segura y navegación protegida.
+No se marca cerrada hasta validar visualmente la bienvenida y el recorrido Conoce ResQFood → Volver al inicio en Chrome. Esto no invalida las pruebas de navegación automatizadas.
+GitHub confirmado listo; Supabase existente sin modificaciones de esta fase. Auth, reservas e inventario fuera de alcance.
+Referencia previa: 2c51416. Commit de implementación: consultar git log por el título feat: establecer la arquitectura de la aplicación y el sistema de diseño.
+Siguiente fase no iniciada; requiere autorización explícita tras cierre. Roadmap revisado en ADR-002.

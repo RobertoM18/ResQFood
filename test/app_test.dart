@@ -5,6 +5,7 @@ import 'package:resqfood/app/app.dart';
 void main() {
   testWidgets('Identidad y alcance inicial visibles', (tester) async {
     await tester.pumpWidget(const ResQFoodApp());
+    await tester.pumpAndSettle();
     expect(find.text('ResQFood'), findsOneWidget);
     expect(find.textContaining('todavía no están disponibles'), findsOneWidget);
   });
@@ -16,6 +17,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(const ResQFoodApp());
+    await tester.pumpAndSettle();
     await tester.ensureVisible(
       find.textContaining('todavía no están disponibles'),
     );

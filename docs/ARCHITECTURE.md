@@ -1,8 +1,16 @@
 # Arquitectura
-Clean Architecture + MVVM + Repository, organizada por funcionalidades.
-Flujo futuro: pantalla → ChangeNotifier ViewModel → contrato de repositorio/caso de uso → implementación data → datasource Supabase → servidor. Respuesta regresa como entidad o error controlado y notifica a la vista.
-Domain contiene entidades y reglas sin dependencias externas; data implementa contratos y transforma modelos/excepciones; presentation representa estado e interacción. Provider inyectará dependencias en app/providers; go_router gestionará navegación en app/router. No se requieren estas capas para una bienvenida estática.
-Estructura actual: lib/main.dart arranca; app/app.dart compone; core/theme/app_theme.dart centraliza Material 3; features/home/presentation/screens contiene bienvenida.
-Estructura incremental: core/config, errors, services, security, utils, widgets según necesidad. Features auth, establishments, products, offers, reservations, business, impact, profile se crean en su fase; cada una usa data/{datasources,models,repositories}, domain/{entities,repositories,usecases}, presentation/{screens,viewmodels,widgets} cuando corresponda. No crear abstracciones vacías.
-assets/{images,icons,illustrations}; supabase/migrations y seed.sql; test e integration_test reservan sus responsabilidades. La navegación futura: Inicio, Explorar, Mis reservas, Mi impacto, Perfil; hoy no se muestra navegación no funcional.
-Tema: verde #206A45, secundario #A8DFA2, cálido #F6F5EE, oferta #F5AD45, texto #202C26, superficie blanca. Ancho limitado, SafeArea y scroll permiten texto ampliado. Añadir imágenes reales autorizadas en catálogo.
+Clean Architecture + MVVM + Repository, por funcionalidad. Presentation depende de domain; data implementa contratos de domain. Ninguna pantalla ni ViewModel consulta Supabase. Domain no depende de Flutter.
+Implementado en fase 1:
+- main.dart: punto de entrada.
+- app/app.dart: MaterialApp.router, ciclo de vida del router y selección visual del arranque.
+- app/providers: inyección de AppInitializer y StartupViewModel mediante Provider; estados loading/ready/error con ChangeNotifier.
+- app/router: / (bienvenida), /about (propósito), recuperación de ruta inexistente.
+- core/theme: tokens, Material 3 y tipografía; core/widgets: nueve componentes compartidos.
+- core/errors: AppFailure y AppException sin filtrar mensajes internos; timeout clasificado, adaptadores externos futuros traducirán errores específicos.
+- core/services: gancho de inicialización; actualmente sin backend.
+- core/utils: validación de campo obligatorio.
+- features/home/presentation/screens: bienvenida e información reales.
+Carpetas reservadas: core/config, constants, security; home/data/{datasources,models,repositories}; home/domain/{entities,repositories}; home/presentation/{viewmodels,widgets}. No se crean casos de uso ni repositorios sin comportamiento. Las demás features aparecerán en su fase.
+Flujo futuro de negocio: pantalla → ViewModel → contrato/caso de uso → repositorio data → servicio remoto. Provider será el punto de composición.
+No se usan bases locales de negocio ni autenticación simulada. La app no inicia Supabase todavía. El entorno remoto está documentado en SUPABASE_SETUP.md.
+Sistema visual en DESIGN_SYSTEM.md. Decisiones: ADR-001 y ADR-002, que modifica el alcance numerado inicial. Código compartido Android/Chrome en lib; web solo arranque.

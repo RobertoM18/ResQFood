@@ -10,3 +10,5 @@ SQL solo mediante migraciones versionadas; nunca editar una aplicada. Funciones 
 Antes del cierre: flutter pub get; dart format lib test; flutter analyze; flutter test; flutter build apk --debug. Ejecutar integración/SQL cuando existan y el entorno lo permita. Registrar resultados reales, regresiones y bloqueos; fase pendiente si faltan verificaciones obligatorias. No inventar resultados.
 Actualizar CHANGELOG y todos los documentos afectados, especialmente PHASE_STATUS y HANDOFF. No eliminar funcionalidades, cambiar contratos sin consumidores ni cambiar tecnologías sin autorización. La próxima fase exige autorización explícita.
 Git: ramas feature/<tema>, fix/<tema>, docs/<tema>; main estable; commits convencionales y revisión por PR. No subir secretos ni publicar repositorio sin destino autorizado.
+
+Alcance vigente: fase 1 es arquitectura base y sistema de diseño (ADR-002). No implementar Auth, inventario ni reservas en ella. Desarrollar en lib; usar Chrome para ejecución visual.

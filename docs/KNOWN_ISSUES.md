@@ -1,9 +1,11 @@
 # Problemas conocidos
-- Sin bloqueos de compilación: APK debug generado; análisis y dos pruebas correctos.
-- No hay Android conectado; emulador Small_Phone disponible. Prueba manual de ejecución pendiente.
-- Falta Visual Studio solo para Windows; fuera del alcance Android.
-- GitHub remoto/colaboradores pendientes de destino autorizado. No se ha publicado código.
-- Backend y configuración Auth aún no implementados por alcance de fase 0. No hay funciones comerciales disponibles.
-- Nombre de paquete ec.edu.resqfood provisional académico; verificar propiedad antes de distribución comercial.
-- Firma release sigue usando configuración debug generada por Flutter; no distribuir como producción.
-- En sandbox hubo denegaciones de escritura y bloqueo del SDK; ejecución ampliada permitió trabajo. Git requiere excepción por comando para directorio sin metadatos de propiedad.
+- No hay Auth, catálogo, reservas ni inventario: fuera del alcance de fase 1.
+- AppInitializer es un gancho sin servicios; no prueba conectividad a Supabase.
+- Supabase resqfood-dev existe, pero Flutter todavía no consume config/development.json.
+- APK debug no equivale a distribución comercial; firma de producción y propiedad del identificador pendientes.
+- Chrome sirve como revisión visual por elección del propietario; ejecución manual Android no realizada.
+- Iconos de arranque web/Android siguen siendo los generados por Flutter; identidad visual interna personalizada.
+- GitHub listo según propietario; no se verificó colaboración remota.
+- Limitación de entorno: escritura y cachés requieren ejecución ampliada. No se cambiaron ACL ni configuración global de Git.
+- Validación visual final de fase 1 pendiente: Computer Use bloqueó inspección al no poder determinar la URL de Chrome; no es un error de compilación de la app.
+- Build web advierte ausencia de CupertinoIcons en dependencia transitiva; UI actual usa MaterialIcons. Revisar si se introducen iconos Cupertino.

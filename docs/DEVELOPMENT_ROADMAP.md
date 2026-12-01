@@ -1,16 +1,14 @@
-# Plan incremental
-Cada fase depende de la anterior validada, exige documentación y autorización explícita antes de empezar.
-| Fase | Alcance y aceptación |
+# Plan incremental revisado
+La instrucción del propietario para fase 1 sustituye la numeración previa. Cada fase requiere autorización explícita; no avanzar automáticamente.
+| Fase | Objetivo |
 |---|---|
-| 0 actual | Entorno, Flutter Android, Git local, arquitectura, documentación, bienvenida; análisis, pruebas y APK correctos |
-| 1 | Supabase Auth real, registro/login/logout, restauración segura sin SharedPreferences, Provider y go_router, rutas protegidas, errores y reintentos; pruebas de sesión |
-| 2 | Migraciones de perfiles/roles/miembros/categorías/establecimientos/productos, RLS y catálogo remoto; demostrar consulta de ambas maestras y aislamiento |
-| 3 | Ofertas e inventario por miembros autorizados, precios y horarios servidor, alérgenos/conservación; pruebas de permisos |
-| 4 | Reservas y detalles, RPC atómica con idempotencia y bloqueo de inventario, historial/cancelación/códigos de retiro; pruebas concurrentes y RLS |
-| 5 | Confirmación por negocio, impacto basado en entregas, administración autorizada y estadísticas básicas; pruebas de transiciones |
-| 6 | Cierre académico: integración Android, accesibilidad, red, GitHub colaborativo, documentación y sustentación completa |
-| 7 futura | Preparación comercial y operación: observabilidad, rendimiento, despliegue y seguridad; alcance por autorizar |
-| 8 futura | Descuentos dinámicos configurables y analítica avanzada |
-| 9 futura | Pagos/reembolsos y donaciones, cada módulo con autorización propia |
-| 10 futura | Predicción de excedentes y recomendaciones de producción; evidencia y evaluación de modelos |
-Fases 7–10 no autorizadas y fuera del MVP. No crear sus entidades ahora.
+| 0 aprobada | Entorno, proyecto Android, Git, documentación y diagnóstico; soporte Chrome añadido por petición |
+| 1 actual | Arquitectura base, Material 3, nueve componentes, errores/estados, Provider, go_router, formularios, adaptación y arranque |
+| 2 propuesta | Integración Supabase y Auth real, sesión segura, rutas protegidas y pruebas; alcance pendiente de autorización |
+| 3 propuesta | Migraciones, RLS, perfiles/roles/miembros/categorías y catálogo de establecimientos/productos |
+| 4 propuesta | Ofertas, disponibilidad, precios y horarios autorizados por servidor |
+| 5 propuesta | Reservas atómicas, idempotencia, historial, cancelación y retiro |
+| 6 propuesta | Entregas, impacto, administración autorizada y estadísticas |
+| 7 propuesta | Cierre académico: integración, seguridad, accesibilidad, colaboración y sustentación |
+| posteriores | Operación comercial, descuentos avanzados, pagos/donaciones e IA, por autorizaciones independientes |
+Criterios fase 1: arranque, consistencia visual, rutas funcionales, componentes reutilizables, ausencia de desbordamientos evaluados y checks satisfactorios. No reservas, inventario ni autenticación simulada.
