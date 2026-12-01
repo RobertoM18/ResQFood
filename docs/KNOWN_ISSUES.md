@@ -1,5 +1,5 @@
 # Problemas conocidos
-- APK en verificación; consultar PHASE_STATUS y TESTING para resultado final.
+- Sin bloqueos de compilación: APK debug generado; análisis y dos pruebas correctos.
 - No hay Android conectado; emulador Small_Phone disponible. Prueba manual de ejecución pendiente.
 - Falta Visual Studio solo para Windows; fuera del alcance Android.
 - GitHub remoto/colaboradores pendientes de destino autorizado. No se ha publicado código.
