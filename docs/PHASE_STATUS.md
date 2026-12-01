@@ -1,6 +1,6 @@
 # Estado de fases
 Fase 0 completada y aprobada por el propietario.
-Fase 1 autorizada: arquitectura base y sistema de diseño. Implementación terminada; pendiente de validación visual final en Chrome.
+Fase 1 autorizada: arquitectura base y sistema de diseño. Completada y aprobada: validación visual manual confirmada por el propietario el 2026-12-01.
 
 ## Aceptación
 - Inicio: flutter run -d chrome --web-port 7358 compiló y conectó con Chrome.
@@ -12,7 +12,7 @@ Fase 1 autorizada: arquitectura base y sistema de diseño. Implementación termi
 - Compilación: APK debug y web generados; repetición final de APK correcta (99,4 s), incluyendo la corrección de PriceDisplay.
 - Revisión visual automática: bloqueada; Computer Use no pudo determinar con confianza la URL de Chrome en Windows y se detuvo. No afirmar que se inspeccionó visualmente esta nueva versión.
 
-No se marca cerrada hasta validar visualmente la bienvenida y el recorrido Conoce ResQFood → Volver al inicio en Chrome. Esto no invalida las pruebas de navegación automatizadas.
+Cierre: el propietario confirmó «Ya lo revise, esta correcto» tras revisar el listado de validación visual en Chrome. Esta evidencia manual completa la aceptación; no se atribuye la revisión a la herramienta automática.
 GitHub confirmado listo; Supabase existente sin modificaciones de esta fase. Auth, reservas e inventario fuera de alcance.
-Referencia previa: 2c51416. Commit de implementación: consultar git log por el título feat: establecer la arquitectura de la aplicación y el sistema de diseño.
+Referencia previa: 2c51416. Commit de implementación: edda2b7.
 Siguiente fase no iniciada; requiere autorización explícita tras cierre. Roadmap revisado en ADR-002.

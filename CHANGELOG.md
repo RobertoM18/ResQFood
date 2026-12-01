@@ -14,3 +14,4 @@
 - Provider/ChangeNotifier para arranque con reintento; go_router para bienvenida, propósito y fallback.
 - Pruebas de navegación, inicialización, formularios y componentes con texto 2x.
 - Roadmap actualizado según alcance explícito; sin Auth ni cambios de base de datos.
+- Fase 1 cerrada: revisión visual manual en Chrome confirmada por el propietario el 2026-12-01.

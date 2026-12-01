@@ -7,5 +7,5 @@
 - Iconos de arranque web/Android siguen siendo los generados por Flutter; identidad visual interna personalizada.
 - GitHub listo según propietario; no se verificó colaboración remota.
 - Limitación de entorno: escritura y cachés requieren ejecución ampliada. No se cambiaron ACL ni configuración global de Git.
-- Validación visual final de fase 1 pendiente: Computer Use bloqueó inspección al no poder determinar la URL de Chrome; no es un error de compilación de la app.
+- Limitación histórica de Computer Use resuelta para el cierre mediante revisión manual del propietario, confirmada el 2026-12-01. No quedan bloqueos de aceptación de fase 1.
 - Build web advierte ausencia de CupertinoIcons en dependencia transitiva; UI actual usa MaterialIcons. Revisar si se introducen iconos Cupertino.

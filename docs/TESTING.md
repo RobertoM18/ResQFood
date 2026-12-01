@@ -28,3 +28,6 @@ Soporte web añadido por solicitud del propietario. flutter run -d chrome --web-
 - flutter run -d chrome --web-port 7358: inició y conectó (159,6 s).
 - Inspección visual final: no realizada; Computer Use se detuvo por no poder verificar la URL de Chrome en Windows. Validación manual pendiente. Las rutas sí pasaron pruebas widget.
 - No hay integración remota ni SQL en esta fase. No se probaron flujos Auth inexistentes.
+
+## Cierre de fase 1 — 2026-12-01
+El propietario confirmó la revisión visual manual en Chrome: «Ya lo revise, esta correcto». Se acepta como evidencia manual y se cierra la fase 1. No se repitieron pruebas automáticas: solo cambió documentación; se conservan los resultados anteriores.
