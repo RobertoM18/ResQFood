@@ -69,3 +69,4 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - Compilación Android inicial correcta (165,0 s); APK final tras reforzar rutas de imágenes correcto (116,1 s), en build/app/outputs/flutter-apk/app-debug.apk.
 - Compilación web correcta (267,6 s), iniciada antes del último ajuste de imágenes. Advertencia conocida de CupertinoIcons transitivo, sin error. La ejecución Chrome compila el código final desde lib.
 - Tras el ajuste final: dart format correcto, flutter analyze sin incidencias y suite repetida con 38 aprobadas/3 remotas opt-in omitidas. No se modificó pubspec.lock.
+- Ejecución final: flutter run -d chrome --web-port 7358 --no-pub --dart-define-from-file=config/development.json inició y conectó en 61,3 s. Chrome abierto. No se afirma inspección visual autenticada; requiere iniciar sesión y revisar manualmente el catálogo, que actualmente está vacío.
