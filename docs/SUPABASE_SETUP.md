@@ -29,3 +29,6 @@ Email habilitado, confirmación requerida, anónimo deshabilitado. Site URL http
 
 ## Ajuste autorizado — 2026-12-02
 El propietario aplaza la verificación de correo. Confirm email desactivado en resqfood-dev y comprobado por /auth/v1/settings: mailer_autoconfirm=true, disable_signup=false. Las cuentas nuevas se activan al registrarse; el flujo Flutter existente acepta la sesión devuelta por signUp y navega al perfil tras consultar identidad/roles. No se modificaron RLS ni privilegios. Recuperación de contraseña sigue usando correo. No se creó otra cuenta de prueba en esta comprobación.
+
+## Fase 4
+Reutiliza las cuatro migraciones existentes, sin cambio remoto de esquema. El catálogo de desarrollo está vacío; seed manual y controlado según instrucciones existentes. Prueba de lectura: test/live_catalog_test.dart con RUN_LIVE_CATALOG_TEST=true. Prueba de visibilidad: supabase/tests/catalog_visibility_test.sql, como propietario en desarrollo, rollback obligatorio.

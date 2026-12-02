@@ -101,7 +101,7 @@ void main() {
   test('Repositorio usa roles del servidor e ignora metadata; limpia campos editables', () async {
     final source = FakeAuthSource()..row = profileRow();
     final repo = SupabaseAuthRepository(source);
-    expect((await repo.currentProfile())!.initialRoute, '/account');
+    expect((await repo.currentProfile())!.initialRoute, '/discover');
     await repo.updateProfile(' Nombre ', ' ');
     expect(source.receivedName, 'Nombre');
     expect(source.receivedPhone, isNull);
@@ -140,11 +140,11 @@ void main() {
     final work = vm.initialize();
     await Future<void>.delayed(Duration.zero);
     expect(vm.status, AuthStatus.checking);
-    expect(authRedirect(vm, '/account'), '/session');
+    expect(authRedirect(vm, '/discover'), '/session');
     source.pending!.complete(profileRow());
     await work;
     expect(vm.status, AuthStatus.authenticated);
-    expect(authRedirect(vm, '/account/admin'), '/account');
+    expect(authRedirect(vm, '/account/admin'), '/discover');
     vm.dispose();
   });
   test(
@@ -187,7 +187,7 @@ void main() {
     source.events.add(SessionEvent.recovery);
     await Future<void>.delayed(Duration.zero);
     expect(vm.status, AuthStatus.recovery);
-    expect(authRedirect(vm, '/account'), '/reset-password');
+    expect(authRedirect(vm, '/discover'), '/reset-password');
     expect(await vm.changePassword('new password123'), isTrue);
     expect(vm.status, AuthStatus.signedOut);
     expect(vm.profile, isNull);

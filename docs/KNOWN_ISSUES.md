@@ -1,5 +1,5 @@
 # Límites y pendientes
-- Auth implementada en fase 3; catálogo/reservas siguen fuera del alcance actual.
+- Auth y catálogo implementados; reservas y gestión de inventario aún fuera del alcance actual.
 - Chrome usa sesión en memoria; persistencia web no implementada.
 - Adaptadores nativos probados con mock; ciclo completo Auth/Keystore en dispositivo pendiente de fase de autenticación.
 - Storage restringe ruta, MIME y 5 MiB; futura subida debe validar/decodificar/reencodificar contenido. No hay antivirus implementado.
@@ -9,7 +9,11 @@
 - Advertencias de versión XML Android SDK/acceso nativo Java y CupertinoIcons transitivo deben distinguirse de errores de compilación. UI usa MaterialIcons.
 - Firma release, identificador comercial y pruebas físicas Android pendientes de etapas posteriores.
 - QA PostgreSQL usa clúster temporal aislado, no conectado a Flutter. Stubs Auth/Storage no sustituyen pruebas remotas; ambos tipos ejecutados.
-- GitHub listo según propietario, sin push automático.
+- Trabajar y publicar directamente en main por instrucción del propietario; no crear ramas.
 
 - Fase 3 pendiente de registro/correo y recuperación reales con el propietario, recarga Chrome y reinicio Android/Keystore. Restauración SDK remota probada con almacén mock.
 - Fixture QA remoto pendiente de borrado por cancelación del conector; sesiones revocadas. Identificador preciso en HANDOFF.
+
+- Catálogo remoto vacío: revisión con datos positivos cubierta por fixtures de pruebas, pendiente de contenido real y revisión visual manual.
+- La búsqueda acepta * como comodín de PostgREST; % y _ se buscan literalmente.
+- Firmas de imágenes duran 15 minutos; Actualizar renueva la firma. Un fallo de imagen muestra placeholder sin ocultar información alimentaria.

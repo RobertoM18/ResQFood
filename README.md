@@ -4,7 +4,7 @@
 Aplicación Flutter Android para aprovechar excedentes alimentarios aptos. El código se desarrolla en lib; Chrome ejecuta el mismo código.
 
 ## Estado
-Fases 0 y 1 aprobadas. Fase 2: SDK oficial, backend remoto, diez tablas MVP, RLS, Storage y funciones transaccionales. Fase 3: autenticación y perfil implementados; verificación manual pendiente. Las pantallas de negocio aún no están implementadas. Ver docs/PHASE_STATUS.md.
+Fases 0 y 1 aprobadas. Fase 2: SDK oficial, backend remoto, diez tablas MVP, RLS, Storage y funciones transaccionales. Fase 3: autenticación y perfil implementados, aceptada como dependencia por el propietario; se conservan comprobaciones manuales pendientes. Fase 4: inicio del consumidor, establecimientos, productos y ofertas remotos implementados. Ver docs/PHASE_STATUS.md.
 
 ## Ejecución
 Entorno: Flutter 3.47.8 / Dart 3.13.7, Android SDK 37.
@@ -41,3 +41,5 @@ Leer AGENTS.md, docs/HANDOFF.md y PHASE_STATUS.md. DATABASE_SCHEMA.md, SECURITY.
 GitHub: trabajar y subir directamente a main por instrucción del propietario; no crear ramas. No comenzar otra fase sin autorización.
 
 Auth y sesiones: docs/decisions/ADR-004-secure-auth.md. app_links 7.2.2 ahora directa (misma versión resuelta), para callbacks nativos. Sin nuevas migraciones ni cambios RLS en fase 3.
+
+Catálogo: ADR-005 describe consultas, filtros, disponibilidad e imágenes. Prueba remota de solo lectura: `flutter test test/live_catalog_test.dart --dart-define-from-file=config/development.json --dart-define=RUN_LIVE_CATALOG_TEST=true`. Un catálogo vacío muestra un estado vacío real; no se cargan demos automáticamente.

@@ -36,3 +36,10 @@
 - 2026-12-02: retirado el botón «Reenviar correo de confirmación» del inicio de sesión por solicitud del propietario.
 
 - 2026-12-02: cambios integrados en main; por instrucción del propietario, futuras entregas se trabajan y publican directamente en main sin crear ramas.
+
+## Fase 4 — catálogo remoto (2026-12-02)
+- Inicio del consumidor y navegación a establecimientos, productos y ofertas reales.
+- Entidades, fuente SDK, repositorio y ViewModels con filtros remotos, búsqueda, paginación, reintento y descarte de respuestas antiguas.
+- Disponibilidad, precios, retiro, alérgenos, conservación e imágenes HTTPS/Storage privado.
+- Pruebas de capas, rutas, estados, adaptación, consultas reales y visibilidad SQL con rollback.
+- Sin nuevas dependencias, migraciones ni almacenamiento local de negocio.

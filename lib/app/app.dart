@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../core/services/app_initializer.dart';
 import '../features/auth/domain/auth_repository.dart';
+import '../features/catalog/domain/catalog.dart';
 import '../features/auth/presentation/auth_view_model.dart';
 import '../core/theme/app_theme.dart';
 import '../core/widgets/app_error_state.dart';
@@ -19,9 +20,11 @@ class ResQFoodApp extends StatefulWidget {
     this.initializer = const AppInitializer(),
     this.router,
     this.authRepositoryFactory,
+    this.catalogRepositoryFactory,
   });
   final AppInitializer initializer;
   final AuthRepository Function()? authRepositoryFactory;
+  final CatalogRepository Function()? catalogRepositoryFactory;
 
   /// An injected router is owned by its caller.
   final GoRouter? router;
@@ -46,7 +49,10 @@ class _ResQFoodAppState extends State<ResQFoodApp> {
         ? Consumer<StartupViewModel>(
             builder: (context, startup, _) {
               if (startup.status == StartupStatus.ready) {
-                return AuthenticatedApp(factory: widget.authRepositoryFactory!);
+                return AuthenticatedApp(
+                  factory: widget.authRepositoryFactory!,
+                  catalogFactory: widget.catalogRepositoryFactory,
+                );
               }
               return MaterialApp(
                 title: 'ResQFood',
@@ -87,8 +93,13 @@ class _ResQFoodAppState extends State<ResQFoodApp> {
 
 /// Created only after the real backend has initialized. Owns user-scoped state.
 class AuthenticatedApp extends StatefulWidget {
-  const AuthenticatedApp({super.key, required this.factory});
+  const AuthenticatedApp({
+    super.key,
+    required this.factory,
+    this.catalogFactory,
+  });
   final AuthRepository Function() factory;
+  final CatalogRepository Function()? catalogFactory;
   @override
   State<AuthenticatedApp> createState() => _AuthenticatedAppState();
 }
@@ -130,8 +141,12 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
   }
 
   @override
-  Widget build(BuildContext context) => ChangeNotifierProvider.value(
-    value: _auth,
+  Widget build(BuildContext context) => MultiProvider(
+    providers: [
+      ChangeNotifierProvider.value(value: _auth),
+      if (widget.catalogFactory != null)
+        Provider<CatalogRepository>(create: (_) => widget.catalogFactory!()),
+    ],
     child: MaterialApp.router(
       title: 'ResQFood',
       theme: AppTheme.light,

@@ -23,3 +23,6 @@ Estado fase 2: reglas críticas implementadas en constraints, RLS y RPC; las pan
 | RN19 no autoentrega | Miembro autorizado y distinto del consumidor; validar en RPC |
 | RN20 stock no negativo | CHECK y bloqueo concurrente |
 Estados definidos en ADR-003: confirmed → cancelled/delivered; cancelación antes del inicio del retiro. RN09 usa delivered como requisito de contabilización futura, sin dashboard aún. RN12 exige datos y aceptación en RPC; su presentación visual será obligatoria en la futura pantalla. Ningún indicador ambiental usará conversiones inventadas; unidades entregadas primero, factores futuros con fuente.
+
+## Consulta de catálogo (fase 4)
+Solo establecimientos aprobados, productos/categorías activos y ofertas activas con stock y ventanas vigentes. Disponibilidad al consultar; actualizar no reserva stock. Productos sin oferta siguen en catálogo con estado vacío de ofertas. Sin compras/reservas simuladas.

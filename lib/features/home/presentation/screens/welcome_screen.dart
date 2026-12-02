@@ -32,8 +32,8 @@ class WelcomeScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.all(AppSpacing.large),
             child: SectionHeader(
-              title: 'Estamos preparando el primer rescate',
-              subtitle: 'Versión inicial en desarrollo. Las ofertas y las reservas todavía no están disponibles.',
+              title: 'Descubre alimentos en tu comunidad',
+              subtitle: 'Inicia sesión para explorar establecimientos y ofertas. Las reservas todavía no están disponibles.',
             ),
           ),
         ),

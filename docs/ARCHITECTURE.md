@@ -17,3 +17,9 @@ Sistema visual en DESIGN_SYSTEM.md. Decisiones: ADR-001, ADR-002 y ADR-003; las 
 
 ## Fase 3
 features/auth contiene dominio Dart puro, data con SDK y repositorio, presentación con AuthViewModel y pantallas. AuthenticatedApp compone Provider/router tras servicios; no hay consultas SDK en widgets/ViewModels. getUser + perfil activo + roles/membresías determinan estado; pantalla de espera y redirect bloquean rutas privadas. ADR-004 documenta callbacks, flujo web en memoria y PKCE nativo.
+
+## Fase 4
+features/catalog/domain: entidades inmutables, CatalogFilter/CatalogPage y contrato CatalogRepository, independientes de Flutter/SDK.
+features/catalog/data: SupabaseCatalogDataSource, conversión JSON/centavos y RemoteCatalogRepository; toda consulta y firma de imágenes permanece en data.
+features/catalog/presentation: listas y detalles, CatalogListViewModel/CatalogDetailViewModel con descarte de respuestas antiguas y dispose; estados carga/datos/vacío/error. Provider inyecta repositorio tras inicialización de servicios. go_router valida acceso y cada detalle valida UUID antes de consultar.
+Las rutas destruyen los ViewModels al salir, incluyendo logout; repositorio sin caché de negocio. Código compartido Android/Chrome en lib. ADR-005 amplía ADR-004: consumer inicia en /discover.

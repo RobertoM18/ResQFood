@@ -17,7 +17,7 @@ class AuthProfile {
       ? '/account/admin'
       : memberRoles.isNotEmpty
       ? '/account/business'
-      : '/account';
+      : '/discover';
 }
 
 enum SessionEvent { changed, signedOut, recovery }

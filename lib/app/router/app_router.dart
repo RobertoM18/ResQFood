@@ -4,6 +4,9 @@ import '../../features/auth/presentation/auth_view_model.dart';
 import '../../features/auth/presentation/auth_form_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
 import '../../core/widgets/app_loading.dart';
+import '../../features/catalog/presentation/catalog_browse_screen.dart';
+import '../../features/catalog/presentation/catalog_detail_screen.dart';
+import '../../features/catalog/presentation/catalog_view_models.dart';
 import '../../core/widgets/app_error_state.dart';
 
 import 'package:go_router/go_router.dart';
@@ -32,6 +35,10 @@ String? authRedirect(AuthViewModel auth, String path) {
       return '/verify-email';
     }
     return path.startsWith('/account') ||
+            path == '/discover' ||
+            path.startsWith('/establishments') ||
+            path.startsWith('/products') ||
+            path.startsWith('/offers') ||
             path == '/reset-password' ||
             path == '/session'
         ? '/login'
@@ -67,6 +74,34 @@ GoRouter createAppRouter({AuthViewModel? auth, String? initialLocation}) =>
           auth == null ? null : authRedirect(auth, state.uri.path),
       routes: [
         if (auth != null) ...[
+          GoRoute(
+            path: '/discover',
+            builder: (context, state) =>
+                const CatalogBrowseScreen(kind: CatalogKind.offers),
+          ),
+          GoRoute(
+            path: '/establishments',
+            builder: (context, state) =>
+                const CatalogBrowseScreen(kind: CatalogKind.establishments),
+          ),
+          GoRoute(
+            path: '/products',
+            builder: (context, state) =>
+                const CatalogBrowseScreen(kind: CatalogKind.products),
+          ),
+          for (final entry in {
+            '/establishments/:id': CatalogDetailKind.establishment,
+            '/products/:id': CatalogDetailKind.product,
+            '/offers/:id': CatalogDetailKind.offer,
+          }.entries)
+            GoRoute(
+              path: entry.key,
+              builder: (context, state) => CatalogDetailScreen(
+                key: ValueKey(state.uri.path),
+                id: state.pathParameters['id'] ?? '',
+                kind: entry.value,
+              ),
+            ),
           GoRoute(
             path: '/session',
             builder: (context, state) => AppScaffold(

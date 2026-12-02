@@ -54,3 +54,18 @@ El propietario confirmó la revisión visual manual en Chrome: «Ya lo revise, e
 Confirm email desactivado con autorización explícita. GET /auth/v1/settings devuelve mailer_autoconfirm=true y disable_signup=false. Solo configuración remota/documentación; sin cambios Dart ni nueva compilación. No se afirma una nueva prueba end-to-end de registro.
 ## Retirada del botón de confirmación — 2026-12-02
 Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/presentation/auth_form_screen.dart. flutter pub get y dart format correctos; flutter analyze sin incidencias; flutter test: 27 aprobadas, 2 remotas omitidas por opt-in; flutter build apk --debug --dart-define-from-file=config/development.json correcto (77,5 s). Sin nueva revisión visual ni nueva prueba remota en este cambio.
+## Fase 4 — catálogo remoto (2026-12-02)
+- Base anterior: 27 pruebas locales aprobadas, 2 remotas omitidas por opt-in.
+- flutter pub get y dart format lib test correctos; sin cambios en dependencias ni pubspec.lock.
+- flutter analyze --no-pub: sin incidencias después de resolver importación ambigua de Category y reglas de estilo.
+- flutter test --no-pub: 38 aprobadas, 3 remotas omitidas por opt-in. Incluye conversión monetaria/relaciones, validación, paginación, filtros, respuesta obsoleta, dispose, reintento/vacío, rutas reales y limpieza por logout.
+- Listas y los tres detalles sin overflow a 320/600/1280 px con texto 2x y fixtures solo de prueba.
+- Servidor HTTP local de prueba verifica parámetros SDK: relaciones !inner, publicación, stock, fechas con now del servidor, categorías, búsqueda y paginación; validación y firma de imágenes.
+- Prueba real test/live_catalog_test.dart con RUN_LIVE_CATALOG_TEST=true y configuración pública de desarrollo: aprobada. Consultas, relaciones, filtros y UUID inexistente correctos; recuentos categorías/establecimientos/productos/ofertas = 0/0/0/0. No es evidencia de renderizado de datos remotos positivos.
+- supabase/tests/catalog_visibility_test.sql: 7 escenarios RLS aprobados en Supabase remoto y PostgreSQL local: oferta válida, agotada, oferta/producto/categoría inactivos, negocio suspendido y vencida. Fixtures íntegramente revertidos con rollback; no se cambió esquema ni se cargó seed permanente.
+- tools/verify_database.py: cuatro migraciones reproducidas, 46 aserciones de seguridad, los 7 escenarios de catálogo, seed controlado y dos escenarios concurrentes correctos. Clúster local detenido al terminar.
+- Correcciones del arnés: oferta vencida creada aparte para respetar horarios inmutables; navegación push comprobada por UUID recibido en el detalle, pues RouteInformationProvider conserva la ubicación declarativa. Suite completa repetida y aprobada.
+- Compilaciones y ejecución Chrome: resultados finales se registran a continuación. La revisión visual manual de fase 4 todavía no está confirmada.
+- Compilación Android inicial correcta (165,0 s); APK final tras reforzar rutas de imágenes correcto (116,1 s), en build/app/outputs/flutter-apk/app-debug.apk.
+- Compilación web correcta (267,6 s), iniciada antes del último ajuste de imágenes. Advertencia conocida de CupertinoIcons transitivo, sin error. La ejecución Chrome compila el código final desde lib.
+- Tras el ajuste final: dart format correcto, flutter analyze sin incidencias y suite repetida con 38 aprobadas/3 remotas opt-in omitidas. No se modificó pubspec.lock.

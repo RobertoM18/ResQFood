@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/widgets/app_button.dart';
@@ -60,7 +61,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Tu cuenta está lista. Las funciones de ofertas y reservas estarán disponibles en una próxima etapa.',
+                  'Explora establecimientos, productos y ofertas disponibles desde el catálogo.',
+                ),
+                TextButton(
+                  onPressed: () => context.go('/discover'),
+                  child: const Text('Explorar catálogo'),
                 ),
                 const SizedBox(height: 24),
                 AppTextField(

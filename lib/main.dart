@@ -6,6 +6,8 @@ import 'core/config/backend_config.dart';
 import 'core/services/supabase_initializer.dart';
 import 'features/auth/data/auth_data_source.dart';
 import 'features/auth/data/supabase_auth_repository.dart';
+import 'features/catalog/data/catalog_data_source.dart';
+import 'features/catalog/data/remote_catalog_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +16,9 @@ void main() {
   runApp(
     ResQFoodApp(
       initializer: initializer,
+      catalogRepositoryFactory: () => RemoteCatalogRepository(
+        SupabaseCatalogDataSource(initializer.client, initializer.config.url),
+      ),
       authRepositoryFactory: () => SupabaseAuthRepository(
         SupabaseAuthDataSource(
           initializer.client,

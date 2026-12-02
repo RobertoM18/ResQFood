@@ -13,3 +13,6 @@ Las instrucciones explícitas del propietario para fases 1, 2 y 3 reemplazan la 
 | 8 propuesta | Cierre académico y sustentación |
 | futuras | Operación comercial, descuentos avanzados, pagos, donaciones e IA |
 Cada fase requiere verificación y autorización explícita de la siguiente. Las tablas/RPC de reserva sí pertenecen a fase 2 aunque sus pantallas sean posteriores.
+
+## Alcance vigente autorizado — fase 4
+Inicio del consumidor, listado/detalle de establecimientos, exploración/detalle de productos y ofertas; consultas reales, categorías, búsqueda, imágenes y estados. Implementación en lib. No autoriza fase 5, reservas o gestión de inventario.

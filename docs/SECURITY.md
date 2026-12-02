@@ -16,3 +16,6 @@ Auth real con errores traducidos, contraseña nunca almacenada por la app. getUs
 
 ## Ajuste autorizado — 2026-12-02
 El propietario aplaza la verificación de correo. Confirm email desactivado en resqfood-dev y comprobado por /auth/v1/settings: mailer_autoconfirm=true, disable_signup=false. Las cuentas nuevas se activan al registrarse; el flujo Flutter existente acepta la sesión devuelta por signUp y navega al perfil tras consultar identidad/roles. No se modificaron RLS ni privilegios. Recuperación de contraseña sigue usando correo. No se creó otra cuenta de prueba en esta comprobación.
+
+## Lectura del catálogo
+Filtros explícitos de publicación para todos los roles, además de RLS. UUID de detalles y filtros validados. Errores remotos traducidos sin contenido interno. Imágenes privadas con firma temporal y prefijo validado; sin cambios en políticas o permisos. Sin persistencia offline de negocio.

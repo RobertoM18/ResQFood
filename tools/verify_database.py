@@ -57,6 +57,7 @@ try:
         file(migration)
     print("REPLAY: all versioned migrations applied to empty PostgreSQL.")
     print("SECURITY:", file(ROOT / "supabase/tests/mvp_security_test.sql"))
+    print("CATALOG:", file(ROOT / "supabase/tests/catalog_visibility_test.sql"))
     # Seed refuses implicit loading, and is repeatable only with explicit opt-in.
     try:
         file(ROOT / "supabase/seed.sql")
