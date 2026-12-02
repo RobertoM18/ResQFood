@@ -1,5 +1,5 @@
 # Límites y pendientes
-- Pantallas Auth/catálogo/reservas fuera de fase 2.
+- Auth implementada en fase 3; catálogo/reservas siguen fuera del alcance actual.
 - Chrome usa sesión en memoria; persistencia web no implementada.
 - Adaptadores nativos probados con mock; ciclo completo Auth/Keystore en dispositivo pendiente de fase de autenticación.
 - Storage restringe ruta, MIME y 5 MiB; futura subida debe validar/decodificar/reencodificar contenido. No hay antivirus implementado.
@@ -10,3 +10,6 @@
 - Firma release, identificador comercial y pruebas físicas Android pendientes de etapas posteriores.
 - QA PostgreSQL usa clúster temporal aislado, no conectado a Flutter. Stubs Auth/Storage no sustituyen pruebas remotas; ambos tipos ejecutados.
 - GitHub listo según propietario, sin push automático.
+
+- Fase 3 pendiente de registro/correo y recuperación reales con el propietario, recarga Chrome y reinicio Android/Keystore. Restauración SDK remota probada con almacén mock.
+- Fixture QA remoto pendiente de borrado por cancelación del conector; sesiones revocadas. Identificador preciso en HANDOFF.

@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_scaffold.dart';
+import '../../../core/widgets/app_text_field.dart';
+import '../../../core/widgets/section_header.dart';
+import 'auth_view_model.dart';
+import 'auth_form_screen.dart';
+import 'auth_validators.dart';
+
+class ProfileScreen extends StatefulWidget {
+  const ProfileScreen({super.key});
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  final _form = GlobalKey<FormState>();
+  late final _name = TextEditingController(
+    text: context.read<AuthViewModel>().profile!.name,
+  );
+  late final _phone = TextEditingController(
+    text: context.read<AuthViewModel>().profile!.phone,
+  );
+  @override
+  void dispose() {
+    _name.dispose();
+    _phone.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.watch<AuthViewModel>();
+    final profile = vm.profile;
+    if (profile == null) return const SizedBox.shrink();
+    return AppScaffold(
+      title: 'Mi perfil',
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Form(
+            key: _form,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SectionHeader(
+                  title: 'Hola, ${profile.name}',
+                  subtitle: profile.email,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  profile.roles.contains('admin')
+                      ? 'Acceso autorizado: administración'
+                      : profile.memberRoles.isNotEmpty
+                      ? 'Acceso autorizado: equipo de establecimiento'
+                      : 'Acceso autorizado: consumidor',
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Tu cuenta está lista. Las funciones de ofertas y reservas estarán disponibles en una próxima etapa.',
+                ),
+                const SizedBox(height: 24),
+                AppTextField(
+                  label: 'Nombre',
+                  controller: _name,
+                  validator: AuthValidators.name,
+                  enabled: !vm.busy,
+                ),
+                const SizedBox(height: 16),
+                AppTextField(
+                  label: 'Teléfono (opcional)',
+                  controller: _phone,
+                  validator: AuthValidators.phone,
+                  keyboardType: TextInputType.phone,
+                  enabled: !vm.busy,
+                ),
+                const SizedBox(height: 20),
+                AuthFeedback(vm: vm),
+                AppButton(
+                  label: 'Guardar perfil',
+                  isLoading: vm.busy,
+                  onPressed: () {
+                    if (_form.currentState!.validate()) {
+                      vm.saveProfile(_name.text, _phone.text);
+                    }
+                  },
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton(
+                  onPressed: vm.busy ? null : vm.signOut,
+                  child: const Text('Cerrar sesión'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

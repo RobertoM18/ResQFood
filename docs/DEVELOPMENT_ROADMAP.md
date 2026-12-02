@@ -1,11 +1,11 @@
 # Plan incremental vigente
-Las instrucciones explícitas del propietario para fases 1 y 2 reemplazan la numeración propuesta anteriormente.
+Las instrucciones explícitas del propietario para fases 1, 2 y 3 reemplazan la numeración propuesta anteriormente.
 | Fase | Alcance |
 |---|---|
 | 0 aprobada | Entorno, proyecto, Git y documentación |
 | 1 aprobada | Arquitectura y sistema de diseño |
-| 2 implementada, por aprobar | Backend Supabase, SDK, esquema MVP, RLS, Storage, seed y RPC transaccionales |
-| 3 propuesta | Autenticación real, sesión y rutas protegidas; pendiente de autorización |
+| 2 aprobada | Backend Supabase, SDK, esquema MVP, RLS, Storage, seed y RPC transaccionales |
+| 3 actual | Autenticación real, sesión y rutas protegidas; verificación integral pendiente |
 | 4 propuesta | Pantallas de establecimientos y productos |
 | 5 propuesta | Gestión visual de ofertas/inventario |
 | 6 propuesta | Pantallas de reservas, cancelación y retiro |

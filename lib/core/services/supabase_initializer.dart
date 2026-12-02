@@ -11,6 +11,7 @@ class SupabaseInitializer extends AppInitializer {
   SupabaseInitializer(this.config);
   final BackendConfig config;
   SupabaseClient? _client;
+  late SupabaseSessionStorage sessionStorage;
   SupabaseClient get client {
     final value = _client;
     if (value == null) throw StateError('Backend no inicializado.');
@@ -26,14 +27,16 @@ class SupabaseInitializer extends AppInitializer {
           : const SecureSessionStore(FlutterSecureStorage());
       final prefix =
           'resqfood.${config.environment}.${Uri.parse(config.url).host}';
+      sessionStorage = SupabaseSessionStorage(store, '$prefix.session');
       final instance = await Supabase.initialize(
         url: config.url,
         publishableKey: config.publishableKey,
         debug: false,
         authOptions: FlutterAuthClientOptions(
-          localStorage: SupabaseSessionStorage(store, '$prefix.session'),
+          localStorage: sessionStorage,
           pkceAsyncStorage: SupabasePkceStorage(store, '$prefix.pkce'),
           detectSessionInUri: false,
+          authFlowType: kIsWeb ? AuthFlowType.implicit : AuthFlowType.pkce,
         ),
       );
       _client = instance.client;

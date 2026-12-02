@@ -4,14 +4,14 @@
 Aplicación Flutter Android para aprovechar excedentes alimentarios aptos. El código se desarrolla en lib; Chrome ejecuta el mismo código.
 
 ## Estado
-Fases 0 y 1 aprobadas. Fase 2: SDK oficial, backend remoto, diez tablas MVP, RLS, Storage y funciones transaccionales. Las pantallas de autenticación y negocio aún no están implementadas. Ver docs/PHASE_STATUS.md.
+Fases 0 y 1 aprobadas. Fase 2: SDK oficial, backend remoto, diez tablas MVP, RLS, Storage y funciones transaccionales. Fase 3: autenticación y perfil implementados; verificación manual pendiente. Las pantallas de negocio aún no están implementadas. Ver docs/PHASE_STATUS.md.
 
 ## Ejecución
 Entorno: Flutter 3.47.8 / Dart 3.13.7, Android SDK 37.
 Preparar config/development.json con el formato de config/environment.example.json. Usar URL HTTPS y clave pública sb_publishable_; nunca service_role ni contraseña. El archivo local está ignorado por Git.
 ```sh
 flutter pub get
-flutter run -d chrome --dart-define-from-file=config/development.json
+flutter run -d chrome --web-port 7358 --dart-define-from-file=config/development.json
 flutter run -d <id-android> --dart-define-from-file=config/development.json
 ```
 Sin configuración o conexión aparece un error y reintento. SupabaseInitializer verifica backend_health realmente; no se simula éxito.
@@ -39,3 +39,5 @@ Referencias: [SDK](https://pub.dev/packages/supabase_flutter), [almacenamiento s
 ## Documentación
 Leer AGENTS.md, docs/HANDOFF.md y PHASE_STATUS.md. DATABASE_SCHEMA.md, SECURITY.md, SUPABASE_SETUP.md y ADR-003 describen infraestructura y permisos.
 GitHub listo según propietario. Ramas por funcionalidad; no se hace push automático. No comenzar otra fase sin autorización.
+
+Auth y sesiones: docs/decisions/ADR-004-secure-auth.md. app_links 7.2.2 ahora directa (misma versión resuelta), para callbacks nativos. Sin nuevas migraciones ni cambios RLS en fase 3.

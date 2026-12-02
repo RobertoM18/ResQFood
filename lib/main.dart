@@ -1,14 +1,29 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app/app.dart';
 import 'core/config/backend_config.dart';
 import 'core/services/supabase_initializer.dart';
+import 'features/auth/data/auth_data_source.dart';
+import 'features/auth/data/supabase_auth_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  final initializer = SupabaseInitializer(BackendConfig.fromEnvironment());
+  final initialUri = Uri.base;
   runApp(
     ResQFoodApp(
-      initializer: SupabaseInitializer(BackendConfig.fromEnvironment()),
+      initializer: initializer,
+      authRepositoryFactory: () => SupabaseAuthRepository(
+        SupabaseAuthDataSource(
+          initializer.client,
+          initializer.sessionStorage,
+          initialUri: initialUri,
+          redirectUrl: kIsWeb
+              ? '${Uri.base.origin}/'
+              : 'ec.edu.resqfood://auth-callback',
+        ),
+      ),
     ),
   );
 }

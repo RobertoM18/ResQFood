@@ -10,3 +10,9 @@ Referencia del auditor: https://supabase.com/docs/guides/database/database-linte
 Storage: buckets privados JPEG/PNG/WebP de 5 MiB; políticas por ruta y negocio. No SVG. No afirmar análisis antivirus/reencodificación: deben implementarse con el flujo futuro de subida. Datos personales no se suben a estos buckets de catálogo.
 Secreto de retiro UUID v4 aleatorio, solo hash SHA-256; RPC de entrega requiere además miembro distinto del comprador. No exponer hash ni incluir secreto en logs.
 Pruebas SQL con fixtures ficticios y rollback; QA local aislada, sin conexión desde Flutter. Ningún reset remoto. Cambios nuevos mediante migración adicional.
+
+## Fase 3
+Auth real con errores traducidos, contraseña nunca almacenada por la app. getUser y tablas RLS verifican identidad/roles; metadatos editables ignorados. Campos de perfil limitados a full_name/phone. Callbacks exactos y PKCE Android; web implicit en memoria y limpieza URL. Cola serial de persistencia y logout con borrado esperado. Confirmación de correo sigue habilitada. No hay migraciones/RLS nuevas. Ver ADR-004 y límites de verificación en PHASE_STATUS.
+
+## Ajuste autorizado — 2026-12-02
+El propietario aplaza la verificación de correo. Confirm email desactivado en resqfood-dev y comprobado por /auth/v1/settings: mailer_autoconfirm=true, disable_signup=false. Las cuentas nuevas se activan al registrarse; el flujo Flutter existente acepta la sesión devuelta por signUp y navega al perfil tras consultar identidad/roles. No se modificaron RLS ni privilegios. Recuperación de contraseña sigue usando correo. No se creó otra cuenta de prueba en esta comprobación.

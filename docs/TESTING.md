@@ -49,3 +49,8 @@ El propietario confirmó la revisión visual manual en Chrome: «Ya lo revise, e
 - Revisión de Android limitada al permiso INTERNET, launcher existente y backup deshabilitado; no se añadieron permisos peligrosos ni servicios propios expuestos.
 
 - Compilaciones finales con --dart-define-from-file=config/development.json; pub get también completado. Web mantiene advertencia de CupertinoIcons transitivo, sin error de compilación; la interfaz usa MaterialIcons. No se ejecutó una nueva revisión visual ni prueba física Android en esta fase.
+
+## Registro inmediato — 2026-12-02
+Confirm email desactivado con autorización explícita. GET /auth/v1/settings devuelve mailer_autoconfirm=true y disable_signup=false. Solo configuración remota/documentación; sin cambios Dart ni nueva compilación. No se afirma una nueva prueba end-to-end de registro.
+## Retirada del botón de confirmación — 2026-12-02
+Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/presentation/auth_form_screen.dart. flutter pub get y dart format correctos; flutter analyze sin incidencias; flutter test: 27 aprobadas, 2 remotas omitidas por opt-in; flutter build apk --debug --dart-define-from-file=config/development.json correcto (77,5 s). Sin nueva revisión visual ni nueva prueba remota en este cambio.

@@ -23,3 +23,14 @@
 - Seed controlado, pruebas SQL remotas, reproducción desde cero y concurrencia.
 - Ajuste de compilación Kotlin por incompatibilidad de caché entre C: y D:.
 - Verificación final: análisis limpio, 13 pruebas locales y una remota aprobadas, 46 aserciones SQL y dos escenarios concurrentes correctos; APK debug y web compilados.
+## Fase 3 — autenticación real y gestión de sesiones
+- Capas AuthDataSource, AuthRepository y AuthViewModel con Supabase real.
+- Registro/login, correo/reenvío, recuperación/cambio y perfil básico.
+- Sesión observada, permisos consultados al servidor, rutas privadas y limpieza al salir.
+- Retorno web de desarrollo en puerto 7358 y Android PKCE con app_links.
+- Escrituras de sesión serializadas para evitar carreras durante logout.
+- Pruebas unitarias/widgets y SDK remoto; aceptación manual pendiente según PHASE_STATUS.
+
+- 2026-12-02: por solicitud del propietario se desactiva Confirm email en resqfood-dev; registro inmediato habilitado, verificado mediante configuración pública Auth.
+
+- 2026-12-02: retirado el botón «Reenviar correo de confirmación» del inicio de sesión por solicitud del propietario.

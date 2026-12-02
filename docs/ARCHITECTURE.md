@@ -14,3 +14,6 @@ Configuración y almacenamiento de sesión implementados en core/config y core/s
 Flujo futuro de negocio: pantalla → ViewModel → contrato/caso de uso → repositorio data → servicio remoto. Provider será el punto de composición.
 No se usan bases locales de negocio ni autenticación simulada. main.dart inyecta SupabaseInitializer y verifica backend_health; ninguna pantalla ni ViewModel consulta Supabase directamente. El entorno remoto está documentado en SUPABASE_SETUP.md.
 Sistema visual en DESIGN_SYSTEM.md. Decisiones: ADR-001, ADR-002 y ADR-003; las dos últimas definen el alcance autorizado de las fases 1 y 2. Código compartido Android/Chrome en lib; web solo arranque.
+
+## Fase 3
+features/auth contiene dominio Dart puro, data con SDK y repositorio, presentación con AuthViewModel y pantallas. AuthenticatedApp compone Provider/router tras servicios; no hay consultas SDK en widgets/ViewModels. getUser + perfil activo + roles/membresías determinan estado; pantalla de espera y redirect bloquean rutas privadas. ADR-004 documenta callbacks, flujo web en memoria y PKCE nativo.

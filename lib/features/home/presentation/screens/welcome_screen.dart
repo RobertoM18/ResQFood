@@ -33,11 +33,21 @@ class WelcomeScreen extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacing.large),
             child: SectionHeader(
               title: 'Estamos preparando el primer rescate',
-              subtitle: 'Versión inicial en desarrollo. El registro, las ofertas y las reservas todavía no están disponibles.',
+              subtitle: 'Versión inicial en desarrollo. Las ofertas y las reservas todavía no están disponibles.',
             ),
           ),
         ),
         const SizedBox(height: AppSpacing.large),
+        AppButton(
+          label: 'Iniciar sesión',
+          onPressed: () => context.go('/login'),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton(
+          onPressed: () => context.go('/register'),
+          child: const Text('Crear cuenta'),
+        ),
+        const SizedBox(height: 12),
         AppButton(
           label: 'Conoce ResQFood',
           onPressed: () => context.push(AppRoutes.about),

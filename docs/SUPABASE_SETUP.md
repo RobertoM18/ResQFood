@@ -14,7 +14,7 @@
 - Los datos de pruebas remotas se revierten; no usar este procedimiento para modificar datos reales.
 
 ## Ejecutar
-flutter run -d chrome --dart-define-from-file=config/development.json
+flutter run -d chrome --web-port 7358 --dart-define-from-file=config/development.json
 flutter run -d <id-android> --dart-define-from-file=config/development.json
 Sin dart-define aparece un error de configuración y opción de reintentar; no se finge conexión.
 Para cambiar valores de compilación reiniciar flutter run, no basta recargar.
@@ -23,3 +23,9 @@ Para cambiar valores de compilación reiniciar flutter run, no basta recargar.
 Proyecto Supabase nuevo de desarrollo: aplicar supabase/migrations/*.sql ordenadas mediante Supabase CLI db push tras enlazar y verificar referencia. El proyecto ya configurado no debe resetearse.
 QA sin Supabase CLI: python tools/verify_database.py --pg-bin "C:/Program Files/PostgreSQL/bin". Crea PostgreSQL 17 temporal solo en loopback, carga stubs mínimos de Auth/Storage y migraciones, prueba RLS/seed/concurrencia y lo detiene. Es un arnés aislado, no una base local de negocio usada por la app ni una réplica completa de Auth/Storage.
 Seed manual controlado: iniciar transacción en destino desarrollo verificado, SET LOCAL resqfood.allow_demo_seed='development'; ejecutar supabase/seed.sql; COMMIT solo si se desea conservar demo. Para ensayo usar ROLLBACK. No crea usuarios, ofertas ni reservas.
+
+## Auth fase 3
+Email habilitado, confirmación requerida, anónimo deshabilitado. Site URL http://localhost:7358/; redirect Android ec.edu.resqfood://auth-callback. Configuración verificada y guardada en panel. Plantillas predeterminadas; SMTP propio necesario para editar. Para producción registrar origen HTTPS exacto. Registro/reenvío/recovery deben verificarse con correo real; no desactivar confirmación para pasar pruebas. Pantallas Auth y perfil ya implementadas.
+
+## Ajuste autorizado — 2026-12-02
+El propietario aplaza la verificación de correo. Confirm email desactivado en resqfood-dev y comprobado por /auth/v1/settings: mailer_autoconfirm=true, disable_signup=false. Las cuentas nuevas se activan al registrarse; el flujo Flutter existente acepta la sesión devuelta por signUp y navega al perfil tras consultar identidad/roles. No se modificaron RLS ni privilegios. Recuperación de contraseña sigue usando correo. No se creó otra cuenta de prueba en esta comprobación.

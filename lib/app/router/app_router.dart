@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+
+import '../../features/auth/presentation/auth_view_model.dart';
+import '../../features/auth/presentation/auth_form_screen.dart';
+import '../../features/auth/presentation/profile_screen.dart';
+import '../../core/widgets/app_loading.dart';
+import '../../core/widgets/app_error_state.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../core/widgets/app_scaffold.dart';
@@ -13,30 +20,117 @@ abstract final class AppRoutes {
   static const about = '/about';
 }
 
-GoRouter createAppRouter() => GoRouter(
-  routes: [
-    GoRoute(
-      path: AppRoutes.welcome,
-      builder: (context, state) => const WelcomeScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.about,
-      builder: (context, state) => const AboutScreen(),
-    ),
-  ],
-  errorBuilder: (context, state) => AppScaffold(
-    child: Column(
-      children: [
-        const AppEmptyState(
-          title: 'Página no encontrada',
-          message: 'Esta dirección no está disponible.',
+String? authRedirect(AuthViewModel auth, String path) {
+  if (auth.status == AuthStatus.checking || auth.status == AuthStatus.failure) {
+    return path == '/session' ? null : '/session';
+  }
+  if (auth.status == AuthStatus.recovery) {
+    return path == '/reset-password' ? null : '/reset-password';
+  }
+  if (auth.status == AuthStatus.signedOut) {
+    if (path == '/session' && auth.confirmationEmail != null) {
+      return '/verify-email';
+    }
+    return path.startsWith('/account') ||
+            path == '/reset-password' ||
+            path == '/session'
+        ? '/login'
+        : null;
+  }
+  final target = auth.profile!.initialRoute;
+  if (const [
+    '/',
+    '/login',
+    '/register',
+    '/verify-email',
+    '/recover',
+    '/reset-password',
+    '/session',
+  ].contains(path)) {
+    return target;
+  }
+  if (path == '/account/admin' && !auth.profile!.roles.contains('admin')) {
+    return target;
+  }
+  if (path == '/account/business' && auth.profile!.memberRoles.isEmpty) {
+    return target;
+  }
+  return null;
+}
+
+GoRouter createAppRouter({AuthViewModel? auth, String? initialLocation}) =>
+    GoRouter(
+      initialLocation: initialLocation,
+      overridePlatformDefaultLocation: initialLocation != null,
+      refreshListenable: auth,
+      redirect: (context, state) =>
+          auth == null ? null : authRedirect(auth, state.uri.path),
+      routes: [
+        if (auth != null) ...[
+          GoRoute(
+            path: '/session',
+            builder: (context, state) => AppScaffold(
+              child: auth.status == AuthStatus.failure
+                  ? Column(
+                      children: [
+                        AppErrorState(
+                          failure: auth.failure!,
+                          onRetry: auth.initialize,
+                        ),
+                        TextButton(
+                          onPressed: auth.busy ? null : auth.signOut,
+                          child: const Text('Cerrar sesión y volver'),
+                        ),
+                      ],
+                    )
+                  : const AppLoading(),
+            ),
+          ),
+          for (final entry in {
+            '/login': AuthFormKind.login,
+            '/register': AuthFormKind.register,
+            '/verify-email': AuthFormKind.verify,
+            '/recover': AuthFormKind.recover,
+            '/reset-password': AuthFormKind.reset,
+          }.entries)
+            GoRoute(
+              path: entry.key,
+              builder: (context, state) =>
+                  AuthFormScreen(key: ValueKey(entry.key), kind: entry.value),
+            ),
+          for (final path in [
+            '/account',
+            '/account/admin',
+            '/account/business',
+          ])
+            GoRoute(
+              path: path,
+              builder: (context, state) =>
+                  ProfileScreen(key: ValueKey(auth.profile?.id)),
+            ),
+        ],
+        GoRoute(
+          path: AppRoutes.welcome,
+          builder: (context, state) => const WelcomeScreen(),
         ),
-        const SizedBox(height: AppSpacing.large),
-        AppButton(
-          label: 'Volver al inicio',
-          onPressed: () => context.go(AppRoutes.welcome),
+        GoRoute(
+          path: AppRoutes.about,
+          builder: (context, state) => const AboutScreen(),
         ),
       ],
-    ),
-  ),
-);
+      errorBuilder: (context, state) => AppScaffold(
+        child: Column(
+          children: [
+            const AppEmptyState(
+              title: 'Página no encontrada',
+              message: 'Esta dirección no está disponible.',
+            ),
+            const SizedBox(height: AppSpacing.large),
+            AppButton(
+              label: 'Volver al inicio',
+              onPressed: () => context.go(AppRoutes.welcome),
+            ),
+          ],
+        ),
+      ),
+    );

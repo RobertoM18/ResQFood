@@ -45,11 +45,11 @@ void main() {
     () async {
       FlutterSecureStorage.setMockInitialValues({});
       const store = SecureSessionStore(FlutterSecureStorage());
-      const first = SupabaseSessionStorage(store, 'qa.session');
+      final first = SupabaseSessionStorage(store, 'qa.session');
       await first.initialize();
       expect(await first.hasAccessToken(), isFalse);
       await first.persistSession('synthetic-session');
-      const restored = SupabaseSessionStorage(store, 'qa.session');
+      final restored = SupabaseSessionStorage(store, 'qa.session');
       expect(await restored.accessToken(), 'synthetic-session');
       await restored.removePersistedSession();
       expect(await first.hasAccessToken(), isFalse);

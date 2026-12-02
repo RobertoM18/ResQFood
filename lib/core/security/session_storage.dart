@@ -36,20 +36,31 @@ class SecureSessionStore implements SessionStore {
 }
 
 class SupabaseSessionStorage extends LocalStorage {
-  const SupabaseSessionStorage(this.store, this.key);
+  SupabaseSessionStorage(this.store, this.key);
   final SessionStore store;
   final String key;
+  Future<void> _pending = Future<void>.value();
+  Future<void> _enqueue(Future<void> Function() action) {
+    final next = _pending.then((_) => action());
+    _pending = next.catchError((Object _) {});
+    return next;
+  }
+
   @override
   Future<void> initialize() async {}
   @override
-  Future<bool> hasAccessToken() async => await store.read(key) != null;
+  Future<bool> hasAccessToken() async => await accessToken() != null;
   @override
-  Future<String?> accessToken() => store.read(key);
+  Future<String?> accessToken() async {
+    await _pending;
+    return store.read(key);
+  }
+
   @override
   Future<void> persistSession(String persistSessionString) =>
-      store.write(key, persistSessionString);
+      _enqueue(() => store.write(key, persistSessionString));
   @override
-  Future<void> removePersistedSession() => store.remove(key);
+  Future<void> removePersistedSession() => _enqueue(() => store.remove(key));
 }
 
 class SupabasePkceStorage extends GotrueAsyncStorage {
