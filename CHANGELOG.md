@@ -34,3 +34,5 @@
 - 2026-12-02: por solicitud del propietario se desactiva Confirm email en resqfood-dev; registro inmediato habilitado, verificado mediante configuración pública Auth.
 
 - 2026-12-02: retirado el botón «Reenviar correo de confirmación» del inicio de sesión por solicitud del propietario.
+
+- 2026-12-02: cambios integrados en main; por instrucción del propietario, futuras entregas se trabajan y publican directamente en main sin crear ramas.

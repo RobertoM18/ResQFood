@@ -20,3 +20,6 @@ El propietario autorizó subir los cambios a origin (RobertoM18/ResQFood) el 202
 El propietario aplaza la verificación de correo. Confirm email desactivado en resqfood-dev y comprobado por /auth/v1/settings: mailer_autoconfirm=true, disable_signup=false. Las cuentas nuevas se activan al registrarse; el flujo Flutter existente acepta la sesión devuelta por signUp y navega al perfil tras consultar identidad/roles. No se modificaron RLS ni privilegios. Recuperación de contraseña sigue usando correo. No se creó otra cuenta de prueba en esta comprobación.
 
 - 2026-12-02: retirado el botón «Reenviar correo de confirmación» del inicio de sesión por solicitud del propietario.
+
+## Flujo Git vigente — 2026-12-02
+Fases desarrolladas integradas y publicadas en main (2f575eb). El propietario solicita trabajar y subir directamente a main desde ahora, sin crear ramas. Esta instrucción reemplaza el flujo anterior por ramas/PR; conservar verificaciones y no forzar pushes.

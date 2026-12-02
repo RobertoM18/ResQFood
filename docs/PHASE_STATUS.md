@@ -18,6 +18,6 @@ Fase actual: 3 — autenticación real y gestión de sesiones. Implementación r
 - APK final verificado tras retirar el botón (77,5 s); resultado en TESTING.md. No se declara una nueva compilación web en ese cambio.
 - Eliminar fixture QA temporal: solicitud de borrado del conector cancelada; sesiones revocadas globalmente.
 
-Rama: feature/autenticacion-segura. Base: 46e481a. Siguiente fase no autorizada.
+Rama vigente: main. Implementación publicada: 2f575eb. Siguiente fase no autorizada.
 
 - 2026-12-02: retirado el botón «Reenviar correo de confirmación» del inicio de sesión por solicitud del propietario.

@@ -38,6 +38,6 @@ Referencias: [SDK](https://pub.dev/packages/supabase_flutter), [almacenamiento s
 
 ## Documentación
 Leer AGENTS.md, docs/HANDOFF.md y PHASE_STATUS.md. DATABASE_SCHEMA.md, SECURITY.md, SUPABASE_SETUP.md y ADR-003 describen infraestructura y permisos.
-GitHub listo según propietario. Ramas por funcionalidad; no se hace push automático. No comenzar otra fase sin autorización.
+GitHub: trabajar y subir directamente a main por instrucción del propietario; no crear ramas. No comenzar otra fase sin autorización.
 
 Auth y sesiones: docs/decisions/ADR-004-secure-auth.md. app_links 7.2.2 ahora directa (misma versión resuelta), para callbacks nativos. Sin nuevas migraciones ni cambios RLS en fase 3.
