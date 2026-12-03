@@ -38,3 +38,5 @@ Las pruebas SQL remotas crean y consultan reservas reales dentro de una transacc
 No guardar códigos/solicitudes localmente. Tras reiniciar, consultar historial antes de una nueva confirmación; generar un código nuevo desde el detalle si se perdió. Siguiente fase requiere autorización. Ver TESTING.md para comprobaciones finales y límites manuales.
 
 Verificación final fase 5: análisis limpio, 48 pruebas locales/4 opt-in omitidas, SDK remoto de permisos aprobado, SQL remoto y concurrencia local aprobados, APK debug correcto (128,7 s), Chrome iniciado con código final (122,2 s). Pendiente revisión visual autenticada del propietario y aceptación final.
+
+Último ajuste visual: _ReservationCard en reservation_screens.dart agrupa las secciones del detalle, con altura según contenido y títulos que se ajustan al ancho. No cambios en repositorios/RPC. Ver TESTING.md para verificación.

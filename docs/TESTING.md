@@ -90,3 +90,8 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - Verificación final: pub get/dart format correctos (sin cambios de dependencias); análisis limpio y suite completa repetida con 48 aprobadas/4 opt-in omitidas. APK debug correcto (128,7 s). Chrome inició y conectó con código final de lib (122,2 s). No se declara compilación web release ni inspección visual autenticada.
 - Cargada una tercera oferta [DEMO] con inicio futuro mediante script opt-in para permitir revisión manual de cancelación; no se hicieron reservas permanentes de prueba.
 - Prueba SDK de catálogo repetida tras añadir oferta futura: aprobada; recuentos remotos 2 categorías / 2 establecimientos / 2 productos / 3 ofertas, detalles y filtros correctos.
+## Detalle de reservas en tarjetas — 2026-12-02
+- Ajuste de presentación en reservation_screens.dart: estado, establecimiento/horario, productos individuales, pago, código y gestión separados en tarjetas Material.
+- flutter pub get y dart format correctos; flutter analyze sin incidencias; flutter test: 48 aprobadas y 4 remotas opt-in omitidas. Pruebas existentes cubren los cinco estados a 320/600/1280 px con texto 2x, sin overflow.
+- Chrome actualizado mediante hot reload correcto (32,7 s). No se afirma revisión visual manual autenticada. No cambios en datos, RPC ni dependencias; no fue necesario repetir SQL remoto.
+- flutter build apk --debug con configuración pública de desarrollo: correcto (77,9 s).

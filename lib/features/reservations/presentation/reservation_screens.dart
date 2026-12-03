@@ -155,9 +155,13 @@ class _ReservationDetail extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextButton(
-            onPressed: vm.loading || vm.busy ? null : vm.load,
-            child: const Text('Actualizar reserva'),
+          Align(
+            alignment: Alignment.centerRight,
+            child: TextButton.icon(
+              onPressed: vm.loading || vm.busy ? null : vm.load,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Actualizar reserva'),
+            ),
           ),
           if (vm.loading)
             const AppLoading()
@@ -170,116 +174,188 @@ class _ReservationDetail extends StatelessWidget {
                 message: 'No existe o no pertenece a tu cuenta.',
               ),
             if (r != null) ...[
-              if (justConfirmed &&
-                  (r.status == ReservationStatus.confirmed ||
-                      r.status == ReservationStatus.ready))
-                const Text('Reserva registrada. Pago presencial pendiente.'),
-              Text(
-                reservationStatusLabel(r.status),
-                style: Theme.of(context).textTheme.headlineSmall,
+              _ReservationCard(
+                title: 'Estado de la reserva',
+                icon: switch (r.status) {
+                  ReservationStatus.confirmed => Icons.check_circle_outline,
+                  ReservationStatus.ready => Icons.shopping_bag_outlined,
+                  ReservationStatus.delivered => Icons.task_alt,
+                  ReservationStatus.cancelled => Icons.cancel_outlined,
+                  ReservationStatus.expired => Icons.timer_off_outlined,
+                },
+                highlighted: true,
+                children: [
+                  Text(
+                    reservationStatusLabel(r.status),
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  if (justConfirmed &&
+                      (r.status == ReservationStatus.confirmed ||
+                          r.status == ReservationStatus.ready)) ...[
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Reserva registrada. Pago presencial pendiente.',
+                    ),
+                  ],
+                  if (r.status == ReservationStatus.ready)
+                    const Text('El horario de retiro está abierto.'),
+                  const SizedBox(height: 16),
+                  SelectableText(
+                    'Reserva: ${r.id}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  Text(
+                    'Creada: ${localDate(r.createdAt)}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const Text('Estado al actualizar.'),
+                ],
               ),
-              if (r.status == ReservationStatus.ready)
-                const Text('El horario de retiro está abierto.'),
-              Text(r.establishmentName),
-              Text(r.address),
-              SelectableText('Reserva: ${r.id}'),
-              Text('Creada: ${localDate(r.createdAt)}'),
-              Text(
-                'Retiro: ${localDate(r.pickupStart)} — ${localDate(r.pickupEnd)}',
+              _ReservationCard(
+                title: 'Establecimiento y retiro',
+                icon: Icons.storefront_outlined,
+                children: [
+                  Text(
+                    r.establishmentName,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(r.address),
+                  const Divider(height: 32),
+                  Text('Desde: ${localDate(r.pickupStart)}'),
+                  const SizedBox(height: 8),
+                  Text('Hasta: ${localDate(r.pickupEnd)}'),
+                  const SizedBox(height: 12),
+                  const Text('Horarios en la zona horaria de tu dispositivo.'),
+                ],
               ),
-              const Text(
-                'Horarios en la zona horaria de tu dispositivo. Estado al actualizar.',
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 12),
+                child: Text(
+                  'Productos reservados',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
               ),
-              const SizedBox(height: 16),
               for (final item in r.items)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text('${item.quantity} × ${item.name}'),
-                      PriceDisplay(
-                        priceInCents: item.unitPrice,
-                        originalPriceInCents: item.originalPrice,
-                      ),
-                      Text('Alérgenos al reservar: ${item.allergens}'),
-                      Text(
-                        'Conservación al reservar: ${item.storageConditions}',
-                      ),
-                    ],
-                  ),
+                _ReservationCard(
+                  title: item.name,
+                  icon: Icons.restaurant_outlined,
+                  children: [
+                    Text('Cantidad: ${item.quantity} unidades'),
+                    const SizedBox(height: 12),
+                    const Text('Precio por unidad'),
+                    PriceDisplay(
+                      priceInCents: item.unitPrice,
+                      originalPriceInCents: item.originalPrice,
+                    ),
+                    const SizedBox(height: 12),
+                    const Text('Subtotal'),
+                    PriceDisplay(priceInCents: item.unitPrice * item.quantity),
+                    const Divider(height: 32),
+                    Text('Alérgenos al reservar: ${item.allergens}'),
+                    const SizedBox(height: 12),
+                    Text('Conservación al reservar: ${item.storageConditions}'),
+                  ],
                 ),
-              const Text('Total reservado'),
-              PriceDisplay(priceInCents: r.total),
-              const Text(
-                'Pago presencial. Este comprobante no acredita un pago electrónico.',
+              _ReservationCard(
+                title: 'Resumen de pago',
+                icon: Icons.payments_outlined,
+                children: [
+                  const Text('Total reservado'),
+                  PriceDisplay(priceInCents: r.total),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Pago presencial. Este comprobante no acredita un pago electrónico.',
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-              if (r.canRotateCode) ...[
-                if (code != null) ...[
-                  const Text(
-                    'Código de retiro: compártelo únicamente al retirar en el establecimiento.',
-                  ),
-                  SelectableText(code),
-                  TextButton(
-                    onPressed: vm.busy
-                        ? null
-                        : () async {
-                            await Clipboard.setData(ClipboardData(text: code));
-                          },
-                    child: const Text('Copiar código'),
-                  ),
-                ] else
-                  const Text(
-                    'El código no se guarda en este dispositivo. Puedes generar uno nuevo; el anterior dejará de funcionar.',
-                  ),
-                TextButton(
-                  onPressed: vm.busy ? null : vm.rotate,
-                  child: Text(
-                    vm.busy
-                        ? 'Procesando…'
-                        : code == null
-                        ? 'Generar código de retiro'
-                        : 'Reemplazar código de retiro',
-                  ),
+              if (r.canRotateCode)
+                _ReservationCard(
+                  title: 'Código de retiro',
+                  icon: Icons.key_outlined,
+                  children: [
+                    if (code != null) ...[
+                      const Text(
+                        'Código de retiro: compártelo únicamente al retirar en el establecimiento.',
+                      ),
+                      const SizedBox(height: 12),
+                      SelectableText(code),
+                      TextButton.icon(
+                        onPressed: vm.busy
+                            ? null
+                            : () async {
+                                await Clipboard.setData(
+                                  ClipboardData(text: code),
+                                );
+                              },
+                        icon: const Icon(Icons.copy_outlined),
+                        label: const Text('Copiar código'),
+                      ),
+                    ] else
+                      const Text(
+                        'El código no se guarda en este dispositivo. Puedes generar uno nuevo; el anterior dejará de funcionar.',
+                      ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: vm.busy ? null : vm.rotate,
+                      child: Text(
+                        vm.busy
+                            ? 'Procesando…'
+                            : code == null
+                            ? 'Generar código de retiro'
+                            : 'Reemplazar código de retiro',
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-              if (r.canCancel)
-                OutlinedButton(
-                  onPressed: vm.busy
-                      ? null
-                      : () async {
-                          final accepted = await showDialog<bool>(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('¿Cancelar reserva?'),
-                              content: const Text(
-                                'El servidor validará el horario y devolverá las unidades al inventario cuando corresponda.',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () =>
-                                      Navigator.pop(context, false),
-                                  child: const Text('Conservar'),
-                                ),
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context, true),
-                                  child: const Text('Cancelar reserva'),
-                                ),
-                              ],
-                            ),
-                          );
-                          if (accepted == true && context.mounted) {
-                            await vm.cancel();
-                          }
-                        },
-                  child: const Text('Cancelar reserva'),
-                ),
-              if (!r.canCancel &&
-                  (r.status == ReservationStatus.confirmed ||
-                      r.status == ReservationStatus.ready))
-                const Text(
-                  'No se permite cancelar una vez iniciado el horario de retiro.',
+              if (r.canCancel ||
+                  r.status == ReservationStatus.confirmed ||
+                  r.status == ReservationStatus.ready)
+                _ReservationCard(
+                  title: 'Gestionar reserva',
+                  icon: Icons.event_busy_outlined,
+                  children: [
+                    if (r.canCancel) ...[
+                      const Text(
+                        'Puedes cancelar antes de que comience el horario de retiro.',
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton(
+                        onPressed: vm.busy
+                            ? null
+                            : () async {
+                                final accepted = await showDialog<bool>(
+                                  context: context,
+                                  builder: (context) => AlertDialog(
+                                    title: const Text('¿Cancelar reserva?'),
+                                    content: const Text(
+                                      'El servidor validará el horario y devolverá las unidades al inventario cuando corresponda.',
+                                    ),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(context, false),
+                                        child: const Text('Conservar'),
+                                      ),
+                                      TextButton(
+                                        onPressed: () =>
+                                            Navigator.pop(context, true),
+                                        child: const Text('Cancelar reserva'),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                                if (accepted == true && context.mounted) {
+                                  await vm.cancel();
+                                }
+                              },
+                        child: const Text('Cancelar reserva'),
+                      ),
+                    ] else
+                      const Text(
+                        'No se permite cancelar una vez iniciado el horario de retiro.',
+                      ),
+                  ],
                 ),
             ],
           ],
@@ -288,6 +364,53 @@ class _ReservationDetail extends StatelessWidget {
             child: const Text('Volver a Mis reservas'),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Content-sized cards allow long addresses, identifiers and enlarged text to wrap.
+class _ReservationCard extends StatelessWidget {
+  const _ReservationCard({
+    required this.title,
+    required this.icon,
+    required this.children,
+    this.highlighted = false,
+  });
+  final String title;
+  final IconData icon;
+  final List<Widget> children;
+  final bool highlighted;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      color: highlighted ? theme.colorScheme.primaryContainer : null,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  icon,
+                  color: highlighted
+                      ? theme.colorScheme.onPrimaryContainer
+                      : theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(title, style: theme.textTheme.titleMedium),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            ...children,
+          ],
+        ),
       ),
     );
   }

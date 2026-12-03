@@ -18,3 +18,6 @@ Padding 16 compacto / 48 amplio, breakpoint 600, ancho máximo 960, radios 24/16
 Ejemplo: AppButton(label: 'Reintentar', onPressed: viewModel.initialize).
 Ejemplo: AppTextField(label: 'Nombre', validator: FormValidators.requiredText).
 Las muestras de precios en pruebas son datos de componentes, no ofertas reales.
+
+## Detalle de reserva
+Tarjetas Material con separación de 16 px y relleno de 20 px. Encabezado con icono y título adaptable; tarjeta de estado destacada con primaryContainer. Cada producto muestra cantidad, precio unitario, subtotal e información alimentaria. Pago, código y cancelación tienen tarjetas independientes. Altura flexible, sin truncar información de retiro ni alérgenos.

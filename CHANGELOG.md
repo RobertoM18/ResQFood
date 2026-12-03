@@ -54,3 +54,6 @@
 - Migración de historial propio, comprobación de precio esperado y regeneración segura de código.
 - Pruebas de aislamiento, snapshots, cancelación, estados, concurrencia y pantallas adaptables.
 - Oferta [DEMO] adicional con retiro futuro para revisar cancelaciones antes del inicio.
+
+## Detalle de reservas en tarjetas
+- Estado destacado, establecimiento/horario, una tarjeta por producto, resumen de pago, código y gestión de reserva. Cantidades, precio unitario y subtotal separados.
