@@ -7,7 +7,7 @@ import '../../../core/widgets/app_error_state.dart';
 import '../../../core/widgets/app_loading.dart';
 import '../../../core/widgets/network_image_placeholder.dart';
 import '../../../core/widgets/price_display.dart';
-import '../../../core/widgets/section_header.dart';
+import '../../../core/widgets/app_detail_card.dart';
 import '../domain/catalog.dart';
 import 'catalog_view_models.dart';
 import 'catalog_widgets.dart';
@@ -54,7 +54,11 @@ class _DetailContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final vm = context.watch<CatalogDetailViewModel<Object>>();
     return CatalogScaffold(
-      title: 'Detalle',
+      title: switch (kind) {
+        CatalogDetailKind.establishment => 'Detalle del establecimiento',
+        CatalogDetailKind.product => 'Detalle del producto',
+        CatalogDetailKind.offer => 'Detalle de la oferta',
+      },
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -88,17 +92,33 @@ class _DetailContent extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          NetworkImagePlaceholder(
-            url: e.imageUrl,
-            semanticLabel: e.name,
-            aspectRatio: 16 / 7,
+          AppDetailCard(
+            title: e.name,
+            icon: Icons.storefront_outlined,
+            children: [
+              NetworkImagePlaceholder(
+                url: e.imageUrl,
+                semanticLabel: e.name,
+                aspectRatio: 16 / 7,
+              ),
+              if (e.description.trim().isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(e.description),
+              ],
+            ],
           ),
-          const SizedBox(height: 20),
-          SectionHeader(title: e.name, subtitle: e.description),
-          const SizedBox(height: 12),
-          Text('Dirección: ${e.address}'),
-          if (e.phone != null) Text('Teléfono: ${e.phone}'),
-          const SizedBox(height: 24),
+          AppDetailCard(
+            title: 'Ubicación y contacto',
+            icon: Icons.location_on_outlined,
+            children: [
+              Text('Dirección: ${e.address}'),
+              if (e.phone?.trim().isNotEmpty == true) ...[
+                const SizedBox(height: 12),
+                SelectableText('Teléfono: ${e.phone}'),
+              ],
+            ],
+          ),
+          const SizedBox(height: 8),
           CatalogBrowseScreen(
             key: ValueKey(e.id),
             kind: CatalogKind.products,
@@ -112,53 +132,121 @@ class _DetailContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        NetworkImagePlaceholder(
-          url: product.imageUrl,
-          semanticLabel: product.name,
-          aspectRatio: 16 / 7,
+        AppDetailCard(
+          title: product.name,
+          icon: Icons.restaurant_outlined,
+          children: [
+            NetworkImagePlaceholder(
+              url: product.imageUrl,
+              semanticLabel: product.name,
+              aspectRatio: 16 / 7,
+            ),
+            const SizedBox(height: 16),
+            Text('Categoría: ${product.category.name}'),
+            if (product.description.trim().isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(product.description),
+            ],
+          ],
         ),
-        const SizedBox(height: 20),
-        SectionHeader(title: product.name, subtitle: product.description),
-        TextButton(
-          onPressed: () =>
-              context.push('/establishments/${product.establishment.id}'),
-          child: Text(product.establishment.name),
-        ),
-        Text('Categoría: ${product.category.name}'),
-        const SizedBox(height: 16),
-        if (value case AvailableOffer offer)
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+        if (value case AvailableOffer offer) ...[
+          AppDetailCard(
+            title: 'Precio y disponibilidad',
+            icon: Icons.local_offer_outlined,
+            highlighted: true,
             children: [
-              OfferInformation(value: offer),
+              PriceDisplay(
+                priceInCents: offer.offer.priceInCents,
+                originalPriceInCents: product.originalPriceInCents,
+              ),
+              const SizedBox(height: 12),
+              Text('${offer.offer.quantity} unidades disponibles al consultar'),
+              const SizedBox(height: 8),
+              const Text(
+                'La disponibilidad se verifica nuevamente al confirmar tu reserva.',
+              ),
+            ],
+          ),
+          AppDetailCard(
+            title: 'Horario de retiro',
+            icon: Icons.schedule_outlined,
+            children: [
+              Text('Desde: ${localDate(offer.offer.pickupStart)}'),
+              const SizedBox(height: 8),
+              Text('Hasta: ${localDate(offer.offer.pickupEnd)}'),
+              const Divider(height: 32),
+              Text(
+                'Consumir hasta: ${localDate(offer.offer.consumptionDeadline)}',
+              ),
+              const SizedBox(height: 12),
+              const Text('Horarios en la zona horaria de tu dispositivo.'),
+            ],
+          ),
+        ] else
+          AppDetailCard(
+            title: 'Precio original',
+            icon: Icons.sell_outlined,
+            children: [
+              PriceDisplay(priceInCents: product.originalPriceInCents),
+              const SizedBox(height: 12),
+              const Text(
+                'Consulta las ofertas disponibles más abajo para conocer sus precios y horarios.',
+              ),
+            ],
+          ),
+        AppDetailCard(
+          title: 'Alérgenos',
+          icon: Icons.info_outline,
+          children: [Text(product.allergens)],
+        ),
+        AppDetailCard(
+          title: 'Condiciones de conservación',
+          icon: Icons.kitchen_outlined,
+          children: [Text(product.storageConditions)],
+        ),
+        AppDetailCard(
+          title: 'Establecimiento y lugar de retiro',
+          icon: Icons.storefront_outlined,
+          children: [
+            Text(
+              product.establishment.name,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(product.establishment.address),
+            const SizedBox(height: 12),
+            TextButton.icon(
+              onPressed: () =>
+                  context.push('/establishments/${product.establishment.id}'),
+              icon: const Icon(Icons.arrow_forward),
+              label: const Text('Ver establecimiento'),
+            ),
+          ],
+        ),
+        if (value case AvailableOffer offer)
+          AppDetailCard(
+            title: 'Tu reserva',
+            icon: Icons.shopping_bag_outlined,
+            children: [
+              const Text(
+                'Selecciona la cantidad y revisa el resumen antes de confirmar. El pago se realiza presencialmente en el establecimiento.',
+              ),
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => context.go('/reserve/${offer.offer.id}'),
                 child: const Text('Reservar con pago presencial'),
               ),
             ],
-          )
-        else ...[
-          const Text('Precio original'),
-          PriceDisplay(priceInCents: product.originalPriceInCents),
-        ],
-        const SizedBox(height: 20),
-        SectionHeader(title: 'Alérgenos', subtitle: product.allergens),
-        const SizedBox(height: 16),
-        SectionHeader(
-          title: 'Condiciones de conservación',
-          subtitle: product.storageConditions,
-        ),
-        const SizedBox(height: 16),
-        Text('Lugar de retiro: ${product.establishment.address}'),
-        const SizedBox(height: 24),
-        if (value is Product)
+          ),
+        if (value is Product) ...[
+          const SizedBox(height: 8),
           CatalogBrowseScreen(
             key: ValueKey(product.id),
             kind: CatalogKind.offers,
             productId: product.id,
             embedded: true,
           ),
+        ],
       ],
     );
   }

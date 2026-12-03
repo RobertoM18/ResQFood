@@ -40,3 +40,5 @@ No guardar códigos/solicitudes localmente. Tras reiniciar, consultar historial 
 Verificación final fase 5: análisis limpio, 48 pruebas locales/4 opt-in omitidas, SDK remoto de permisos aprobado, SQL remoto y concurrencia local aprobados, APK debug correcto (128,7 s), Chrome iniciado con código final (122,2 s). Pendiente revisión visual autenticada del propietario y aceptación final.
 
 Último ajuste visual: _ReservationCard en reservation_screens.dart agrupa las secciones del detalle, con altura según contenido y títulos que se ajustan al ancho. No cambios en repositorios/RPC. Ver TESTING.md para verificación.
+
+Última mejora: AppDetailCard extraída a core/widgets y reutilizada en catalog_detail_screen.dart y reservation_screens.dart. Detalles de establecimiento/producto/oferta agrupados por información, precio, retiro y acciones; sin cambios de datos ni contratos.

@@ -21,3 +21,6 @@ Las muestras de precios en pruebas son datos de componentes, no ofertas reales.
 
 ## Detalle de reserva
 Tarjetas Material con separación de 16 px y relleno de 20 px. Encabezado con icono y título adaptable; tarjeta de estado destacada con primaryContainer. Cada producto muestra cantidad, precio unitario, subtotal e información alimentaria. Pago, código y cancelación tienen tarjetas independientes. Altura flexible, sin truncar información de retiro ni alérgenos.
+
+## Tarjeta de detalle compartida
+AppDetailCard en core/widgets centraliza el patrón anterior de reservas. Establecimientos: presentación y ubicación/contacto; productos: presentación, precio, alérgenos, conservación y negocio; ofertas: además disponibilidad, horario y acción de reserva. Las colecciones relacionadas conservan sus tarjetas de catálogo. Encabezados flexibles y contenido completo, sin alturas fijas.

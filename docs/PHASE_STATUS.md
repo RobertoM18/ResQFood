@@ -34,3 +34,5 @@ Implementadas selección/resumen/confirmación, historial y detalle; Reservation
 Migración nueva aplicada en resqfood-dev; pruebas SQL remotas y concurrencia local aprobadas. 48 pruebas Flutter aprobadas, análisis limpio, SDK remoto anónimo rechazado, SQL remoto aprobado y APK debug compilado; Chrome iniciado. Resultados en TESTING.md. Revisión visual autenticada y aceptación final del propietario pendientes. No comenzar la siguiente fase.
 
 Ajuste visual autorizado: detalle de reserva organizado en tarjetas con estado, retiro, productos, pago, código y gestión. Se conservan permisos y reglas transaccionales.
+
+Mejora visual autorizada: todos los detalles de establecimientos, productos, ofertas y reservas utilizan tarjetas consistentes. Alcance vigente permanece en fase 5.

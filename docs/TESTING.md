@@ -95,3 +95,8 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - flutter pub get y dart format correctos; flutter analyze sin incidencias; flutter test: 48 aprobadas y 4 remotas opt-in omitidas. Pruebas existentes cubren los cinco estados a 320/600/1280 px con texto 2x, sin overflow.
 - Chrome actualizado mediante hot reload correcto (32,7 s). No se afirma revisión visual manual autenticada. No cambios en datos, RPC ni dependencias; no fue necesario repetir SQL remoto.
 - flutter build apk --debug con configuración pública de desarrollo: correcto (77,9 s).
+## Tarjetas compartidas en todos los detalles — 2026-12-02
+- AppDetailCard centraliza la presentación de establecimientos, productos, ofertas y reservas. Catálogo agrupa imagen/descripción, contacto, precios, disponibilidad, retiro, alérgenos, conservación y acciones.
+- Pub get y formato correctos, análisis final limpio y 48 pruebas aprobadas/4 remotas opt-in omitidas. Los detalles y los cinco estados de reserva pasan a 320/600/1280 px con texto 2x sin overflow.
+- Hot reload Chrome correcto. No se declara inspección visual manual autenticada. Cambio de presentación, sin modificar datos, RPC, dependencias ni reglas de reserva.
+- APK debug final compilado correctamente (68,8 s); último hot reload de Chrome correcto (4,5 s).

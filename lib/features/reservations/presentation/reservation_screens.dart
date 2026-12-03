@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/widgets/app_detail_card.dart';
 import '../../../core/widgets/app_loading.dart';
 import '../../../core/widgets/app_error_state.dart';
 import '../../../core/widgets/app_empty_state.dart';
@@ -174,7 +175,7 @@ class _ReservationDetail extends StatelessWidget {
                 message: 'No existe o no pertenece a tu cuenta.',
               ),
             if (r != null) ...[
-              _ReservationCard(
+              AppDetailCard(
                 title: 'Estado de la reserva',
                 icon: switch (r.status) {
                   ReservationStatus.confirmed => Icons.check_circle_outline,
@@ -211,7 +212,7 @@ class _ReservationDetail extends StatelessWidget {
                   const Text('Estado al actualizar.'),
                 ],
               ),
-              _ReservationCard(
+              AppDetailCard(
                 title: 'Establecimiento y retiro',
                 icon: Icons.storefront_outlined,
                 children: [
@@ -237,7 +238,7 @@ class _ReservationDetail extends StatelessWidget {
                 ),
               ),
               for (final item in r.items)
-                _ReservationCard(
+                AppDetailCard(
                   title: item.name,
                   icon: Icons.restaurant_outlined,
                   children: [
@@ -257,7 +258,7 @@ class _ReservationDetail extends StatelessWidget {
                     Text('Conservación al reservar: ${item.storageConditions}'),
                   ],
                 ),
-              _ReservationCard(
+              AppDetailCard(
                 title: 'Resumen de pago',
                 icon: Icons.payments_outlined,
                 children: [
@@ -270,7 +271,7 @@ class _ReservationDetail extends StatelessWidget {
                 ],
               ),
               if (r.canRotateCode)
-                _ReservationCard(
+                AppDetailCard(
                   title: 'Código de retiro',
                   icon: Icons.key_outlined,
                   children: [
@@ -311,7 +312,7 @@ class _ReservationDetail extends StatelessWidget {
               if (r.canCancel ||
                   r.status == ReservationStatus.confirmed ||
                   r.status == ReservationStatus.ready)
-                _ReservationCard(
+                AppDetailCard(
                   title: 'Gestionar reserva',
                   icon: Icons.event_busy_outlined,
                   children: [
@@ -364,53 +365,6 @@ class _ReservationDetail extends StatelessWidget {
             child: const Text('Volver a Mis reservas'),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Content-sized cards allow long addresses, identifiers and enlarged text to wrap.
-class _ReservationCard extends StatelessWidget {
-  const _ReservationCard({
-    required this.title,
-    required this.icon,
-    required this.children,
-    this.highlighted = false,
-  });
-  final String title;
-  final IconData icon;
-  final List<Widget> children;
-  final bool highlighted;
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 16),
-      color: highlighted ? theme.colorScheme.primaryContainer : null,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  icon,
-                  color: highlighted
-                      ? theme.colorScheme.onPrimaryContainer
-                      : theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(title, style: theme.textTheme.titleMedium),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            ...children,
-          ],
-        ),
       ),
     );
   }

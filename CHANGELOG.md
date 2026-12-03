@@ -57,3 +57,7 @@
 
 ## Detalle de reservas en tarjetas
 - Estado destacado, establecimiento/horario, una tarjeta por producto, resumen de pago, código y gestión de reserva. Cantidades, precio unitario y subtotal separados.
+
+## Tarjetas en todos los detalles
+- Establecimientos, productos y ofertas adoptan tarjetas para presentación, ubicación, precio, disponibilidad, retiro, información alimentaria y acciones.
+- AppDetailCard compartida con reservas para mantener un diseño consistente.
