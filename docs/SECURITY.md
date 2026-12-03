@@ -19,3 +19,8 @@ El propietario aplaza la verificación de correo. Confirm email desactivado en r
 
 ## Lectura del catálogo
 Filtros explícitos de publicación para todos los roles, además de RLS. UUID de detalles y filtros validados. Errores remotos traducidos sin contenido interno. Imágenes privadas con firma temporal y prefijo validado; sin cambios en políticas o permisos. Sin persistencia offline de negocio.
+
+## Auditoría fase 5
+get_advisors security: ocho advertencias de RPC SECURITY DEFINER ejecutables por authenticated (cinco previas, tres nuevas), intencionales y verificadas con identidad/propiedad explícitas, search_path vacío y sin EXECUTE anónimo. El historial solo devuelve auth.uid() y usa privilegios elevados para conservar recibos de catálogo oculto. pickup_codes: RLS sin políticas y sin grants de lectura es intencional; solo RPC accede a hashes.
+[Referencia de las advertencias RPC](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable).
+Advertencia adicional existente de Auth: protección de contraseñas filtradas desactivada; no se modificó Auth en fase 5. [Configuración y requisitos](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection). No afirmar auditoría sin avisos.

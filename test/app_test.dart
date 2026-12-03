@@ -7,7 +7,7 @@ void main() {
     await tester.pumpWidget(const ResQFoodApp());
     await tester.pumpAndSettle();
     expect(find.text('ResQFood'), findsOneWidget);
-    expect(find.textContaining('todavía no están disponibles'), findsOneWidget);
+    expect(find.textContaining('pago presencial'), findsOneWidget);
   });
   testWidgets('Pantalla estrecha y texto ampliado', (tester) async {
     tester.view.physicalSize = const Size(320, 568);
@@ -18,13 +18,11 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpWidget(const ResQFoodApp());
     await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.textContaining('todavía no están disponibles'),
-    );
+    await tester.ensureVisible(find.textContaining('pago presencial'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(
-      find.textContaining('todavía no están disponibles').hitTestable(),
+      find.textContaining('pago presencial').hitTestable(),
       findsOneWidget,
     );
   });

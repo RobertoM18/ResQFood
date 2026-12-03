@@ -58,6 +58,7 @@ try:
     print("REPLAY: all versioned migrations applied to empty PostgreSQL.")
     print("SECURITY:", file(ROOT / "supabase/tests/mvp_security_test.sql"))
     print("CATALOG:", file(ROOT / "supabase/tests/catalog_visibility_test.sql"))
+    print("RESERVATIONS:", file(ROOT / "supabase/tests/reservation_flow_test.sql"))
     # Seed refuses implicit loading, and is repeatable only with explicit opt-in.
     try:
         file(ROOT / "supabase/seed.sql")
@@ -87,7 +88,6 @@ try:
             uid = users[0] if same_request else users[i]
             req = request if same_request else str(uuid.uuid4())
             token = secret if same_request else str(uuid.uuid4())
-            payload = json.dumps([{"offer_id": offer, "quantity": 1}])
             lock = ""
             if i == 0:
                 # Preserve the production lock order: idempotency before stock.
@@ -95,7 +95,7 @@ try:
                                if same_request else f"select id from public.offers where id='{offer}' for update;")
                 lock = target_lock + " select pg_sleep(2);"
             query = f"""begin; {lock} set local request.jwt.claim.sub='{uid}'; set local role authenticated;
-              select public.create_reservation('{payload}'::jsonb,'{req}','{token}',true); commit;"""
+              select public.reserve_offer('{offer}',1,5,'{req}','{token}',true); commit;"""
             env = dict(os.environ, PGAPPNAME=f"resqfood_qa_race_{i}")
             procs.append(subprocess.Popen(base + ["-c", query], text=True, encoding="utf-8",
                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, creationflags=flags))

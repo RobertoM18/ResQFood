@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import 'features/reservations/data/reservation_data_source.dart';
+import 'features/reservations/data/remote_reservation_repository.dart';
 import 'app/app.dart';
 import 'core/config/backend_config.dart';
 import 'core/services/supabase_initializer.dart';
@@ -16,6 +18,9 @@ void main() {
   runApp(
     ResQFoodApp(
       initializer: initializer,
+      reservationRepositoryFactory: () => RemoteReservationRepository(
+        SupabaseReservationDataSource(initializer.client),
+      ),
       catalogRepositoryFactory: () => RemoteCatalogRepository(
         SupabaseCatalogDataSource(initializer.client, initializer.config.url),
       ),

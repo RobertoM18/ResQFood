@@ -127,7 +127,17 @@ class _DetailContent extends StatelessWidget {
         Text('Categoría: ${product.category.name}'),
         const SizedBox(height: 16),
         if (value case AvailableOffer offer)
-          OfferInformation(value: offer)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              OfferInformation(value: offer),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => context.go('/reserve/${offer.offer.id}'),
+                child: const Text('Reservar con pago presencial'),
+              ),
+            ],
+          )
         else ...[
           const Text('Precio original'),
           PriceDisplay(priceInCents: product.originalPriceInCents),

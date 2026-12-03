@@ -23,3 +23,6 @@ features/catalog/domain: entidades inmutables, CatalogFilter/CatalogPage y contr
 features/catalog/data: SupabaseCatalogDataSource, conversión JSON/centavos y RemoteCatalogRepository; toda consulta y firma de imágenes permanece en data.
 features/catalog/presentation: listas y detalles, CatalogListViewModel/CatalogDetailViewModel con descarte de respuestas antiguas y dispose; estados carga/datos/vacío/error. Provider inyecta repositorio tras inicialización de servicios. go_router valida acceso y cada detalle valida UUID antes de consultar.
 Las rutas destruyen los ViewModels al salir, incluyendo logout; repositorio sin caché de negocio. Código compartido Android/Chrome en lib. ADR-005 amplía ADR-004: consumer inicia en /discover.
+
+## Fase 5
+features/reservations: domain puro con PrepareReservation y contrato, data con RPC oficial, presentation con ViewModels y pantallas. ReservationViewModel vive durante la sesión y conserva intención de reintento entre rutas; estados de listas/detalles son de pantalla. Auth limpia intención/códigos al salir/cambiar usuario. Tres RPC adicionales versionadas para resumen con precio esperado, historial propio y rotación de código; ADR-006.

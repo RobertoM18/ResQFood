@@ -61,3 +61,6 @@ config/*.json
 
 # Kotlin compiler cache
 **/.kotlin/
+
+# Supabase CLI local metadata
+supabase/.temp/

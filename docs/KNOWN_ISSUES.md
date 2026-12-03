@@ -1,5 +1,5 @@
 # Límites y pendientes
-- Auth y catálogo implementados; reservas y gestión de inventario aún fuera del alcance actual.
+- Auth, catálogo y reservas del consumidor implementados. Panel comercial de gestión fuera del alcance actual.
 - Chrome usa sesión en memoria; persistencia web no implementada.
 - Adaptadores nativos probados con mock; ciclo completo Auth/Keystore en dispositivo pendiente de fase de autenticación.
 - Storage restringe ruta, MIME y 5 MiB; futura subida debe validar/decodificar/reencodificar contenido. No hay antivirus implementado.
@@ -17,3 +17,8 @@
 - Catálogo remoto con datos [DEMO] autorizados. Las ofertas vencen el 2026-12-09 a las 18:58:40 de Ecuador; no se renuevan automáticamente. Pendiente aceptación visual manual. Las imágenes ausentes utilizan placeholder.
 - La búsqueda acepta * como comodín de PostgREST; % y _ se buscan literalmente.
 - Firmas de imágenes duran 15 minutos; Actualizar renueva la firma. Un fallo de imagen muestra placeholder sin ocultar información alimentaria.
+
+- Fase 5: al reiniciar no se conserva intención local; consultar historial antes de crear otra. Código recuperable online mediante rotación. Estados de reservas son los de la última consulta; Actualizar vuelve a preguntar al servidor.
+- Protección de contraseñas filtradas de Supabase Auth desactivada según auditoría; ver SECURITY.md.
+
+- Tercera oferta demo de fase 5: retiro futuro desde 2026-12-03 21:35:44 hasta 2026-12-04 21:35:44 (Ecuador), para revisar cancelación antes del inicio. Las otras dos conservan su ventana anterior.

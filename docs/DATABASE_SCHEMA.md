@@ -46,3 +46,9 @@ RLS activada en las diez tablas. Helpers en private con search_path seguro, no e
 - confirm_delivery(reservation UUID,pickup_code UUID) → void. Miembro distinto del comprador, horario/código válido, consumo único.
 - backend_health() → resqfood-mvp-v1. Sin privilegios elevados; permitido anon/authenticated.
 Formato items: [{"offer_id":"UUID","quantity":1}]. No enviar precio/total. Código de retiro no recuperable desde hash: ver ADR-003.
+
+## RPC añadidas en fase 5
+- reserve_offer(offer_id,quantity,expected_price,idempotency_key,pickup_code,food_info_acknowledged): envoltura de una oferta, verifica precio del resumen y reutiliza create_reservation atómica.
+- get_my_reservations(id nullable,offset): JSON con server_now y hasta 21 reservas propias/snapshots; estado efectivo y permisos de cancelación/rotación calculados por servidor.
+- rotate_pickup_code(reservation_id,pickup_code): comprador activo, confirmed antes del fin; reemplaza hash sin extender fecha.
+No nuevas tablas ni estados persistidos: ready/expired derivados. RLS se mantiene activa.

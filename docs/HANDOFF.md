@@ -1,4 +1,4 @@
-# Continuidad — fase 4
+# Continuidad — fase 5
 ## Alcance autorizado
 Autenticación real y gestión de sesiones. Fase 2 aprobada como dependencia. Sin inventario/reservas ni paneles comerciales simulados.
 ## Implementación
@@ -30,3 +30,11 @@ No hay reservas ni gestión de inventario en la UI. No hay nuevas migraciones/de
 ADR-005 recoge contratos y límites. TESTING.md registra evidencia final. Trabajar directamente en main, sin ramas ni force push; Publicación por Git CLI resuelta seleccionando explícitamente la cuenta RobertoM18 de Git Credential Manager. Había dos cuentas guardadas; se configuró el usuario solo para este repositorio. No se expusieron tokens. main local rastrea origin/main. El conector rechazó escritura con 403; no se utilizó para modificar GitHub.
 
 Verificación fase 4: 38 pruebas locales aprobadas y 3 opt-in omitidas; prueba remota de catálogo ejecutada aparte y aprobada, siete escenarios RLS remotos/locales con rollback, reproducción SQL/seguridad/concurrencia correctas y APK final compilado. Pendiente revisión visual manual con contenido real; catálogo ahora poblado con demostración autorizada.
+
+## Fase 5 — alcance vigente
+Fase 4 aprobada como dependencia por encargo explícito. Implementación en lib/features/reservations y composición Provider/router. Ver ADR-006 para estados derivados, idempotencia, códigos y límites de reinicio. Solo pago presencial.
+Nueva migración 20261203001923_reservation_history_and_pickup_recovery.sql aplicada al proyecto de desarrollo; no editarla. RPC reserve_offer/get_my_reservations/rotate_pickup_code; cancel_reservation y confirm_delivery conservan contratos anteriores.
+Las pruebas SQL remotas crean y consultan reservas reales dentro de una transacción revertida. No se descontó stock demo permanentemente. Las dos primeras ofertas demo ya iniciaron su ventana y no permiten cancelación. Se añadió una tercera oferta demo de pan (UUID terminado en 032), 4 unidades a USD 2, con retiro entre el 2026-12-03 21:35:44 y el 2026-12-04 21:35:44, hora de Ecuador: permite revisar cancelación antes de su inicio. Script opt-in seed_reservation_offer.sql, sin duplicación ni renovación automática.
+No guardar códigos/solicitudes localmente. Tras reiniciar, consultar historial antes de una nueva confirmación; generar un código nuevo desde el detalle si se perdió. Siguiente fase requiere autorización. Ver TESTING.md para comprobaciones finales y límites manuales.
+
+Verificación final fase 5: análisis limpio, 48 pruebas locales/4 opt-in omitidas, SDK remoto de permisos aprobado, SQL remoto y concurrencia local aprobados, APK debug correcto (128,7 s), Chrome iniciado con código final (122,2 s). Pendiente revisión visual autenticada del propietario y aceptación final.

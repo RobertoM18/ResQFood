@@ -25,6 +25,7 @@ class CatalogScaffold extends StatelessWidget {
               '/establishments': 'Establecimientos',
               '/products': 'Productos',
               '/account': 'Mi perfil',
+              '/reservations': 'Mis reservas',
             }.entries)
               TextButton(
                 onPressed: () => context.go(entry.key),

@@ -16,3 +16,6 @@ Cada fase requiere verificación y autorización explícita de la siguiente. Las
 
 ## Alcance vigente autorizado — fase 4
 Inicio del consumidor, listado/detalle de establecimientos, exploración/detalle de productos y ofertas; consultas reales, categorías, búsqueda, imágenes y estados. Implementación en lib. No autoriza fase 5, reservas o gestión de inventario.
+
+## Fase 5 autorizada
+Reservas del consumidor, inventario transaccional, snapshots, idempotencia, cancelación e historial. Pago presencial. No autoriza panel comercial nuevo ni siguiente fase.

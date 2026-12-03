@@ -47,3 +47,10 @@
 ## Contenido de demostración autorizado — 2026-12-02
 - Cargadas dos categorías, dos establecimientos, dos productos y dos ofertas [DEMO] en desarrollo, sin venta real.
 - Script opcional seed_offers.sql con opt-in e idempotencia; pruebas remotas ampliadas para detalles y filtros con datos positivos.
+
+## Fase 5 — reservas transaccionales
+- Selección, resumen, confirmación con pago presencial, Mis reservas y detalle.
+- Repository/ViewModel y PrepareReservation; mutaciones por RPC, reintentos con misma clave, estados servidor y limpieza por sesión.
+- Migración de historial propio, comprobación de precio esperado y regeneración segura de código.
+- Pruebas de aislamiento, snapshots, cancelación, estados, concurrencia y pantallas adaptables.
+- Oferta [DEMO] adicional con retiro futuro para revisar cancelaciones antes del inicio.

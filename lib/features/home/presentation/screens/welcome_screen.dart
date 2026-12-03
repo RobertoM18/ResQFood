@@ -33,7 +33,7 @@ class WelcomeScreen extends StatelessWidget {
             padding: EdgeInsets.all(AppSpacing.large),
             child: SectionHeader(
               title: 'Descubre alimentos en tu comunidad',
-              subtitle: 'Inicia sesión para explorar establecimientos y ofertas. Las reservas todavía no están disponibles.',
+              subtitle: 'Inicia sesión para explorar ofertas y reservar alimentos con pago presencial.',
             ),
           ),
         ),

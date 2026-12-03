@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../features/reservations/domain/reservation.dart';
+import '../features/reservations/presentation/reservation_view_model.dart';
 import '../core/services/app_initializer.dart';
 import '../features/auth/domain/auth_repository.dart';
 import '../features/catalog/domain/catalog.dart';
@@ -21,10 +23,12 @@ class ResQFoodApp extends StatefulWidget {
     this.router,
     this.authRepositoryFactory,
     this.catalogRepositoryFactory,
+    this.reservationRepositoryFactory,
   });
   final AppInitializer initializer;
   final AuthRepository Function()? authRepositoryFactory;
   final CatalogRepository Function()? catalogRepositoryFactory;
+  final ReservationRepository Function()? reservationRepositoryFactory;
 
   /// An injected router is owned by its caller.
   final GoRouter? router;
@@ -52,6 +56,7 @@ class _ResQFoodAppState extends State<ResQFoodApp> {
                 return AuthenticatedApp(
                   factory: widget.authRepositoryFactory!,
                   catalogFactory: widget.catalogRepositoryFactory,
+                  reservationFactory: widget.reservationRepositoryFactory,
                 );
               }
               return MaterialApp(
@@ -97,15 +102,32 @@ class AuthenticatedApp extends StatefulWidget {
     super.key,
     required this.factory,
     this.catalogFactory,
+    this.reservationFactory,
   });
   final AuthRepository Function() factory;
   final CatalogRepository Function()? catalogFactory;
+  final ReservationRepository Function()? reservationFactory;
   @override
   State<AuthenticatedApp> createState() => _AuthenticatedAppState();
 }
 
 class _AuthenticatedAppState extends State<AuthenticatedApp>
     with WidgetsBindingObserver {
+  late final ReservationRepository? _reservationRepo = widget.reservationFactory
+      ?.call();
+  late final ReservationViewModel? _reservations = _reservationRepo == null
+      ? null
+      : ReservationViewModel(_reservationRepo, widget.catalogFactory!());
+  void _syncReservationUser() {
+    if (_auth.status == AuthStatus.checking ||
+        _auth.status == AuthStatus.failure) {
+      return;
+    }
+    _reservations?.bindUser(
+      _auth.status == AuthStatus.authenticated ? _auth.profile?.id : null,
+    );
+  }
+
   late final AuthViewModel _auth = AuthViewModel(widget.factory());
   late final GoRouter _router = createAppRouter(
     auth: _auth,
@@ -120,6 +142,7 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _auth.addListener(_syncReservationUser);
     _auth.initialize();
   }
 
@@ -136,6 +159,8 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _router.dispose();
+    _auth.removeListener(_syncReservationUser);
+    _reservations?.dispose();
     _auth.dispose();
     super.dispose();
   }
@@ -144,6 +169,12 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       ChangeNotifierProvider.value(value: _auth),
+      if (_reservationRepo != null)
+        Provider<ReservationRepository>.value(value: _reservationRepo),
+      if (_reservations != null)
+        ChangeNotifierProvider<ReservationViewModel>.value(
+          value: _reservations,
+        ),
       if (widget.catalogFactory != null)
         Provider<CatalogRepository>(create: (_) => widget.catalogFactory!()),
     ],

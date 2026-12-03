@@ -11,4 +11,4 @@ Antes del cierre: flutter pub get; dart format lib test; flutter analyze; flutte
 Actualizar CHANGELOG y todos los documentos afectados, especialmente PHASE_STATUS y HANDOFF. No eliminar funcionalidades, cambiar contratos sin consumidores ni cambiar tecnologías sin autorización. La próxima fase exige autorización explícita.
 Git: por instrucción explícita del propietario (2026-12-02), trabajar y publicar directamente en main; no crear ramas ni exigir PR salvo nueva indicación. Mantener commits convencionales y verificaciones antes de subir. Destino autorizado: origin, https://github.com/RobertoM18/ResQFood.git. No subir secretos ni sobrescribir historia remota.
 
-Alcance vigente: fase 4 es inicio del consumidor, establecimientos, productos y ofertas mediante consultas reales (ADR-005). No implementar todavía gestión de inventario ni reservas. Desarrollar en lib; usar Chrome para ejecución visual.
+Alcance vigente: fase 5 autorizada, reservas transaccionales, inventario atómico e historial propio (ADR-006). Pago presencial; estados y precios autorizados por servidor. No avanzar a la fase siguiente. Desarrollar en lib; ejecutar en Chrome.

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../features/reservations/presentation/reservation_checkout_screen.dart';
+import '../../features/reservations/presentation/reservation_screens.dart';
+
 import '../../features/auth/presentation/auth_view_model.dart';
 import '../../features/auth/presentation/auth_form_screen.dart';
 import '../../features/auth/presentation/profile_screen.dart';
@@ -34,7 +37,9 @@ String? authRedirect(AuthViewModel auth, String path) {
     if (path == '/session' && auth.confirmationEmail != null) {
       return '/verify-email';
     }
-    return path.startsWith('/account') ||
+    return path.startsWith('/reserve') ||
+            path.startsWith('/reservations') ||
+            path.startsWith('/account') ||
             path == '/discover' ||
             path.startsWith('/establishments') ||
             path.startsWith('/products') ||
@@ -74,6 +79,26 @@ GoRouter createAppRouter({AuthViewModel? auth, String? initialLocation}) =>
           auth == null ? null : authRedirect(auth, state.uri.path),
       routes: [
         if (auth != null) ...[
+          GoRoute(
+            path: '/reserve/:id',
+            builder: (context, state) => ReservationCheckoutScreen(
+              key: ValueKey(state.uri.path),
+              offerId: state.pathParameters['id'] ?? '',
+            ),
+          ),
+          GoRoute(
+            path: '/reservations',
+            builder: (context, state) => const ReservationsScreen(),
+          ),
+          GoRoute(
+            path: '/reservations/:id',
+            builder: (context, state) => ReservationDetailScreen(
+              key: ValueKey(state.uri.path),
+              id: state.pathParameters['id'] ?? '',
+              justConfirmed: state.uri.queryParameters['confirmed'] == '1',
+            ),
+          ),
+
           GoRoute(
             path: '/discover',
             builder: (context, state) =>
