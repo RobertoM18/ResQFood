@@ -70,3 +70,9 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - Compilación web correcta (267,6 s), iniciada antes del último ajuste de imágenes. Advertencia conocida de CupertinoIcons transitivo, sin error. La ejecución Chrome compila el código final desde lib.
 - Tras el ajuste final: dart format correcto, flutter analyze sin incidencias y suite repetida con 38 aprobadas/3 remotas opt-in omitidas. No se modificó pubspec.lock.
 - Ejecución final: flutter run -d chrome --web-port 7358 --no-pub --dart-define-from-file=config/development.json inició y conectó en 61,3 s. Chrome abierto. No se afirma inspección visual autenticada; requiere iniciar sesión y revisar manualmente el catálogo, que actualmente está vacío.
+## Carga de demostración autorizada — 2026-12-02
+- Supabase desarrollo: 2 categorías, 2 establecimientos, 2 productos y 2 ofertas [DEMO] persistidos con autorización expresa. Sin cambios de esquema, RLS, cuentas ni roles.
+- Lectura bajo rol anon confirma las dos ofertas y precios; lectura SDK con clave pública: 2/2/2/2. Prueba remota ampliada aprobada: detalles existentes, búsqueda por nombre y filtros por categoría, establecimiento y producto; se mantienen casos de UUID inexistente.
+- Segunda ejecución de ambos scripts dentro de transacción con rollback: siguen exactamente 2/2/2/2, sin duplicados. UUID fijos no reponen stock ni prolongan ventanas.
+- flutter pub get y dart format correctos. No cambió el código de lib ni las dependencias. Imágenes opcionales ausentes: se utilizan placeholders. Revisión visual manual todavía pendiente.
+- Verificación final tras la carga: flutter analyze sin incidencias; flutter test 38 aprobadas/3 opt-in omitidas; prueba remota de catálogo ejecutada por separado y aprobada; APK debug compilado correctamente (76,0 s).

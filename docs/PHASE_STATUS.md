@@ -24,7 +24,7 @@ Rama vigente: main. Fase 4 autorizada explícitamente; fase 5 no autorizada.
 
 ## Fase actual: 4 — inicio, establecimientos y catálogo
 Implementadas capas domain/data/presentation, consultas SDK reales, búsqueda por nombre, categorías remotas, paginación, disponibilidad, precios, retiro, alérgenos, conservación, imágenes, reintento y actualización. Rutas protegidas con UUID validado; consumidor entra a /discover.
-Sin nuevas dependencias, migraciones ni persistencia local de negocio. Supabase de desarrollo continúa sin catálogo permanente: no se inventaron registros ni se cargó seed.
+Sin nuevas dependencias, migraciones ni persistencia local de negocio. Supabase de desarrollo contiene, con autorización expresa del propietario, 2 categorías, 2 establecimientos, 2 productos y 2 ofertas [DEMO]. No representan disponibilidad comercial real.
 Verificación automática satisfactoria: análisis limpio, 38 pruebas locales, lectura real Supabase, 7 escenarios RLS y APK debug final compilado. Resultados y límites en TESTING.md. La aceptación visual de esta fase queda pendiente del propietario. No avanzar a reservas/inventario.
 
 Fase 4 publicada directamente en main. Commit de implementación: 7cc0977; documentación posterior conserva evidencias y límites. Chrome iniciado desde lib en puerto 7358. Pendiente aceptación visual del propietario; no se autoriza automáticamente fase 5.

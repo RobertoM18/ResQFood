@@ -14,6 +14,6 @@
 - Fase 3 pendiente de registro/correo y recuperación reales con el propietario, recarga Chrome y reinicio Android/Keystore. Restauración SDK remota probada con almacén mock.
 - Fixture QA remoto pendiente de borrado por cancelación del conector; sesiones revocadas. Identificador preciso en HANDOFF.
 
-- Catálogo remoto vacío: revisión con datos positivos cubierta por fixtures de pruebas, pendiente de contenido real y revisión visual manual.
+- Catálogo remoto con datos [DEMO] autorizados. Las ofertas vencen el 2026-12-09 a las 18:58:40 de Ecuador; no se renuevan automáticamente. Pendiente aceptación visual manual. Las imágenes ausentes utilizan placeholder.
 - La búsqueda acepta * como comodín de PostgREST; % y _ se buscan literalmente.
 - Firmas de imágenes duran 15 minutos; Actualizar renueva la firma. Un fallo de imagen muestra placeholder sin ocultar información alimentaria.

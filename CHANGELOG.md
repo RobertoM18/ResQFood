@@ -43,3 +43,7 @@
 - Disponibilidad, precios, retiro, alérgenos, conservación e imágenes HTTPS/Storage privado.
 - Pruebas de capas, rutas, estados, adaptación, consultas reales y visibilidad SQL con rollback.
 - Sin nuevas dependencias, migraciones ni almacenamiento local de negocio.
+
+## Contenido de demostración autorizado — 2026-12-02
+- Cargadas dos categorías, dos establecimientos, dos productos y dos ofertas [DEMO] en desarrollo, sin venta real.
+- Script opcional seed_offers.sql con opt-in e idempotencia; pruebas remotas ampliadas para detalles y filtros con datos positivos.

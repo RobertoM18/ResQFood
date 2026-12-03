@@ -60,6 +60,38 @@ void main() {
             lessThanOrEqualTo(item.product.originalPriceInCents),
           );
         }
+        if (establishments.items.isNotEmpty) {
+          final item = establishments.items.first;
+          expect((await repo.establishment(item.id))?.id, item.id);
+        }
+        if (products.items.isNotEmpty) {
+          final item = products.items.first;
+          expect((await repo.product(item.id))?.id, item.id);
+          final filtered = await repo.products(
+            CatalogFilter(
+              search: item.name,
+              categoryId: item.category.id,
+              establishmentId: item.establishment.id,
+            ),
+          );
+          expect(filtered.items.any((p) => p.id == item.id), isTrue);
+        }
+        if (offers.items.isNotEmpty) {
+          final item = offers.items.first;
+          expect((await repo.offer(item.offer.id))?.offer.id, item.offer.id);
+          final filtered = await repo.offers(
+            CatalogFilter(
+              search: item.product.name,
+              categoryId: item.product.category.id,
+              establishmentId: item.product.establishment.id,
+              productId: item.product.id,
+            ),
+          );
+          expect(
+            filtered.items.any((o) => o.offer.id == item.offer.id),
+            isTrue,
+          );
+        }
         // Counts only: do not log product/user data or credentials.
         // ignore: avoid_print
         print(
