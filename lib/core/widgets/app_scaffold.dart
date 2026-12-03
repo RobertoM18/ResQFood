@@ -3,12 +3,19 @@ import 'package:flutter/material.dart';
 import '../theme/app_tokens.dart';
 
 class AppScaffold extends StatelessWidget {
-  const AppScaffold({super.key, required this.child, this.title});
+  const AppScaffold({
+    super.key,
+    required this.child,
+    this.title,
+    this.bottomNavigationBar,
+  });
   final Widget child;
   final String? title;
+  final Widget? bottomNavigationBar;
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: title == null ? null : AppBar(title: Text(title!)),
+    bottomNavigationBar: bottomNavigationBar,
     body: SafeArea(
       child: LayoutBuilder(
         builder: (context, constraints) {

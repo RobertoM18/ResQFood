@@ -28,3 +28,5 @@ Las rutas destruyen los ViewModels al salir, incluyendo logout; repositorio sin 
 features/reservations: domain puro con PrepareReservation y contrato, data con RPC oficial, presentation con ViewModels y pantallas. ReservationViewModel vive durante la sesión y conserva intención de reintento entre rutas; estados de listas/detalles son de pantalla. Auth limpia intención/códigos al salir/cambiar usuario. Tres RPC adicionales versionadas para resumen con precio esperado, historial propio y rotación de código; ADR-006.
 
 AppDetailCard es un componente visual compartido en core/widgets, utilizado por los detalles del catálogo y las reservas. No contiene consultas ni reglas de negocio.
+
+AppScaffold admite bottomNavigationBar opcional. AppBottomNavigation centraliza los cinco destinos y deriva su selección de go_router, incluyendo rutas de detalle; no modifica guards ni roles.

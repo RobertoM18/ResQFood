@@ -76,6 +76,55 @@ class ReservationFixtureSource implements ReservationDataSource {
 
 void main() {
   testWidgets(
+    'bottom navigation opens all destinations and disappears after logout',
+    (tester) async {
+      final authSource = FakeAuthSource()..row = profileRow();
+      await tester.pumpWidget(
+        AuthenticatedApp(
+          factory: () => SupabaseAuthRepository(authSource),
+          catalogFactory: () => RemoteCatalogRepository(CatalogFixtureSource()),
+          reservationFactory: () =>
+              RemoteReservationRepository(ReservationFixtureSource()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final router = GoRouter.of(tester.element(find.byType(NavigationBar)));
+      for (final destination in [
+        'Establecimientos',
+        'Productos',
+        'Mis reservas',
+        'Mi perfil',
+        'Inicio',
+      ]) {
+        await tester.tap(find.byTooltip(destination));
+        await tester.pumpAndSettle();
+        final path = switch (destination) {
+          'Establecimientos' => '/establishments',
+          'Productos' => '/products',
+          'Mis reservas' => '/reservations',
+          'Mi perfil' => '/account',
+          _ => '/discover',
+        };
+        expect(router.routeInformationProvider.value.uri.path, path);
+        expect(find.byType(NavigationBar), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      }
+      router.go('/reservations/$fixtureId');
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        3,
+      );
+      final auth = tester
+          .element(find.byType(NavigationBar))
+          .read<AuthViewModel>();
+      await auth.signOut();
+      await tester.pumpAndSettle();
+      expect(find.byType(NavigationBar), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  testWidgets(
     'complete authenticated app reserves through routes and clears state on logout',
     (tester) async {
       final source = ReservationFixtureSource();

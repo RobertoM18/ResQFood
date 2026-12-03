@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_scaffold.dart';
+import '../../../core/widgets/app_bottom_navigation.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/section_header.dart';
 import 'auth_view_model.dart';
@@ -38,6 +38,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (profile == null) return const SizedBox.shrink();
     return AppScaffold(
       title: 'Mi perfil',
+      bottomNavigationBar: const AppBottomNavigation(fallbackPath: '/account'),
       child: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
@@ -62,10 +63,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 const SizedBox(height: 8),
                 const Text(
                   'Explora establecimientos, productos y ofertas disponibles desde el catálogo.',
-                ),
-                TextButton(
-                  onPressed: () => context.go('/discover'),
-                  child: const Text('Explorar catálogo'),
                 ),
                 const SizedBox(height: 24),
                 AppTextField(

@@ -24,3 +24,6 @@ Tarjetas Material con separación de 16 px y relleno de 20 px. Encabezado con ic
 
 ## Tarjeta de detalle compartida
 AppDetailCard en core/widgets centraliza el patrón anterior de reservas. Establecimientos: presentación y ubicación/contacto; productos: presentación, precio, alérgenos, conservación y negocio; ofertas: además disponibilidad, horario y acción de reserva. Las colecciones relacionadas conservan sus tarjetas de catálogo. Encabezados flexibles y contenido completo, sin alturas fijas.
+
+## Navegación principal
+AppBottomNavigation utiliza NavigationBar Material 3 de 72 px, cinco iconos con indicador de selección y etiquetas visuales ocultas. Los nombres siguen disponibles mediante semántica y tooltips. Se coloca en bottomNavigationBar de AppScaffold, fuera del contenido desplazable y respetando el área segura del dispositivo. Disponible en catálogo, reservas y perfil; ausente en formularios de acceso.

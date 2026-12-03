@@ -61,3 +61,6 @@
 ## Tarjetas en todos los detalles
 - Establecimientos, productos y ofertas adoptan tarjetas para presentación, ubicación, precio, disponibilidad, retiro, información alimentaria y acciones.
 - AppDetailCard compartida con reservas para mantener un diseño consistente.
+
+## Navegación inferior
+- Barra inferior de iconos Material para Inicio, Establecimientos, Productos, Reservas y Perfil, con selección según ruta y etiquetas accesibles.

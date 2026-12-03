@@ -36,3 +36,5 @@ Migración nueva aplicada en resqfood-dev; pruebas SQL remotas y concurrencia lo
 Ajuste visual autorizado: detalle de reserva organizado en tarjetas con estado, retiro, productos, pago, código y gestión. Se conservan permisos y reglas transaccionales.
 
 Mejora visual autorizada: todos los detalles de establecimientos, productos, ofertas y reservas utilizan tarjetas consistentes. Alcance vigente permanece en fase 5.
+
+Mejora autorizada de navegación: barra inferior de iconos en las pantallas autenticadas de catálogo, reservas y perfil. Se mantienen rutas protegidas y alcance de fase 5.

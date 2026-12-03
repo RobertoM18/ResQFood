@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/widgets/app_scaffold.dart';
+import '../../../core/widgets/app_bottom_navigation.dart';
 import '../../../core/widgets/network_image_placeholder.dart';
 import '../../../core/widgets/price_display.dart';
 import '../domain/catalog.dart';
@@ -13,30 +14,8 @@ class CatalogScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AppScaffold(
     title: title,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final entry in const {
-              '/discover': 'Inicio',
-              '/establishments': 'Establecimientos',
-              '/products': 'Productos',
-              '/account': 'Mi perfil',
-              '/reservations': 'Mis reservas',
-            }.entries)
-              TextButton(
-                onPressed: () => context.go(entry.key),
-                child: Text(entry.value),
-              ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        child,
-      ],
-    ),
+    bottomNavigationBar: const AppBottomNavigation(),
+    child: child,
   );
 }
 

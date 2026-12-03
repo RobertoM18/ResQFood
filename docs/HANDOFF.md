@@ -42,3 +42,5 @@ Verificación final fase 5: análisis limpio, 48 pruebas locales/4 opt-in omitid
 Último ajuste visual: _ReservationCard en reservation_screens.dart agrupa las secciones del detalle, con altura según contenido y títulos que se ajustan al ancho. No cambios en repositorios/RPC. Ver TESTING.md para verificación.
 
 Última mejora: AppDetailCard extraída a core/widgets y reutilizada en catalog_detail_screen.dart y reservation_screens.dart. Detalles de establecimiento/producto/oferta agrupados por información, precio, retiro y acciones; sin cambios de datos ni contratos.
+
+Último ajuste: AppBottomNavigation en core/widgets reemplaza los enlaces superiores de CatalogScaffold y está integrada en ProfileScreen. Navegación por iconos siempre debajo del contenido; selección por ruta, tooltips y semántica.
