@@ -64,3 +64,4 @@ config/*.json
 
 # Supabase CLI local metadata
 supabase/.temp/
+.aider*

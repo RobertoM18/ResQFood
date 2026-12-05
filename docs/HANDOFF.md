@@ -1,4 +1,4 @@
-# Continuidad — fase 5
+# Continuidad — fase 6
 ## Alcance autorizado
 Autenticación real y gestión de sesiones. Fase 2 aprobada como dependencia. Sin inventario/reservas ni paneles comerciales simulados.
 ## Implementación
@@ -44,3 +44,44 @@ Verificación final fase 5: análisis limpio, 48 pruebas locales/4 opt-in omitid
 Última mejora: AppDetailCard extraída a core/widgets y reutilizada en catalog_detail_screen.dart y reservation_screens.dart. Detalles de establecimiento/producto/oferta agrupados por información, precio, retiro y acciones; sin cambios de datos ni contratos.
 
 Último ajuste: AppBottomNavigation en core/widgets reemplaza los enlaces superiores de CatalogScaffold y está integrada en ProfileScreen. Navegación por iconos siempre debajo del contenido; selección por ruta, tooltips y semántica.
+
+## Fase 6 — Panel comercial de establecimientos
+
+### Estado actual
+Implementación y validación técnica completadas. Pendiente aceptación y publicación.
+
+### Implementación
+- Módulo lib/features/establishments con 9 archivos distribuidos en domain, data y presentation.
+- Listado de establecimientos asignados al usuario.
+- Consulta de detalle y edición del perfil comercial.
+- Permisos de edición exclusivos de owner y manager.
+- Consulta de membresías de solo lectura.
+- Protección de rutas comerciales y aislamiento por establecimiento.
+- Control de operaciones simultáneas, respuestas obsoletas, guardados duplicados y notificaciones después de dispose.
+- Actualización automática del listado después de editar.
+
+### Verificaciones realizadas
+- Flutter analyze: sin observaciones.
+- Flutter test: 69 pruebas aprobadas, 4 omitidas.
+- 14 pruebas unitarias y 6 pruebas de interfaz nuevas.
+- Chrome: acceso comercial, edición con owner, actualización del detalle y listado, consulta de membresía.
+- Consumidor sin membresía: acceso comercial restringido.
+
+### Resultados finales y cierre
+- MANAGER: edición habilitada, guardado no confirmado.
+- STAFF: edición deshabilitada, comprobado.
+- Acceso directo a establecimientos ajenos: bloqueado.
+- Membresía temporal eliminada y verificada.
+- Validación final: 69 pruebas aprobadas, 4 omitidas y analyze limpio. Pendiente aprobación y publicación.
+
+### Entorno de desarrollo
+Flutter SDK: C:\Users\gamep\flutter\bin\flutter.bat
+
+Ejecutar desde la raíz del proyecto:
+flutter run -d chrome --web-port 7358 --dart-define-from-file=config/development.json
+
+### Instrucciones para agentes de IA
+Leer AGENTS.md y los apartados vigentes de HANDOFF.md y PHASE_STATUS.md. Trabajar en tareas pequeñas. No repetir bloques completados. No modificar reservas, RLS, credenciales ni contratos existentes sin autorización. No inventar resultados. No avanzar a fase 7 ni publicar cambios sin autorización.
+
+### Siguiente tarea exacta
+Obtener autorización del propietario y publicar la fase 6.

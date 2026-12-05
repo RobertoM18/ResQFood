@@ -1,3 +1,11 @@
+import '../../features/establishments/presentation/establishment_detail_screen.dart';
+
+import 'package:provider/provider.dart';
+
+import '../../features/establishments/domain/establishment_repository.dart';
+import '../../features/establishments/presentation/establishment_view_model.dart';
+import '../../features/establishments/presentation/my_establishments_screen.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../features/reservations/presentation/reservation_checkout_screen.dart';
@@ -64,133 +72,152 @@ String? authRedirect(AuthViewModel auth, String path) {
   if (path == '/account/admin' && !auth.profile!.roles.contains('admin')) {
     return target;
   }
-  if (path == '/account/business' && auth.profile!.memberRoles.isEmpty) {
+  if (path.startsWith('/account/business') &&
+      auth.profile!.memberRoles.isEmpty) {
     return target;
   }
   return null;
 }
 
-GoRouter createAppRouter({AuthViewModel? auth, String? initialLocation}) =>
-    GoRouter(
-      initialLocation: initialLocation,
-      overridePlatformDefaultLocation: initialLocation != null,
-      refreshListenable: auth,
-      redirect: (context, state) =>
-          auth == null ? null : authRedirect(auth, state.uri.path),
-      routes: [
-        if (auth != null) ...[
-          GoRoute(
-            path: '/reserve/:id',
-            builder: (context, state) => ReservationCheckoutScreen(
-              key: ValueKey(state.uri.path),
-              offerId: state.pathParameters['id'] ?? '',
-            ),
+GoRouter createAppRouter({
+  AuthViewModel? auth,
+  String? initialLocation,
+}) => GoRouter(
+  initialLocation: initialLocation,
+  overridePlatformDefaultLocation: initialLocation != null,
+  refreshListenable: auth,
+  redirect: (context, state) =>
+      auth == null ? null : authRedirect(auth, state.uri.path),
+  routes: [
+    if (auth != null) ...[
+      GoRoute(
+        path: '/account/business/establishments/:id',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey(state.uri.path),
+          create: (context) =>
+              EstablishmentViewModel(context.read<EstablishmentRepository>()),
+          child: EstablishmentDetailScreen(
+            establishmentId: state.pathParameters['id']!,
           ),
-          GoRoute(
-            path: '/reservations',
-            builder: (context, state) => const ReservationsScreen(),
-          ),
-          GoRoute(
-            path: '/reservations/:id',
-            builder: (context, state) => ReservationDetailScreen(
-              key: ValueKey(state.uri.path),
-              id: state.pathParameters['id'] ?? '',
-              justConfirmed: state.uri.queryParameters['confirmed'] == '1',
-            ),
-          ),
-
-          GoRoute(
-            path: '/discover',
-            builder: (context, state) =>
-                const CatalogBrowseScreen(kind: CatalogKind.offers),
-          ),
-          GoRoute(
-            path: '/establishments',
-            builder: (context, state) =>
-                const CatalogBrowseScreen(kind: CatalogKind.establishments),
-          ),
-          GoRoute(
-            path: '/products',
-            builder: (context, state) =>
-                const CatalogBrowseScreen(kind: CatalogKind.products),
-          ),
-          for (final entry in {
-            '/establishments/:id': CatalogDetailKind.establishment,
-            '/products/:id': CatalogDetailKind.product,
-            '/offers/:id': CatalogDetailKind.offer,
-          }.entries)
-            GoRoute(
-              path: entry.key,
-              builder: (context, state) => CatalogDetailScreen(
-                key: ValueKey(state.uri.path),
-                id: state.pathParameters['id'] ?? '',
-                kind: entry.value,
-              ),
-            ),
-          GoRoute(
-            path: '/session',
-            builder: (context, state) => AppScaffold(
-              child: auth.status == AuthStatus.failure
-                  ? Column(
-                      children: [
-                        AppErrorState(
-                          failure: auth.failure!,
-                          onRetry: auth.initialize,
-                        ),
-                        TextButton(
-                          onPressed: auth.busy ? null : auth.signOut,
-                          child: const Text('Cerrar sesión y volver'),
-                        ),
-                      ],
-                    )
-                  : const AppLoading(),
-            ),
-          ),
-          for (final entry in {
-            '/login': AuthFormKind.login,
-            '/register': AuthFormKind.register,
-            '/verify-email': AuthFormKind.verify,
-            '/recover': AuthFormKind.recover,
-            '/reset-password': AuthFormKind.reset,
-          }.entries)
-            GoRoute(
-              path: entry.key,
-              builder: (context, state) =>
-                  AuthFormScreen(key: ValueKey(entry.key), kind: entry.value),
-            ),
-          for (final path in [
-            '/account',
-            '/account/admin',
-            '/account/business',
-          ])
-            GoRoute(
-              path: path,
-              builder: (context, state) =>
-                  ProfileScreen(key: ValueKey(auth.profile?.id)),
-            ),
-        ],
-        GoRoute(
-          path: AppRoutes.welcome,
-          builder: (context, state) => const WelcomeScreen(),
-        ),
-        GoRoute(
-          path: AppRoutes.about,
-          builder: (context, state) => const AboutScreen(),
-        ),
-      ],
-      errorBuilder: (context, state) => AppScaffold(
-        child: Column(
-          children: [
-            const AppEmptyState(
-              title: 'Página no encontrada',
-              message: 'Esta dirección no está disponible.',
-            ),
-            const SizedBox(height: AppSpacing.large),
-            AppButton(
-              label: 'Volver al inicio',
-              onPressed: () => context.go(AppRoutes.welcome),
-            ),
-          ],
         ),
       ),
-    );
+      GoRoute(
+        path: '/account/business/establishments',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey(auth.profile?.id),
+          create: (context) =>
+              EstablishmentViewModel(context.read<EstablishmentRepository>()),
+          child: const MyEstablishmentsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/reserve/:id',
+        builder: (context, state) => ReservationCheckoutScreen(
+          key: ValueKey(state.uri.path),
+          offerId: state.pathParameters['id'] ?? '',
+        ),
+      ),
+      GoRoute(
+        path: '/reservations',
+        builder: (context, state) => const ReservationsScreen(),
+      ),
+      GoRoute(
+        path: '/reservations/:id',
+        builder: (context, state) => ReservationDetailScreen(
+          key: ValueKey(state.uri.path),
+          id: state.pathParameters['id'] ?? '',
+          justConfirmed: state.uri.queryParameters['confirmed'] == '1',
+        ),
+      ),
+
+      GoRoute(
+        path: '/discover',
+        builder: (context, state) =>
+            const CatalogBrowseScreen(kind: CatalogKind.offers),
+      ),
+      GoRoute(
+        path: '/establishments',
+        builder: (context, state) =>
+            const CatalogBrowseScreen(kind: CatalogKind.establishments),
+      ),
+      GoRoute(
+        path: '/products',
+        builder: (context, state) =>
+            const CatalogBrowseScreen(kind: CatalogKind.products),
+      ),
+      for (final entry in {
+        '/establishments/:id': CatalogDetailKind.establishment,
+        '/products/:id': CatalogDetailKind.product,
+        '/offers/:id': CatalogDetailKind.offer,
+      }.entries)
+        GoRoute(
+          path: entry.key,
+          builder: (context, state) => CatalogDetailScreen(
+            key: ValueKey(state.uri.path),
+            id: state.pathParameters['id'] ?? '',
+            kind: entry.value,
+          ),
+        ),
+      GoRoute(
+        path: '/session',
+        builder: (context, state) => AppScaffold(
+          child: auth.status == AuthStatus.failure
+              ? Column(
+                  children: [
+                    AppErrorState(
+                      failure: auth.failure!,
+                      onRetry: auth.initialize,
+                    ),
+                    TextButton(
+                      onPressed: auth.busy ? null : auth.signOut,
+                      child: const Text('Cerrar sesión y volver'),
+                    ),
+                  ],
+                )
+              : const AppLoading(),
+        ),
+      ),
+      for (final entry in {
+        '/login': AuthFormKind.login,
+        '/register': AuthFormKind.register,
+        '/verify-email': AuthFormKind.verify,
+        '/recover': AuthFormKind.recover,
+        '/reset-password': AuthFormKind.reset,
+      }.entries)
+        GoRoute(
+          path: entry.key,
+          builder: (context, state) =>
+              AuthFormScreen(key: ValueKey(entry.key), kind: entry.value),
+        ),
+      for (final path in ['/account', '/account/admin', '/account/business'])
+        GoRoute(
+          path: path,
+          builder: (context, state) =>
+              ProfileScreen(key: ValueKey(auth.profile?.id)),
+        ),
+    ],
+    GoRoute(
+      path: AppRoutes.welcome,
+      builder: (context, state) => const WelcomeScreen(),
+    ),
+    GoRoute(
+      path: AppRoutes.about,
+      builder: (context, state) => const AboutScreen(),
+    ),
+  ],
+  errorBuilder: (context, state) => AppScaffold(
+    child: Column(
+      children: [
+        const AppEmptyState(
+          title: 'Página no encontrada',
+          message: 'Esta dirección no está disponible.',
+        ),
+        const SizedBox(height: AppSpacing.large),
+        AppButton(
+          label: 'Volver al inicio',
+          onPressed: () => context.go(AppRoutes.welcome),
+        ),
+      ],
+    ),
+  ),
+);

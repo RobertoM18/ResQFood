@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -80,6 +81,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   enabled: !vm.busy,
                 ),
                 const SizedBox(height: 20),
+                if (profile.memberRoles.isNotEmpty) ...[
+                  AppButton(
+                    label: 'Panel comercial',
+                    onPressed: () =>
+                        context.push('/account/business/establishments'),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 AuthFeedback(vm: vm),
                 AppButton(
                   label: 'Guardar perfil',

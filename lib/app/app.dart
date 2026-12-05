@@ -1,3 +1,9 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../features/establishments/domain/establishment_repository.dart';
+import '../features/establishments/data/establishment_data_source.dart';
+import '../features/establishments/data/establishment_repository_impl.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -169,6 +175,11 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
   Widget build(BuildContext context) => MultiProvider(
     providers: [
       ChangeNotifierProvider.value(value: _auth),
+      Provider<EstablishmentRepository>(
+        create: (_) => EstablishmentRepositoryImpl(
+          SupabaseEstablishmentDataSource(Supabase.instance.client),
+        ),
+      ),
       if (_reservationRepo != null)
         Provider<ReservationRepository>.value(value: _reservationRepo),
       if (_reservations != null)
