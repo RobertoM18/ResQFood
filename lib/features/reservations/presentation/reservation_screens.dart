@@ -1,3 +1,4 @@
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -278,6 +279,15 @@ class _ReservationDetail extends StatelessWidget {
                     if (code != null) ...[
                       const Text(
                         'Código de retiro: compártelo únicamente al retirar en el establecimiento.',
+                      ),
+                      const SizedBox(height: 12),
+                      Center(
+                        child: QrImageView(
+                          data: code,
+                          version: QrVersions.auto,
+                          size: 200,
+                          backgroundColor: Colors.white,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       SelectableText(code),

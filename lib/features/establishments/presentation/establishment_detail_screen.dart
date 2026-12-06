@@ -1,3 +1,5 @@
+import 'package:go_router/go_router.dart';
+
 import '../../auth/presentation/auth_view_model.dart';
 
 import 'package:flutter/material.dart';
@@ -141,6 +143,53 @@ class _EstablishmentDetailScreenState extends State<EstablishmentDetailScreen> {
                     ],
                   ),
                   const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.inventory_2_outlined),
+                      label: const Text('Gestionar productos'),
+                      onPressed: () => context.push(
+                        '/account/business/establishments/${est.id}/products',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.local_offer_outlined),
+                      label: const Text('Gestionar ofertas'),
+                      onPressed: () => context.push(
+                        '/account/business/establishments/${est.id}/offers',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.receipt_long),
+                      label: const Text('Gestionar reservas'),
+                      onPressed: () => context.push(
+                        '/account/business/establishments/${est.id}/reservations',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      icon: const Icon(Icons.bar_chart),
+                      label: const Text('Estadísticas'),
+                      onPressed: () => context.push(
+                        '/account/business/establishments/${est.id}/impact',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+
                   Text(
                     'Miembros',
                     style: Theme.of(context).textTheme.titleLarge,

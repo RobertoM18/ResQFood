@@ -1,3 +1,20 @@
+import '../../features/impact/domain/impact_repository.dart';
+import '../../features/impact/presentation/impact_view_model.dart';
+import '../../features/impact/presentation/impact_screen.dart';
+
+import '../../features/establishments/domain/business_reservation_repository.dart';
+import '../../features/establishments/presentation/business_reservation_view_model.dart';
+import '../../features/establishments/presentation/business_reservations_screen.dart';
+
+import '../../features/establishments/domain/business_product_repository.dart';
+import '../../features/establishments/presentation/business_product_view_model.dart';
+import '../../features/establishments/presentation/business_products_screen.dart';
+
+// Business offers imports
+import '../../features/establishments/domain/business_offer_repository.dart';
+import '../../features/establishments/presentation/business_offer_view_model.dart';
+import '../../features/establishments/presentation/business_offers_screen.dart';
+
 import '../../features/establishments/presentation/establishment_detail_screen.dart';
 
 import 'package:provider/provider.dart';
@@ -90,6 +107,62 @@ GoRouter createAppRouter({
       auth == null ? null : authRedirect(auth, state.uri.path),
   routes: [
     if (auth != null) ...[
+      GoRoute(
+        path: '/account/impact',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey('${auth.profile?.id}:${state.uri.path}'),
+          create: (context) =>
+              ImpactViewModel(context.read<ImpactRepository>()),
+          child: const ImpactScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/account/business/establishments/:id/impact',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey('${auth.profile?.id}:${state.uri.path}'),
+          create: (context) =>
+              ImpactViewModel(context.read<ImpactRepository>()),
+          child: ImpactScreen(establishmentId: state.pathParameters['id']!),
+        ),
+      ),
+
+      GoRoute(
+        path: '/account/business/establishments/:id/reservations',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey('${auth.profile?.id}:${state.uri.path}'),
+          create: (context) => BusinessReservationViewModel(
+            context.read<BusinessReservationRepository>(),
+          ),
+          child: BusinessReservationsScreen(
+            establishmentId: state.pathParameters['id']!,
+          ),
+        ),
+      ),
+
+      GoRoute(
+        path: '/account/business/establishments/:id/offers',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey('${auth.profile?.id}:${state.uri.path}'),
+          create: (context) =>
+              BusinessOfferViewModel(context.read<BusinessOfferRepository>()),
+          child: BusinessOffersScreen(
+            establishmentId: state.pathParameters['id']!,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/account/business/establishments/:id/products',
+        builder: (context, state) => ChangeNotifierProvider(
+          key: ValueKey('${auth.profile?.id}:${state.uri.path}'),
+          create: (context) => BusinessProductViewModel(
+            context.read<BusinessProductRepository>(),
+          ),
+          child: BusinessProductsScreen(
+            establishmentId: state.pathParameters['id']!,
+            canEdit: false,
+          ),
+        ),
+      ),
       GoRoute(
         path: '/account/business/establishments/:id',
         builder: (context, state) => ChangeNotifierProvider(

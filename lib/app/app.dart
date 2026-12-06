@@ -1,4 +1,19 @@
+import '../features/impact/domain/impact_repository.dart';
+import '../features/impact/data/impact_repository_impl.dart';
+
+import '../features/establishments/domain/business_reservation_repository.dart';
+import '../features/establishments/data/business_reservation_repository_impl.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../features/establishments/domain/business_product_repository.dart';
+import '../features/establishments/data/business_product_data_source.dart';
+import '../features/establishments/data/business_product_repository_impl.dart';
+
+// Business offers imports
+import '../features/establishments/domain/business_offer_repository.dart';
+import '../features/establishments/data/offer_data_source.dart';
+import '../features/establishments/data/offer_repository_impl.dart';
 
 import '../features/establishments/domain/establishment_repository.dart';
 import '../features/establishments/data/establishment_data_source.dart';
@@ -157,7 +172,7 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
     if (state == AppLifecycleState.resumed &&
         !_auth.busy &&
         _auth.profile != null) {
-      _auth.refresh();
+      _auth.refresh(silent: true);
     }
   }
 
@@ -178,6 +193,23 @@ class _AuthenticatedAppState extends State<AuthenticatedApp>
       Provider<EstablishmentRepository>(
         create: (_) => EstablishmentRepositoryImpl(
           SupabaseEstablishmentDataSource(Supabase.instance.client),
+        ),
+      ),
+      Provider<BusinessProductRepository>(
+        create: (_) => BusinessProductRepositoryImpl(
+          SupabaseBusinessProductDataSource(client: Supabase.instance.client),
+        ),
+      ),
+      Provider<ImpactRepository>(
+        create: (_) => ImpactRepositoryImpl(Supabase.instance.client),
+      ),
+      Provider<BusinessReservationRepository>(
+        create: (_) =>
+            BusinessReservationRepositoryImpl(Supabase.instance.client),
+      ),
+      Provider<BusinessOfferRepository>(
+        create: (_) => BusinessOfferRepositoryImpl(
+          BusinessOfferDataSource(Supabase.instance.client),
         ),
       ),
       if (_reservationRepo != null)

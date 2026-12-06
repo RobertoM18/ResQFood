@@ -89,6 +89,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   ),
                   const SizedBox(height: 12),
                 ],
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/account/impact'),
+                  icon: const Icon(Icons.eco_outlined),
+                  label: const Text('Mi impacto'),
+                ),
+                const SizedBox(height: 12),
                 AuthFeedback(vm: vm),
                 AppButton(
                   label: 'Guardar perfil',

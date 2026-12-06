@@ -58,12 +58,14 @@ class AuthViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> refresh() async {
+  Future<void> refresh({bool silent = false}) async {
     final revision = ++_revision;
-    profile = null;
-    status = AuthStatus.checking;
-    failure = null;
-    _notify();
+    if (!silent || profile == null || status != AuthStatus.authenticated) {
+      profile = null;
+      status = AuthStatus.checking;
+      failure = null;
+      _notify();
+    }
     try {
       final result = await repository.currentProfile();
       if (_disposed || revision != _revision) return;
