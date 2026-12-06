@@ -1,4 +1,4 @@
-# Continuidad — fase 6
+﻿# Continuidad del proyecto — fases 0 a 10
 ## Alcance autorizado
 Autenticación real y gestión de sesiones. Fase 2 aprobada como dependencia. Sin inventario/reservas ni paneles comerciales simulados.
 ## Implementación
@@ -85,3 +85,72 @@ Leer AGENTS.md y los apartados vigentes de HANDOFF.md y PHASE_STATUS.md. Trabaja
 
 ### Siguiente tarea exacta
 Obtener autorización del propietario y publicar la fase 6.
+
+
+## Actualización del desarrollo — 2026-12-05
+
+Rama vigente: main.
+Último commit de implementación: b376a10.
+Repositorio: RobertoM18/ResQFood.
+
+### Fase 6 — Panel comercial
+- Gestión de establecimientos, productos e imágenes.
+- Creación y administración de ofertas de excedentes.
+- Consulta de reservas recibidas y confirmación de entregas.
+- Control de acceso mediante membresías y permisos comerciales.
+- Pendiente: marcado explícito de pedidos listos y cancelación comercial.
+
+### Fase 7 — Retiro mediante QR
+- Generación de QR para las reservas.
+- Escáner QR y alternativa de ingreso manual.
+- Confirmación de entrega mediante validación transaccional.
+- Entrega manual comprobada con una cuenta consumidora diferente.
+- Pendiente: prueba física del escáner y reutilización de códigos.
+
+### Fase 8 — Impacto y descuentos
+- Indicadores de unidades rescatadas, entregas, ahorro e ingresos.
+- Indicadores de ofertas agotadas y reservas no recogidas.
+- Acceso al historial de actividad.
+- Descuentos dinámicos calculados en el servidor.
+- Activación y desactivación comercial de descuentos.
+- Precio mínimo y conservación del precio histórico reservado.
+- Descuento del 10% comprobado.
+- Pendiente: validar indicadores adicionales, descuento del 20% y límites.
+
+### Fase 9 — Validación técnica
+- flutter analyze: sin errores.
+- flutter test: 69 pruebas aprobadas, 4 omitidas y 0 fallidas.
+- APK Android debug generado correctamente.
+- Ajuste de memoria Gradle a 4 GB y dos workers.
+- Pendiente: pruebas específicas nuevas, seguridad integral,
+  accesibilidad y ejecución del APK en un dispositivo físico.
+
+### Fase 10 — Geolocalización y notificaciones
+- Mapa de establecimientos mediante OpenStreetMap.
+- Ubicación del consumidor bajo solicitud de permiso.
+- Coordenadas comerciales almacenadas en Supabase.
+- Marcadores y cálculo de distancias en línea recta.
+- Recordatorios locales de retiro en Android.
+- Preferencias para activar y desactivar recordatorios.
+- Cancelación local de recordatorios al cancelar reservas.
+- Pendiente: prueba real de notificaciones, distancias y
+  notificaciones remotas de ofertas y cancelaciones externas.
+
+### Backend
+Proyecto de desarrollo resqfood-dev.
+Migración 20261206011425_dynamic_discounts.sql aplicada.
+Se conservan las reglas de seguridad y los contratos transaccionales.
+No utilizar credenciales administrativas dentro de Flutter.
+Los establecimientos y productos DEMO no representan negocios reales.
+
+### Publicaciones
+- b2afd3f: gestión comercial, QR e impacto.
+- cf4aabc: descuentos dinámicos e indicadores.
+- b376a10: mapas, geolocalización y recordatorios.
+
+### Resultado
+Aplicación funcional de desarrollo con APK generado.
+Las fases 6 a 10 tienen avances publicados, pero mantienen
+requisitos pendientes de implementación o validación.
+Este apartado sustituye las declaraciones anteriores de estado vigente.
+
