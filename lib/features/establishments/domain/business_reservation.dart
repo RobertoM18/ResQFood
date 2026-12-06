@@ -7,6 +7,7 @@ class BusinessReservation {
     required this.pickupStart,
     required this.pickupEnd,
     required this.createdAt,
+    this.readyAt,
   });
 
   final String id;
@@ -16,12 +17,14 @@ class BusinessReservation {
   final DateTime pickupStart;
   final DateTime pickupEnd;
   final DateTime createdAt;
+  final DateTime? readyAt;
 
   bool get isConfirmed => status == 'confirmed';
 
   factory BusinessReservation.fromJson(Map<String, dynamic> json) {
     return BusinessReservation(
       id: json['id'] as String,
+      readyAt: DateTime.tryParse(json['ready_at'].toString()),
       establishmentId: json['establishment_id'] as String,
       status: json['status'] as String,
       total: (json['total'] as num).toDouble(),

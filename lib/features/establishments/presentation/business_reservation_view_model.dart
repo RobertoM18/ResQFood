@@ -10,6 +10,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
 
   List<BusinessReservation> reservations = [];
   bool isLoading = false;
+  bool canManage = false;
   bool isSaving = false;
   String? errorMessage;
   String? _establishmentId;
@@ -29,11 +30,50 @@ class BusinessReservationViewModel extends ChangeNotifier {
     _notify();
 
     try {
+      canManage = await repository.canManage(id);
       reservations = await repository.listReservations(id);
     } catch (_) {
       errorMessage = 'No se pudieron cargar las reservas.';
     } finally {
       isLoading = false;
+      _notify();
+    }
+  }
+
+  Future<bool> changeStatus(
+    String id,
+    BusinessReservation reservation,
+    bool cancel,
+  ) async {
+    if (_disposed ||
+        isLoading ||
+        isSaving ||
+        !canManage ||
+        _establishmentId != id ||
+        reservation.establishmentId != id ||
+        !reservation.isConfirmed) {
+      return false;
+    }
+
+    isSaving = true;
+    errorMessage = null;
+    _notify();
+
+    try {
+      await repository.changeReservation(id, reservation.id, cancel);
+
+      try {
+        reservations = await repository.listReservations(id);
+      } catch (_) {
+        errorMessage = 'Cambio registrado. Actualiza el listado.';
+      }
+
+      return true;
+    } catch (_) {
+      errorMessage = 'Operacion rechazada. Revisa permisos y estado.';
+      return false;
+    } finally {
+      isSaving = false;
       _notify();
     }
   }
@@ -70,6 +110,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
       await repository.confirmDelivery(id, reservation.id, code.trim());
 
       try {
+        canManage = await repository.canManage(id);
         reservations = await repository.listReservations(id);
       } catch (_) {
         errorMessage = 'Entrega registrada. Actualiza el listado.';

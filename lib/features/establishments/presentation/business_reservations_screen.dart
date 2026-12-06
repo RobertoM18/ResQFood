@@ -40,6 +40,54 @@ class _BusinessReservationsScreenState
         '${d.minute.toString().padLeft(2, '0')}';
   }
 
+  Future<void> _changeStatus(
+    BusinessReservation reservation,
+    bool cancel,
+  ) async {
+    final accepted = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(cancel ? 'Cancelar reserva' : 'Marcar como lista'),
+        content: Text(
+          cancel
+              ? 'Confirma la cancelacion comercial de la reserva.'
+              : 'Confirma que el pedido esta preparado.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Volver'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Confirmar'),
+          ),
+        ],
+      ),
+    );
+
+    if (!mounted || accepted != true) return;
+
+    final vm = context.read<BusinessReservationViewModel>();
+    final success = await vm.changeStatus(
+      widget.establishmentId,
+      reservation,
+      cancel,
+    );
+
+    if (!mounted) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          success
+              ? 'Reserva actualizada.'
+              : vm.errorMessage ?? 'Operacion rechazada.',
+        ),
+      ),
+    );
+  }
+
   Future<void> _scan(BusinessReservation reservation) async {
     bool detected = false;
 
@@ -199,13 +247,38 @@ class _BusinessReservationsScreenState
                                           .textTheme
                                           .titleMedium,
                                     ),
-                                    Text('Estado: ${_status(r.status)}'),
+                                    Text(
+                                      r.isConfirmed && r.readyAt != null
+                                          ? 'Estado: Lista para retirar'
+                                          : 'Estado: ${_status(r.status)}',
+                                    ),
                                     Text(
                                       'Total: \$${r.total.toStringAsFixed(2)}',
                                     ),
                                     Text('Recogida: ${_date(r.pickupStart)}'),
                                     Text('Hasta: ${_date(r.pickupEnd)}'),
                                     if (r.isConfirmed) ...[
+                                      if (vm.canManage && r.readyAt == null)
+                                        OutlinedButton.icon(
+                                          onPressed: vm.isSaving
+                                              ? null
+                                              : () => _changeStatus(r, false),
+                                          icon: const Icon(Icons.check_circle),
+                                          label: const Text(
+                                            'Marcar como lista',
+                                          ),
+                                        ),
+                                      if (vm.canManage)
+                                        OutlinedButton.icon(
+                                          onPressed: vm.isSaving
+                                              ? null
+                                              : () => _changeStatus(r, true),
+                                          icon: const Icon(
+                                            Icons.cancel_outlined,
+                                          ),
+                                          label: const Text('Cancelar reserva'),
+                                        ),
+
                                       OutlinedButton.icon(
                                         onPressed: vm.isSaving
                                             ? null
