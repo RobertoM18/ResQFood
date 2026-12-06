@@ -32,6 +32,8 @@ class EstablishmentRepositoryImpl implements EstablishmentRepository {
     required String address,
     String? phone,
     String? imageUrl,
+    double? latitude,
+    double? longitude,
   }) async {
     await dataSource.updateEstablishment(id, {
       'name': name,
@@ -39,6 +41,8 @@ class EstablishmentRepositoryImpl implements EstablishmentRepository {
       'address': address,
       'phone': ?phone,
       'image_url': ?imageUrl,
+      'latitude': ?latitude,
+      'longitude': ?longitude,
     });
   }
 

@@ -1,3 +1,4 @@
+import '../../features/location/presentation/establishment_map_screen.dart';
 import '../../features/impact/domain/impact_repository.dart';
 import '../../features/impact/presentation/impact_view_model.dart';
 import '../../features/impact/presentation/impact_screen.dart';
@@ -107,6 +108,11 @@ GoRouter createAppRouter({
       auth == null ? null : authRedirect(auth, state.uri.path),
   routes: [
     if (auth != null) ...[
+      GoRoute(
+        path: '/account/map',
+        builder: (context, state) => const EstablishmentMapScreen(),
+      ),
+
       GoRoute(
         path: '/account/impact',
         builder: (context, state) => ChangeNotifierProvider(

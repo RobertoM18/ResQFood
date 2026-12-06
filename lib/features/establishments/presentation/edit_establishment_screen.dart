@@ -1,3 +1,4 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,6 +17,9 @@ class EditEstablishmentScreen extends StatefulWidget {
 
 class _EditEstablishmentScreenState extends State<EditEstablishmentScreen> {
   final _formKey = GlobalKey<FormState>();
+  double? _latitude;
+  double? _longitude;
+  bool _locating = false;
   late final TextEditingController _nameController;
   late final TextEditingController _descriptionController;
   late final TextEditingController _addressController;
@@ -25,6 +29,8 @@ class _EditEstablishmentScreenState extends State<EditEstablishmentScreen> {
   @override
   void initState() {
     super.initState();
+    _latitude = widget.establishment.latitude;
+    _longitude = widget.establishment.longitude;
     _nameController = TextEditingController(text: widget.establishment.name);
     _descriptionController = TextEditingController(
       text: widget.establishment.description,
@@ -128,9 +134,24 @@ class _EditEstablishmentScreenState extends State<EditEstablishmentScreen> {
                     border: OutlineInputBorder(),
                   ),
                 ),
+                OutlinedButton.icon(
+                  onPressed: vm.isLoading || _locating ? null : _useLocation,
+                  icon: const Icon(Icons.my_location),
+                  label: Text(
+                    _locating
+                        ? 'Obteniendo ubicación...'
+                        : 'Usar ubicación actual',
+                  ),
+                ),
+                const Text(
+                  'Utiliza esta opción únicamente si estás en el establecimiento.',
+                ),
+                if (_latitude != null && _longitude != null)
+                  Text('Coordenadas: $_latitude, $_longitude'),
+                const SizedBox(height: 16),
                 const SizedBox(height: 24),
                 FilledButton(
-                  onPressed: vm.isLoading ? null : _submit,
+                  onPressed: vm.isLoading || _locating ? null : _submit,
                   child: vm.isLoading
                       ? const AppLoading()
                       : const Text('Guardar cambios'),
@@ -143,6 +164,51 @@ class _EditEstablishmentScreenState extends State<EditEstablishmentScreen> {
     );
   }
 
+  Future<void> _useLocation() async {
+    if (_locating) return;
+
+    setState(() => _locating = true);
+
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) {
+        throw StateError('Ubicación desactivada');
+      }
+
+      var permission = await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        throw StateError('Permiso denegado');
+      }
+
+      final p = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 20),
+        ),
+      );
+
+      if (!mounted) return;
+
+      setState(() {
+        _latitude = p.latitude;
+        _longitude = p.longitude;
+      });
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No se pudo obtener la ubicación.')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _locating = false);
+    }
+  }
+
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     final vm = context.read<EstablishmentViewModel>();
@@ -152,6 +218,8 @@ class _EditEstablishmentScreenState extends State<EditEstablishmentScreen> {
           name: _nameController.text.trim(),
           description: _descriptionController.text.trim(),
           address: _addressController.text.trim(),
+          latitude: _latitude,
+          longitude: _longitude,
           phone: _phoneController.text.trim().isEmpty
               ? null
               : _phoneController.text.trim(),

@@ -25,10 +25,10 @@ class SupabaseCatalogDataSource implements CatalogDataSource {
   final SupabaseClient client;
   final String projectUrl;
   static const establishmentColumns =
-      'id,name,description,address,phone,image_url';
+      'id,name,description,address,phone,image_url,latitude,longitude';
   static const productColumns =
       'id,name,description,original_price,image_url,allergens,storage_conditions,'
-      'establishments!inner(id,name,description,address,phone,image_url),categories!inner(id,name)';
+      'establishments!inner(id,name,description,address,phone,image_url,latitude,longitude),categories!inner(id,name)';
   static const offerColumns =
       'id,product_id,offer_price:effective_price,available_quantity,pickup_start,pickup_end,consumption_deadline';
   // Escape SQL LIKE metacharacters; PostgREST supports * as a search wildcard.

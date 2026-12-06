@@ -1,3 +1,5 @@
+import '../../../core/services/notification_service.dart';
+
 import 'package:flutter/foundation.dart';
 
 import '../../../core/errors/app_failure.dart';
@@ -140,6 +142,15 @@ class ReservationViewModel extends ChangeNotifier {
       final id = await repository.create(intent!);
       if (_disposed || revision != _revision) return null;
       reservationId = id;
+      try {
+        await NotificationService.instance.scheduleReminder(
+          reservationId: id,
+          pickupStart: offer!.offer.pickupStart,
+        );
+      } catch (_) {
+        debugPrint('No se pudo programar el recordatorio.');
+      }
+
       // The detail explicitly issues a fresh code; an older retry may follow a rotation.
       uncertain = false;
       return id;
@@ -202,6 +213,11 @@ class ReservationDetailViewModel extends ChangeNotifier {
 
   Future<void> cancel() => _action(() async {
     await repository.cancel(id);
+    try {
+      await NotificationService.instance.cancelReminder(id);
+    } catch (_) {
+      debugPrint('No se pudo cancelar el recordatorio.');
+    }
     if (!_disposed) {
       session.codes.remove(id);
       _pendingCode = null;

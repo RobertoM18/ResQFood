@@ -11,10 +11,13 @@ class Establishment {
     required this.description,
     required this.address,
     this.phone,
+    this.latitude,
+    this.longitude,
     this.imageUrl,
   });
   final String id, name, description, address;
   final String? phone, imageUrl;
+  final double? latitude, longitude;
 }
 
 class Offer {

@@ -127,6 +127,8 @@ class EstablishmentViewModel extends ChangeNotifier {
     required String address,
     String? phone,
     String? imageUrl,
+    double? latitude,
+    double? longitude,
   }) async {
     if (_disposed || _isUpdating) return;
 
@@ -144,6 +146,8 @@ class EstablishmentViewModel extends ChangeNotifier {
         address: address,
         phone: phone,
         imageUrl: imageUrl,
+        latitude: latitude,
+        longitude: longitude,
       );
 
       if (!_isCurrentContext(id, version)) return;

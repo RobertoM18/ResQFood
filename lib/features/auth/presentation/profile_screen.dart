@@ -1,3 +1,5 @@
+import '../../../core/services/notification_service.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -95,6 +97,45 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   label: const Text('Mi impacto'),
                 ),
                 const SizedBox(height: 12),
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/account/map'),
+                  icon: const Icon(Icons.map_outlined),
+                  label: const Text('Establecimientos cercanos'),
+                ),
+                const SizedBox(height: 12),
+                if (NotificationService.instance.supported) ...[
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.notifications_active),
+                    label: const Text('Activar recordatorios'),
+                    onPressed: () async {
+                      final ok = await NotificationService.instance
+                          .setReminders(true);
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            ok
+                                ? 'Recordatorios activados'
+                                : 'Permiso no concedido',
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.notifications_off),
+                    label: const Text('Desactivar recordatorios'),
+                    onPressed: () async {
+                      await NotificationService.instance.setReminders(false);
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Recordatorios desactivados'),
+                        ),
+                      );
+                    },
+                  ),
+                ],
                 AuthFeedback(vm: vm),
                 AppButton(
                   label: 'Guardar perfil',
@@ -107,7 +148,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
                 const SizedBox(height: 12),
                 OutlinedButton(
-                  onPressed: vm.busy ? null : vm.signOut,
+                  onPressed: vm.busy
+                      ? null
+                      : () async {
+                          try {
+                            await NotificationService.instance.setReminders(
+                              false,
+                            );
+                          } catch (_) {
+                            // Notification failures must not prevent signing out.
+                          }
+                          await vm.signOut();
+                        },
                   child: const Text('Cerrar sesión'),
                 ),
               ],

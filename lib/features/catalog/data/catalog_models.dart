@@ -21,6 +21,8 @@ abstract final class CatalogModels {
     description: row['description'] as String,
     address: row['address'] as String,
     phone: row['phone'] as String?,
+    latitude: double.tryParse(row['latitude'].toString()),
+    longitude: double.tryParse(row['longitude'].toString()),
     imageUrl: imageUrl,
   );
   static Product product(Map<String, dynamic> row, {String? imageUrl}) =>
