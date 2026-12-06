@@ -64,3 +64,7 @@
 
 ## Navegación inferior
 - Barra inferior de iconos Material para Inicio, Establecimientos, Productos, Reservas y Perfil, con selección según ruta y etiquetas accesibles.
+
+
+## Corrección del contrato de preparación — 2026-12-06
+La prueba SQL conserva confirmed al abrirse el horario y verifica ready solo después del marcado comercial autorizado. Comprueba rechazo de comprador/staff, permiso de manager, reintento estable y precedencia de delivered/expired. ADR-006 actualizado. Sin modificaciones de migraciones ni del entorno remoto. Resultados en TESTING.md.

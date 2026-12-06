@@ -6,7 +6,7 @@ declare
  business uuid:=gen_random_uuid(); category uuid:=gen_random_uuid(); product uuid:=gen_random_uuid();
  offer uuid:=gen_random_uuid(); ready_offer uuid:=gen_random_uuid(); request_id uuid:=gen_random_uuid();
  code uuid:=gen_random_uuid(); replacement uuid:=gen_random_uuid(); r uuid; ready_r uuid; data jsonb;
- failed boolean;
+ failed boolean; marked_at timestamptz;
 begin
  insert into auth.users(id,email,raw_user_meta_data) values
  (buyer,buyer||'@example.invalid','{}'),(stranger,stranger||'@example.invalid','{}'),(member_id,member_id||'@example.invalid','{}');
@@ -48,6 +48,21 @@ begin
  failed:=false; begin perform public.rotate_pickup_code(r,code); exception when invalid_parameter_value then failed:=true; end;
  if not failed then raise exception 'FAIL cancelled code'; end if;
  ready_r:=public.reserve_offer(ready_offer,1,5,gen_random_uuid(),code,true);
+ -- Opening the pickup window alone does not mean the merchant prepared it.
+ if public.get_my_reservations(ready_r)#>>'{reservations,0,status}'<>'confirmed' then raise exception 'FAIL automatic ready state'; end if;
+ failed:=false; begin perform public.manage_business_reservation(business,ready_r,false); exception when insufficient_privilege then failed:=true; end;
+ if not failed then raise exception 'FAIL buyer marked ready'; end if;
+ perform set_config('request.jwt.claim.sub',member_id::text,true);
+ failed:=false; begin perform public.manage_business_reservation(business,ready_r,false); exception when insufficient_privilege then failed:=true; end;
+ if not failed then raise exception 'FAIL staff marked ready'; end if;
+ execute 'reset role';
+ update public.establishment_members set membership_role='manager' where establishment_id=business and user_id=member_id;
+ execute 'set local role authenticated';
+ perform public.manage_business_reservation(business,ready_r,false);
+ select ready_at into marked_at from public.reservations where id=ready_r;
+ perform public.manage_business_reservation(business,ready_r,false);
+ if marked_at is null or (select ready_at from public.reservations where id=ready_r) is distinct from marked_at then raise exception 'FAIL ready retry'; end if;
+ perform set_config('request.jwt.claim.sub',buyer::text,true);
  if public.get_my_reservations(ready_r)#>>'{reservations,0,status}'<>'ready' then raise exception 'FAIL ready state'; end if;
  failed:=false; begin perform public.cancel_reservation(ready_r); exception when invalid_parameter_value then failed:=true; end;
  if not failed then raise exception 'FAIL late cancel'; end if;

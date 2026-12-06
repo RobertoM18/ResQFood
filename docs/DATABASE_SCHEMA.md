@@ -52,3 +52,6 @@ Formato items: [{"offer_id":"UUID","quantity":1}]. No enviar precio/total. Códi
 - get_my_reservations(id nullable,offset): JSON con server_now y hasta 21 reservas propias/snapshots; estado efectivo y permisos de cancelación/rotación calculados por servidor.
 - rotate_pickup_code(reservation_id,pickup_code): comprador activo, confirmed antes del fin; reemplaza hash sin extender fecha.
 No nuevas tablas ni estados persistidos: ready/expired derivados. RLS se mantiene activa.
+
+## Preparación comercial (contrato vigente)
+La migración 20261206033557_business_reservation_management.sql añade reservations.ready_at y manage_business_reservation(establishment_id,reservation_id,cancel). Owner/manager autorizados marcan preparación o cancelan mediante RPC. El estado persistido sigue siendo confirmed: get_my_reservations proyecta ready únicamente si ready_at existe y no venció; expired prevalece al terminar el retiro. Abrir el horario no marca preparación automáticamente.

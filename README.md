@@ -58,7 +58,7 @@ Repositorio: RobertoM18/ResQFood.
 - Creación y administración de ofertas de excedentes.
 - Consulta de reservas recibidas y confirmación de entregas.
 - Control de acceso mediante membresías y permisos comerciales.
-- Pendiente: marcado explícito de pedidos listos y cancelación comercial.
+- Implementados marcado explícito de pedidos listos y cancelación comercial en 6845497; validación remota pendiente de confirmar.
 
 ### Fase 7 — Retiro mediante QR
 - Generación de QR para las reservas.

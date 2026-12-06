@@ -100,3 +100,12 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - Pub get y formato correctos, análisis final limpio y 48 pruebas aprobadas/4 remotas opt-in omitidas. Los detalles y los cinco estados de reserva pasan a 320/600/1280 px con texto 2x sin overflow.
 - Hot reload Chrome correcto. No se declara inspección visual manual autenticada. Cambio de presentación, sin modificar datos, RPC, dependencias ni reglas de reserva.
 - APK debug final compilado correctamente (68,8 s); último hot reload de Chrome correcto (4,5 s).
+
+
+## Corrección FAIL ready state — 2026-12-06
+- La prueba estaba desactualizada respecto a 6845497: ready requiere marcado comercial, no solo horario abierto. Ahora comprueba confirmed antes del marcado, rechazo de buyer/staff, marcado por manager, idempotencia de ready_at y precedencia de delivered/expired.
+- PostgreSQL local aislado: replay de todas las migraciones, 46 aserciones de seguridad, 7 escenarios de catálogo, flujo de reservas, seed controlado y dos escenarios concurrentes aprobados. Fixtures revertidos y clúster detenido.
+- flutter pub get correcto; dart format lib test: 99 archivos, 0 cambios; flutter analyze --no-pub: sin observaciones.
+- flutter test --no-pub: 69 aprobadas, 4 pruebas remotas opt-in omitidas. Los plugins de recordatorios no están disponibles en los tests y sus errores se capturan; no acredita notificaciones físicas.
+- flutter build apk --debug --no-pub --dart-define-from-file=config/development.json: correcto (93,4 s). Aviso de acceso nativo Java, sin fallo.
+- No se aplicaron migraciones remotas ni se realizó una nueva inspección Chrome; cambio limitado a pruebas y documentación. Sigue pendiente corregir la representación de reservas vencidas en el panel comercial.

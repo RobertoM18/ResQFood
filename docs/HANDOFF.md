@@ -98,7 +98,7 @@ Repositorio: RobertoM18/ResQFood.
 - Creación y administración de ofertas de excedentes.
 - Consulta de reservas recibidas y confirmación de entregas.
 - Control de acceso mediante membresías y permisos comerciales.
-- Pendiente: marcado explícito de pedidos listos y cancelación comercial.
+- Implementados marcado explícito de pedidos listos y cancelación comercial en 6845497; validación remota pendiente de confirmar.
 
 ### Fase 7 — Retiro mediante QR
 - Generación de QR para las reservas.
@@ -154,3 +154,7 @@ Las fases 6 a 10 tienen avances publicados, pero mantienen
 requisitos pendientes de implementación o validación.
 Este apartado sustituye las declaraciones anteriores de estado vigente.
 
+
+
+## Corrección del contrato de preparación — 2026-12-06
+La prueba SQL conserva confirmed al abrirse el horario y verifica ready solo después del marcado comercial autorizado. Comprueba rechazo de comprador/staff, permiso de manager, reintento estable y precedencia de delivered/expired. ADR-006 actualizado. Sin modificaciones de migraciones ni del entorno remoto. Resultados en TESTING.md.
