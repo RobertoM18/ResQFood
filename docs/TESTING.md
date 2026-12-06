@@ -109,3 +109,13 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - flutter test --no-pub: 69 aprobadas, 4 pruebas remotas opt-in omitidas. Los plugins de recordatorios no están disponibles en los tests y sus errores se capturan; no acredita notificaciones físicas.
 - flutter build apk --debug --no-pub --dart-define-from-file=config/development.json: correcto (93,4 s). Aviso de acceso nativo Java, sin fallo.
 - No se aplicaron migraciones remotas ni se realizó una nueva inspección Chrome; cambio limitado a pruebas y documentación. Sigue pendiente corregir la representación de reservas vencidas en el panel comercial.
+
+
+## Panel comercial: reservas vencidas — 2026-12-06
+- Cuatro pruebas nuevas cubren el límite exacto pickup_end (con/sin ready_at), conservación de estados terminales, entrega desde pickup_start, bloqueo de mutaciones tras vencer un diálogo y actualización de pantalla/limpieza del temporizador mediante Provider.
+- flutter pub get correcto; dart format lib test correcto; flutter analyze --no-pub sin observaciones. Se corrigió una codificación UTF-8 inválida detectada antes del análisis.
+- Suite final: 73 aprobadas y 4 pruebas remotas opt-in omitidas. La primera ejecución detectó un temporizador pendiente en el montaje de prueba con Provider.value; se corrigió usando Provider propietario y la suite completa pasó.
+- APK debug con config/development.json: compilado correctamente (63,6 s); advertencia Java de acceso nativo sin error.
+- PostgreSQL local aislado: replay, 46 aserciones de seguridad, 7 escenarios de catálogo, reservas, seed y dos escenarios concurrentes aprobados. Sin cambios remotos.
+- La proyección visual usa reloj del dispositivo y actualiza al volver al primer plano; las RPC autorizan con hora del servidor. Un reloj incorrecto puede adelantar/retrasar la representación, pero no permite operaciones inválidas en PostgreSQL.
+- No se realizó inspección manual autenticada en Chrome ni dispositivo; comportamiento de pantalla comprobado mediante widgets.

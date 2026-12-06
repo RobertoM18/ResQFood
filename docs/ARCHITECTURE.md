@@ -30,3 +30,5 @@ features/reservations: domain puro con PrepareReservation y contrato, data con R
 AppDetailCard es un componente visual compartido en core/widgets, utilizado por los detalles del catálogo y las reservas. No contiene consultas ni reglas de negocio.
 
 AppScaffold admite bottomNavigationBar opcional. AppBottomNavigation centraliza los cinco destinos y deriva su selección de go_router, incluyendo rutas de detalle; no modifica guards ni roles.
+
+El panel comercial deriva estado visual y disponibilidad de acciones con BusinessReservation.statusAt/canManageAt/canDeliverAt. BusinessReservationViewModel recibe un reloj sustituible en pruebas y programa un temporizador al siguiente límite de retiro; lo cancela al destruirse. La pantalla informa el retorno al primer plano. Esta proyección no sustituye validaciones temporales/autorización de las RPC.

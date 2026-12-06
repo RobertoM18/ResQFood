@@ -68,3 +68,7 @@
 
 ## Corrección del contrato de preparación — 2026-12-06
 La prueba SQL conserva confirmed al abrirse el horario y verifica ready solo después del marcado comercial autorizado. Comprueba rechazo de comprador/staff, permiso de manager, reintento estable y precedencia de delivered/expired. ADR-006 actualizado. Sin modificaciones de migraciones ni del entorno remoto. Resultados en TESTING.md.
+
+
+## Reservas comerciales vencidas — 2026-12-06
+El panel muestra Expirada al alcanzar pickup_end, incluso con ready_at; conserva Entregada y Cancelada. Oculta acciones al vencer y deshabilita entrega/QR antes del inicio. El ViewModel revisa el horario nuevamente al confirmar y actualiza la pantalla en los límites de retiro y al volver al primer plano. Proyección visual con reloj del dispositivo; las RPC mantienen la autoridad temporal y de permisos del servidor. No cambia estados persistidos, inventario ni migraciones. Ver TESTING.md para resultados.

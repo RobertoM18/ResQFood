@@ -15,19 +15,35 @@ class BusinessReservationsScreen extends StatefulWidget {
       _BusinessReservationsScreenState();
 }
 
-class _BusinessReservationsScreenState
-    extends State<BusinessReservationsScreen> {
+class _BusinessReservationsScreenState extends State<BusinessReservationsScreen>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<BusinessReservationViewModel>().load(widget.establishmentId);
     });
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      context.read<BusinessReservationViewModel>().refreshTime();
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
   String _status(String status) => switch (status) {
     'confirmed' => 'Confirmada',
+    'ready' => 'Lista para retirar',
+    'expired' => 'Expirada',
     'cancelled' => 'Cancelada',
     'delivered' => 'Entregada',
     _ => status,
@@ -234,6 +250,7 @@ class _BusinessReservationsScreenState
                           itemCount: vm.reservations.length,
                           itemBuilder: (context, index) {
                             final r = vm.reservations[index];
+                            final now = vm.now;
 
                             return Card(
                               child: Padding(
@@ -247,17 +264,13 @@ class _BusinessReservationsScreenState
                                           .textTheme
                                           .titleMedium,
                                     ),
-                                    Text(
-                                      r.isConfirmed && r.readyAt != null
-                                          ? 'Estado: Lista para retirar'
-                                          : 'Estado: ${_status(r.status)}',
-                                    ),
+                                    Text('Estado: ${_status(r.statusAt(now))}'),
                                     Text(
                                       'Total: \$${r.total.toStringAsFixed(2)}',
                                     ),
                                     Text('Recogida: ${_date(r.pickupStart)}'),
                                     Text('Hasta: ${_date(r.pickupEnd)}'),
-                                    if (r.isConfirmed) ...[
+                                    if (r.canManageAt(now)) ...[
                                       if (vm.canManage && r.readyAt == null)
                                         OutlinedButton.icon(
                                           onPressed: vm.isSaving
@@ -280,7 +293,8 @@ class _BusinessReservationsScreenState
                                         ),
 
                                       OutlinedButton.icon(
-                                        onPressed: vm.isSaving
+                                        onPressed:
+                                            vm.isSaving || !r.canDeliverAt(now)
                                             ? null
                                             : () => _scan(r),
                                         icon: const Icon(Icons.qr_code_scanner),
@@ -289,7 +303,8 @@ class _BusinessReservationsScreenState
 
                                       const SizedBox(height: 12),
                                       FilledButton.icon(
-                                        onPressed: vm.isSaving
+                                        onPressed:
+                                            vm.isSaving || !r.canDeliverAt(now)
                                             ? null
                                             : () => _deliver(r),
                                         icon: const Icon(Icons.verified),

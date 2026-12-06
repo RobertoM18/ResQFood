@@ -1,10 +1,51 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../domain/business_reservation.dart';
 import '../domain/business_reservation_repository.dart';
 
 class BusinessReservationViewModel extends ChangeNotifier {
-  BusinessReservationViewModel(this.repository);
+  BusinessReservationViewModel(this.repository, {DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now;
+
+  final DateTime Function() _clock;
+  Timer? _transitionTimer;
+  DateTime get now => _clock();
+
+  void _scheduleTransition() {
+    _transitionTimer?.cancel();
+    if (_disposed) return;
+    final current = now;
+    final boundaries =
+        reservations
+            .where((r) => r.isConfirmed)
+            .expand((r) => [r.pickupStart, r.pickupEnd])
+            .where((date) => date.isAfter(current))
+            .toList()
+          ..sort();
+    if (boundaries.isEmpty) return;
+    _transitionTimer = Timer(boundaries.first.difference(current), () {
+      _notify();
+      _scheduleTransition();
+    });
+  }
+
+  void refreshTime() {
+    _notify();
+    _scheduleTransition();
+  }
+
+  bool _checkTime(BusinessReservation reservation, {bool delivery = false}) {
+    if (delivery
+        ? reservation.canDeliverAt(now)
+        : reservation.canManageAt(now)) {
+      return true;
+    }
+    errorMessage = 'La reserva no permite esta acción en el horario actual.';
+    refreshTime();
+    return false;
+  }
 
   final BusinessReservationRepository repository;
 
@@ -24,6 +65,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
     if (_disposed || isLoading || isSaving) return;
 
     _establishmentId = id;
+    _transitionTimer?.cancel();
     isLoading = true;
     errorMessage = null;
     reservations = [];
@@ -36,6 +78,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
       errorMessage = 'No se pudieron cargar las reservas.';
     } finally {
       isLoading = false;
+      _scheduleTransition();
       _notify();
     }
   }
@@ -54,6 +97,8 @@ class BusinessReservationViewModel extends ChangeNotifier {
         !reservation.isConfirmed) {
       return false;
     }
+
+    if (!_checkTime(reservation)) return false;
 
     isSaving = true;
     errorMessage = null;
@@ -74,6 +119,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
       return false;
     } finally {
       isSaving = false;
+      _scheduleTransition();
       _notify();
     }
   }
@@ -91,6 +137,8 @@ class BusinessReservationViewModel extends ChangeNotifier {
         !reservation.isConfirmed) {
       return false;
     }
+
+    if (!_checkTime(reservation, delivery: true)) return false;
 
     final valid = RegExp(
       r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
@@ -122,6 +170,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
       return false;
     } finally {
       isSaving = false;
+      _scheduleTransition();
       _notify();
     }
   }
@@ -129,6 +178,7 @@ class BusinessReservationViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _transitionTimer?.cancel();
     super.dispose();
   }
 }

@@ -21,6 +21,17 @@ class BusinessReservation {
 
   bool get isConfirmed => status == 'confirmed';
 
+  // Presentation only: server RPCs remain authoritative for time and permissions.
+  String statusAt(DateTime now) {
+    if (!isConfirmed) return status;
+    if (!now.isBefore(pickupEnd)) return 'expired';
+    return readyAt == null ? 'confirmed' : 'ready';
+  }
+
+  bool canManageAt(DateTime now) => isConfirmed && now.isBefore(pickupEnd);
+  bool canDeliverAt(DateTime now) =>
+      canManageAt(now) && !now.isBefore(pickupStart);
+
   factory BusinessReservation.fromJson(Map<String, dynamic> json) {
     return BusinessReservation(
       id: json['id'] as String,
