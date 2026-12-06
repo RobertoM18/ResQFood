@@ -48,4 +48,10 @@ class BusinessOfferRepositoryImpl implements BusinessOfferRepository {
     String offerId,
     String status,
   ) => source.setOfferStatus(establishmentId, offerId, status);
+  @override
+  Future<void> setDynamicDiscount(
+    String establishmentId,
+    String offerId,
+    bool enabled,
+  ) => source.setDynamicDiscount(establishmentId, offerId, enabled);
 }

@@ -73,6 +73,15 @@ class BusinessOfferViewModel extends ChangeNotifier {
     ),
   );
 
+  Future<bool> toggleDiscount(String id, Offer offer) => _mutate(
+    id,
+    () => repository.setDynamicDiscount(
+      id,
+      offer.id,
+      !offer.dynamicDiscountEnabled,
+    ),
+  );
+
   Future<bool> _mutate(String id, Future<void> Function() action) async {
     if (_disposed ||
         isLoading ||

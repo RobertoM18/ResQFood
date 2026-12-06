@@ -87,4 +87,27 @@ class BusinessOfferDataSource {
         )
         .timeout(timeout);
   }
+
+  Future<void> setDynamicDiscount(
+    String establishmentId,
+    String offerId,
+    bool enabled,
+  ) async {
+    await access.verifyEditor(establishmentId);
+
+    await client
+        .from('offers')
+        .select('id,products!inner(establishment_id)')
+        .eq('id', offerId)
+        .eq('products.establishment_id', establishmentId)
+        .single()
+        .timeout(timeout);
+
+    await client
+        .rpc(
+          'set_dynamic_discount',
+          params: {'p_offer_id': offerId, 'p_enabled': enabled},
+        )
+        .timeout(timeout);
+  }
 }

@@ -21,4 +21,9 @@ abstract interface class BusinessOfferRepository {
     String offerId,
     String status,
   );
+  Future<void> setDynamicDiscount(
+    String establishmentId,
+    String offerId,
+    bool enabled,
+  );
 }

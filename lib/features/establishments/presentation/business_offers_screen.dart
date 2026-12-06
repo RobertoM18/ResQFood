@@ -118,14 +118,32 @@ class _BusinessOffersScreenState extends State<BusinessOffersScreen> {
                                 title: Text(
                                   'Oferta de \$${offer.offerPrice.toStringAsFixed(2)}',
                                 ),
-                                subtitle: Text(
-                                  'Disponibles: ${offer.availableQuantity}'
-                                  '/${offer.initialQuantity}\n'
-                                  'Recogida: ${_date(offer.pickupStart)}\n'
-                                  'Hasta: ${_date(offer.pickupEnd)}\n'
-                                  '${offer.isActive ? "Activa" : "Inactiva"}',
+                                subtitle: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    SwitchListTile(
+                                      contentPadding: EdgeInsets.zero,
+                                      title: const Text('Descuento dinámico'),
+                                      subtitle: Text(
+                                        'Mínimo: \$${offer.minimumPrice.toStringAsFixed(2)}',
+                                      ),
+                                      value: offer.dynamicDiscountEnabled,
+                                      onChanged: !vm.canEdit || vm.isSaving
+                                          ? null
+                                          : (_) => vm.toggleDiscount(
+                                              widget.establishmentId,
+                                              offer,
+                                            ),
+                                    ),
+                                    Text(
+                                      'Disponibles: ${offer.availableQuantity}'
+                                      '/${offer.initialQuantity}\n'
+                                      'Recogida: ${_date(offer.pickupStart)}\n'
+                                      'Hasta: ${_date(offer.pickupEnd)}\n'
+                                      '${offer.isActive ? "Activa" : "Inactiva"}',
+                                    ),
+                                  ],
                                 ),
-                                isThreeLine: true,
                                 trailing: Switch(
                                   value: offer.isActive,
                                   onChanged: !vm.canEdit || vm.isSaving

@@ -63,11 +63,32 @@ class ImpactRepositoryImpl implements ImpactRepository {
       if (rows.length < pageSize) break;
     }
 
+    int exhausted = 0;
+    int uncollected = 0;
+
+    if (field == 'establishment_id') {
+      exhausted = await client
+          .from('offers')
+          .select('id,products!inner(establishment_id)')
+          .eq('available_quantity', 0)
+          .eq('products.establishment_id', id)
+          .count(CountOption.exact)
+          .then((response) => response.count);
+      uncollected = await client
+          .from('reservations')
+          .count(CountOption.exact)
+          .eq('establishment_id', id)
+          .eq('status', 'confirmed')
+          .lte('pickup_end', 'now');
+    }
+
     return ImpactSummary(
       rescuedUnits: units,
       deliveredReservations: delivered,
       savings: savings,
       revenue: revenue,
+      exhaustedOffers: exhausted,
+      uncollectedReservations: uncollected,
     );
   }
 }

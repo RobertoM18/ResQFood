@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -97,6 +98,23 @@ class _ImpactScreenState extends State<ImpactScreen> {
                     'Ahorro económico',
                     '\$${data.savings.toStringAsFixed(2)}',
                     Icons.savings_outlined,
+                  ),
+                if (business) ...[
+                  metric(
+                    'Ofertas agotadas',
+                    '${data.exhaustedOffers}',
+                    Icons.inventory_2_outlined,
+                  ),
+                  metric(
+                    'Reservas no recogidas',
+                    '${data.uncollectedReservations}',
+                    Icons.event_busy,
+                  ),
+                ],
+                if (!business)
+                  OutlinedButton(
+                    onPressed: () => context.push('/reservations'),
+                    child: const Text('Historial de actividad'),
                   ),
                 if (business) const Text('Valor registrado. Pago presencial.'),
               ],

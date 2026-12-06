@@ -21,6 +21,7 @@ class Offer {
     required this.pickupEnd,
     required this.consumptionDeadline,
     required this.status,
+    this.dynamicDiscountEnabled = false,
   });
 
   final String id;
@@ -32,6 +33,7 @@ class Offer {
   final DateTime pickupStart;
   final DateTime pickupEnd;
   final DateTime consumptionDeadline;
+  final bool dynamicDiscountEnabled;
   final String status; // 'active' | 'inactive'
 
   bool get isActive => status == 'active';
@@ -53,6 +55,7 @@ class Offer {
         json['consumption_deadline'] as String,
       ),
       status: json['status'] as String,
+      dynamicDiscountEnabled: json['dynamic_discount_enabled'] == true,
     );
   }
 
@@ -68,6 +71,7 @@ class Offer {
       'pickup_end': pickupEnd.toIso8601String(),
       'consumption_deadline': consumptionDeadline.toIso8601String(),
       'status': status,
+      'dynamic_discount_enabled': dynamicDiscountEnabled,
     };
   }
 }
