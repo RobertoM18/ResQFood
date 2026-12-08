@@ -7,6 +7,7 @@ import '../../../core/widgets/app_error_state.dart';
 import '../../../core/widgets/app_loading.dart';
 import '../../../core/widgets/network_image_placeholder.dart';
 import '../../../core/widgets/price_display.dart';
+import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_detail_card.dart';
 import '../domain/catalog.dart';
 import 'catalog_view_models.dart';
@@ -96,10 +97,23 @@ class _DetailContent extends StatelessWidget {
             title: e.name,
             icon: Icons.storefront_outlined,
             children: [
-              NetworkImagePlaceholder(
-                url: e.imageUrl,
-                semanticLabel: e.name,
-                aspectRatio: 16 / 7,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 420),
+                child: NetworkImagePlaceholder(
+                  url: e.imageUrl,
+                  assetPath: demoAssetForEstablishment(e.name),
+                  semanticLabel: e.name,
+                  aspectRatio: 16 / 9,
+                  borderRadius: BorderRadius.circular(AppLayout.radius),
+                  preferAsset:
+                      e.name.toLowerCase().contains('[demo]') &&
+                      demoAssetForEstablishment(e.name) != null,
+                  referenceLabel:
+                      (e.imageUrl == null || e.imageUrl!.isEmpty) &&
+                          demoAssetForEstablishment(e.name) == null
+                      ? 'Imagen de referencia'
+                      : null,
+                ),
               ),
               if (e.description.trim().isNotEmpty) ...[
                 const SizedBox(height: 16),
@@ -136,10 +150,23 @@ class _DetailContent extends StatelessWidget {
           title: product.name,
           icon: Icons.restaurant_outlined,
           children: [
-            NetworkImagePlaceholder(
-              url: product.imageUrl,
-              semanticLabel: product.name,
-              aspectRatio: 16 / 7,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 420),
+              child: NetworkImagePlaceholder(
+                url: product.imageUrl,
+                assetPath: demoAssetForProduct(product.name),
+                semanticLabel: product.name,
+                aspectRatio: 4 / 3,
+                borderRadius: BorderRadius.circular(AppLayout.radius),
+                preferAsset:
+                    product.name.toLowerCase().contains('[demo]') &&
+                    demoAssetForProduct(product.name) != null,
+                referenceLabel:
+                    (product.imageUrl == null || product.imageUrl!.isEmpty) &&
+                        demoAssetForProduct(product.name) == null
+                    ? 'Imagen de referencia'
+                    : null,
+              ),
             ),
             const SizedBox(height: 16),
             Text('Categoría: ${product.category.name}'),
