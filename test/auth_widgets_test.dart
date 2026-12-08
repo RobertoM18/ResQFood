@@ -62,6 +62,18 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        if (kind == AuthFormKind.login) {
+          expect(
+            tester.widget<AppBar>(find.byType(AppBar)).centerTitle,
+            isTrue,
+          );
+          expect(
+            tester
+                .widget<Text>(find.text('Bienvenido de nuevo a ResQFood.'))
+                .textAlign,
+            TextAlign.center,
+          );
+        }
       }
       source.row = profileRow();
       await vm.refresh();
@@ -76,6 +88,13 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+      expect(tester.widget<AppBar>(find.byType(AppBar)).centerTitle, isTrue);
+      expect(
+        tester
+            .widget<Text>(find.text('Acceso autorizado: consumidor'))
+            .textAlign,
+        TextAlign.center,
+      );
       await tester.pumpWidget(const SizedBox());
       vm.dispose();
     });

@@ -7,14 +7,18 @@ class AppScaffold extends StatelessWidget {
     super.key,
     required this.child,
     this.title,
+    this.centerTitle = false,
     this.bottomNavigationBar,
   });
   final Widget child;
   final String? title;
+  final bool centerTitle;
   final Widget? bottomNavigationBar;
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: title == null ? null : AppBar(title: Text(title!)),
+    appBar: title == null
+        ? null
+        : AppBar(title: Text(title!), centerTitle: centerTitle),
     bottomNavigationBar: bottomNavigationBar,
     body: SafeArea(
       child: LayoutBuilder(

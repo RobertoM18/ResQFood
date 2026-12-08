@@ -10,9 +10,9 @@ Padding 16 compacto / 48 amplio, breakpoint 600, ancho máximo 960, radios 24/16
 | AppLoading | Mensaje y progreso indeterminado con anuncio semántico |
 | AppErrorState | AppFailure seguro y reintento opcional |
 | AppEmptyState | Título, mensaje e icono sin depender únicamente del color |
-| AppScaffold | SafeArea, AppBar opcional, scroll, padding y límite de ancho |
+| AppScaffold | SafeArea, AppBar opcional (título centrado opcional), scroll, padding y límite de ancho |
 | PriceDisplay | priceInCents y originalPriceInCents opcional, USD, semántica y tachado |
-| SectionHeader | Título semántico y subtítulo opcional |
+| SectionHeader | Título semántico y subtítulo opcional; admite alineación centrada |
 | NetworkImagePlaceholder | URL HTTPS opcional, etiqueta semántica obligatoria, relación de aspecto y alternativas |
 
 Ejemplo: AppButton(label: 'Reintentar', onPressed: viewModel.initialize).

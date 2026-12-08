@@ -41,6 +41,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (profile == null) return const SizedBox.shrink();
     return AppScaffold(
       title: 'Mi perfil',
+      centerTitle: true,
       bottomNavigationBar: const AppBottomNavigation(fallbackPath: '/account'),
       child: Align(
         alignment: Alignment.topCenter,
@@ -54,6 +55,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 SectionHeader(
                   title: 'Hola, ${profile.name}',
                   subtitle: profile.email,
+                  centered: true,
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -62,10 +64,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       : profile.memberRoles.isNotEmpty
                       ? 'Acceso autorizado: equipo de establecimiento'
                       : 'Acceso autorizado: consumidor',
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 const Text(
                   'Explora establecimientos, productos y ofertas disponibles desde el catálogo.',
+                  textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
                 AppTextField(

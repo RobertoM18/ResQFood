@@ -85,3 +85,9 @@ El panel muestra Expirada al alcanzar pickup_end, incluso con ready_at; conserva
 - «Inicia sesión para ver ofertas» abre el login porque el catálogo exige autenticación; «Cómo funciona» conserva el destino existente de «Conoce ResQFood» (/about). El encabezado mantiene sus rutas de login y registro.
 - Se declaró assets/images en pubspec.yaml y se actualizó la prueba de navegación al nuevo texto. La declaración también permite cargar las imágenes demo locales que el catálogo ya referenciaba, antes no empaquetadas. Sin cambios de auth, roles, reservas, pago presencial, backend, dependencias ni migraciones.
 - Verificación: dart format sin cambios, flutter analyze limpio, 73 pruebas aprobadas/4 omitidas, build web y APK debug correctos. Comprobado en Chrome a 390 y 1366 px: sin desbordamiento horizontal, rejilla de tres tarjetas en escritorio y destinos correctos de los cuatro accesos.
+
+## Ajuste de alineación en acceso y perfil — 2026-12-08
+- Se centraron los títulos de pantalla y los encabezados/descripciones de inicio de sesión y perfil.
+- Los campos conservan la alineación habitual de formularios para facilitar la lectura y captura.
+- Verificación en la main actual: pub get y dart format completados, flutter analyze limpio, 73 pruebas aprobadas/4 omitidas, Chrome conectado con config local y APK debug compilado.
+- Sin cambios en autenticación, permisos, navegación ni backend; config/development.json sigue ignorado por Git.

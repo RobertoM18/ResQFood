@@ -86,6 +86,7 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
     final newPassword = kind != AuthFormKind.login;
     return AppScaffold(
       title: title,
+      centerTitle: true,
       child: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
@@ -98,6 +99,7 @@ class _AuthFormScreenState extends State<AuthFormScreen> {
                 children: [
                   SectionHeader(
                     title: title,
+                    centered: true,
                     subtitle: switch (kind) {
                       AuthFormKind.verify => 'Abre el enlace enviado a tu correo. Si ya lo confirmaste, puedes iniciar sesión. No compartas el enlace.',
                       AuthFormKind.recover => 'Te enviaremos un enlace seguro para restablecer tu contraseña.',
