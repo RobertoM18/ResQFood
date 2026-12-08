@@ -78,3 +78,10 @@ El panel muestra Expirada al alcanzar pickup_end, incluso con ready_at; conserva
 - Se actualizó la prueba de navegación al texto real «Ver oferta» y se corrigió el lint de llaves en test_driver.
 - Verificación: formato sin cambios, flutter analyze sin incidencias, 73 pruebas aprobadas/4 omitidas, build web y APK debug correctos.
 - Sin cambios de backend, dependencias, migraciones ni reglas de negocio.
+
+## Rediseño de la portada — 2026-12-08
+- Nueva portada responsive: cabecera blanca con marca y accesos, hero a dos columnas en escritorio y una en móvil, y tarjetas de ejemplo fuera del flujo de reservas.
+- Paleta local crema, verde oscuro y naranja; imágenes locales para el hero y las tarjetas ilustrativas, con créditos en docs/ASSET_CREDITS.md.
+- «Inicia sesión para ver ofertas» abre el login porque el catálogo exige autenticación; «Cómo funciona» conserva el destino existente de «Conoce ResQFood» (/about). El encabezado mantiene sus rutas de login y registro.
+- Se declaró assets/images en pubspec.yaml y se actualizó la prueba de navegación al nuevo texto. La declaración también permite cargar las imágenes demo locales que el catálogo ya referenciaba, antes no empaquetadas. Sin cambios de auth, roles, reservas, pago presencial, backend, dependencias ni migraciones.
+- Verificación: dart format sin cambios, flutter analyze limpio, 73 pruebas aprobadas/4 omitidas, build web y APK debug correctos. Comprobado en Chrome a 390 y 1366 px: sin desbordamiento horizontal, rejilla de tres tarjetas en escritorio y destinos correctos de los cuatro accesos.

@@ -129,3 +129,18 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - flutter build web: correcto (133,1 s); se conserva la advertencia conocida de CupertinoIcons transitiva, sin error de compilación.
 - flutter build apk --debug: correcto (594,9 s); APK en build/app/outputs/flutter-apk/app-debug.apk. Advertencias Java/SDK sin error.
 - Sin migraciones, cambios RLS, backend ni dependencias. No se realizó inspección visual manual.
+
+## Rediseño de la portada — 2026-12-08
+- Base anterior: main 4d21ff6 («correccion de errores 2»), 73 pruebas aprobadas y 4 remotas opt-in omitidas.
+- Se reescribió lib/features/home/presentation/screens/welcome_screen.dart con cabecera, hero responsive, paleta local y tres tarjetas ilustrativas. La imagen del hero y la del yogur se añadieron a assets/images; docs/ASSET_CREDITS.md registra sus fuentes. pubspec.yaml declara la carpeta de assets, lo que también empaqueta las imágenes demo locales que el catálogo ya referenciaba.
+- La prueba de navegación de diseño se actualizó de «Conoce ResQFood» a «Cómo funciona». test/app_test.dart detectó un desbordamiento de 19 px en la cabecera de escritorio con texto 2x; se corrigió con marca expandible y ancho completo, y la prueba volvió a pasar.
+- flutter pub get correcto; dart format lib test: 100 archivos, 0 cambios.
+- flutter analyze: No issues found (40,1 s).
+- flutter test: 73 aprobadas, 4 remotas opt-in omitidas y 0 fallidas (23 s).
+- flutter build web con config/development.json: correcto; build/web servido localmente para la comprobación. Se conserva la advertencia conocida de CupertinoIcons transitiva.
+- flutter build apk --debug con config/development.json: correcto (200,3 s); APK en build/app/outputs/flutter-apk/app-debug.apk. Advertencias Java/SDK sin error.
+- Chrome, 390x844: cabecera apilada, hero en una columna y tarjetas en una columna; documentElement.scrollWidth = clientWidth = 390 y ningún elemento semántico fuera del ancho. Botones en x=32..296 con etiquetas correctas.
+- Chrome, 1366x900: cabecera con acciones alineadas a la derecha, hero en dos columnas (texto a la izquierda, imagen de 462 px a la derecha) y tres tarjetas por fila (x=148/512/876, ancho 342). Sin desbordamiento horizontal.
+- Destinos comprobados en Chrome: «Iniciar sesión» abre el login, «Crear cuenta» abre el registro, «Inicia sesión para ver ofertas» abre el login y «Cómo funciona» abre la página de propósito existente (/about).
+- Navegación por teclado: Tab recorre los cuatro botones en orden y vuelve al primero. El foco cambia el relleno del botón a verde suave (diferencia de píxeles limitada al rectángulo del control), por lo que el indicador de foco es visible.
+- Los ejemplos de fresas, pan y yogur son ilustrativos y no ejecutan reservas ni consultan el catálogo privado. No se modificaron auth, roles, reservas, pago presencial, RLS, migraciones ni dependencias. Queda pendiente la revisión visual final del propietario sobre la fotografía y la composición estética.

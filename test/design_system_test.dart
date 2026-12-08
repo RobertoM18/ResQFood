@@ -39,8 +39,8 @@ void main() {
     addTearDown(router.dispose);
     await tester.pumpWidget(ResQFoodApp(router: router));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Conoce ResQFood'));
-    await tester.tap(find.text('Conoce ResQFood'));
+    await tester.ensureVisible(find.text('Cómo funciona'));
+    await tester.tap(find.text('Cómo funciona'));
     await tester.pumpAndSettle();
     expect(find.text('Nuestro propósito'), findsOneWidget);
     await tester.tap(find.text('Volver al inicio'));

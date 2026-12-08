@@ -142,3 +142,8 @@ El panel muestra Expirada al alcanzar pickup_end, incluso con ready_at; conserva
 
 ## Corrección de errores 2 — 2026-12-08
 Se corrigieron el lint de test_driver y los desbordamientos de las tarjetas y del placeholder de imágenes con texto 2x en 320/1280 px; la prueba de catálogo se alineó con «Ver oferta». flutter analyze limpio, 73 pruebas aprobadas con 4 omitidas, build web y APK debug correctos. Sin cambios de backend, dependencias ni migraciones. No se declara nueva inspección visual manual.
+
+## Rediseño de la portada — 2026-12-08
+Se reemplazó la portada por una composición responsive acorde a la referencia visual: cabecera blanca con marca y accesos, hero a dos columnas en escritorio, CTA de login por catálogo protegido y tres tarjetas ilustrativas fuera del flujo de reservas. «Cómo funciona» mantiene el destino existente (/about). Se añadieron dos imágenes locales y se declaró assets/images en pubspec.yaml.
+Verificación: formato sin cambios, analyze limpio, 73 pruebas aprobadas/4 omitidas, build web y APK debug correctos. En Chrome a 390 y 1366 px no hay desbordamiento horizontal; los cuatro accesos abren login, registro, login y propósito respectivamente; Tab recorre los controles con foco visible. Sin cambios de auth, roles, reservas, pago presencial, RLS, migraciones ni dependencias.
+Queda pendiente la revisión visual final del propietario. El alcance sigue en fase 5; no se autoriza la fase siguiente.
