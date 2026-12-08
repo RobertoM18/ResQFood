@@ -341,11 +341,15 @@ class CatalogCard extends StatelessWidget {
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Text(
-                        isOffer ? 'Ver oferta' : 'Ver detalle',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                      // Flexible text keeps the call to action readable with
+                      // large font scales on narrow cards.
+                      Flexible(
+                        child: Text(
+                          isOffer ? 'Ver oferta' : 'Ver detalle',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 4),

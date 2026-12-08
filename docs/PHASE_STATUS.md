@@ -139,3 +139,6 @@ La prueba SQL conserva confirmed al abrirse el horario y verifica ready solo des
 
 ## Reservas comerciales vencidas — 2026-12-06
 El panel muestra Expirada al alcanzar pickup_end, incluso con ready_at; conserva Entregada y Cancelada. Oculta acciones al vencer y deshabilita entrega/QR antes del inicio. El ViewModel revisa el horario nuevamente al confirmar y actualiza la pantalla en los límites de retiro y al volver al primer plano. Proyección visual con reloj del dispositivo; las RPC mantienen la autoridad temporal y de permisos del servidor. No cambia estados persistidos, inventario ni migraciones. Ver TESTING.md para resultados.
+
+## Corrección de errores 2 — 2026-12-08
+Se corrigieron el lint de test_driver y los desbordamientos de las tarjetas y del placeholder de imágenes con texto 2x en 320/1280 px; la prueba de catálogo se alineó con «Ver oferta». flutter analyze limpio, 73 pruebas aprobadas con 4 omitidas, build web y APK debug correctos. Sin cambios de backend, dependencias ni migraciones. No se declara nueva inspección visual manual.

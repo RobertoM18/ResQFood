@@ -116,8 +116,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Ofertas disponibles'), findsOneWidget);
-      await tester.ensureVisible(find.text('Ver detalle'));
-      await tester.tap(find.text('Ver detalle'));
+      await tester.ensureVisible(find.text('Ver oferta'));
+      await tester.tap(find.text('Ver oferta'));
       await tester.pumpAndSettle();
       expect(
         tester.widget<CatalogDetailScreen>(find.byType(CatalogDetailScreen)).id,

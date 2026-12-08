@@ -119,3 +119,13 @@ Eliminado «Reenviar correo de confirmación» del login en lib/features/auth/pr
 - PostgreSQL local aislado: replay, 46 aserciones de seguridad, 7 escenarios de catálogo, reservas, seed y dos escenarios concurrentes aprobados. Sin cambios remotos.
 - La proyección visual usa reloj del dispositivo y actualiza al volver al primer plano; las RPC autorizan con hora del servidor. Un reloj incorrecto puede adelantar/retrasar la representación, pero no permite operaciones inválidas en PostgreSQL.
 - No se realizó inspección manual autenticada en Chrome ni dispositivo; comportamiento de pantalla comprobado mediante widgets.
+
+## Corrección de errores 2 — 2026-12-08
+- Base remota: main 13ffda2. Se reprodujeron un lint en test_driver y tres pruebas fallidas: llamada obsoleta a «Ver detalle» y desbordamientos del pie de tarjeta y del placeholder de imagen a 320/1280 px con texto 2x.
+- Correcciones de presentación en catalog_widgets.dart y network_image_placeholder.dart; prueba de catálogo actualizada a «Ver oferta»; llaves añadidas en test_driver.
+- flutter pub get correcto. dart format lib test test_driver: 101 archivos, 0 cambios.
+- flutter analyze: No issues found (92,3 s).
+- flutter test: 73 aprobadas, 4 pruebas remotas opt-in omitidas y 0 fallidas (27 s).
+- flutter build web: correcto (133,1 s); se conserva la advertencia conocida de CupertinoIcons transitiva, sin error de compilación.
+- flutter build apk --debug: correcto (594,9 s); APK en build/app/outputs/flutter-apk/app-debug.apk. Advertencias Java/SDK sin error.
+- Sin migraciones, cambios RLS, backend ni dependencias. No se realizó inspección visual manual.

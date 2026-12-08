@@ -28,26 +28,44 @@ class NetworkImagePlaceholder extends StatelessWidget {
       color: const Color(0xFFF1EBDD),
       alignment: Alignment.center,
       padding: const EdgeInsets.all(AppSpacing.medium),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 40, color: const Color(0xFF8A877F)),
-          const SizedBox(height: 8),
-          Text(
-            semanticLabel,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF6B766F), fontSize: 12),
-          ),
-          if (referenceLabel != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              referenceLabel!,
-              style: const TextStyle(color: Color(0xFF7A847E), fontSize: 11),
-            ),
-          ],
-        ],
+      // Signed or constrained images can leave little vertical space when
+      // text is scaled up, so the placeholder drops secondary content first.
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final compact = constraints.maxHeight < 140;
+          return Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (!compact) ...[
+                Icon(icon, size: 40, color: const Color(0xFF8A877F)),
+                const SizedBox(height: 8),
+              ],
+              Flexible(
+                child: Text(
+                  semanticLabel,
+                  maxLines: compact ? 1 : 2,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF6B766F),
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+              if (!compact && referenceLabel != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  referenceLabel!,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Color(0xFF7A847E),
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
       ),
     ),
   );

@@ -43,8 +43,9 @@ Future<void> main() async {
     final deadline = DateTime.now().add(const Duration(seconds: 90));
     while (DateTime.now().isBefore(deadline)) {
       if (await web.execute(r'return typeof(window.$flutterDriver)', []) ==
-          'function')
+          'function') {
         return;
+      }
       await Future<void>.delayed(const Duration(milliseconds: 250));
     }
     throw StateError('Flutter driver did not initialize after navigation');
